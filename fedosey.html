@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>Феодосий Дерезюк · Семейный архив 1917 года</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Shared semantic tokens */
+      --positive: #186035;
+      --warning: #8a550c;
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 4.1rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.45rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      font-optical-sizing: auto;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow-x: clip;
+    }
+    .page-grid * { min-width: 0; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      text-align: left;
+    }
+    h1 {
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.07;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.13;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+      text-align: left;
+    }
+
+    /* Masthead & Navigation */
+    .masthead-wrap {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .masthead-subdomain {
+      color: var(--primary);
+    }
+    .edition-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs) var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-column);
+    }
+    .edition-nav a {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .edition-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .standfirst {
+      font-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.32rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+    }
+    .byline-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      padding-top: var(--space-xs);
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+    .byline-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Key figures ruled row */
+    .columns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-lg);
+    }
+    .columns > * {
+      flex: 1 1 200px;
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .fig-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .fig-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.45rem, 1.2rem + 0.9vw, 1.95rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .fig-delta {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.4;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section chrome */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+    }
+
+    /* Buttons (square Broadsheet) */
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      padding: 0 var(--space-md);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      cursor: pointer;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+    .btn:active {
+      background: var(--surface-container);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-active {
+      background: var(--on-surface);
+      border-color: var(--on-surface);
+      color: var(--background);
+    }
+    .btn-active:hover {
+      background: var(--outline);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Scrollytelling Section (Sticky graphic + beats) */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: var(--space-md);
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+      background: var(--background);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+    }
+    .map-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-xs) var(--space-md);
+    }
+    .map-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--on-surface);
+    }
+    .map-stage-badge {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    #route-leaflet-map {
+      width: 100%;
+      height: 440px;
+      min-height: 440px;
+      background-color: var(--surface-container-low);
+      background-image:
+        linear-gradient(var(--outline-variant) 1px, transparent 1px),
+        linear-gradient(90deg, var(--outline-variant) 1px, transparent 1px);
+      background-size: 36px 36px;
+      border: 1px solid var(--outline-variant);
+    }
+    .leaflet-container {
+      background: var(--surface-container-low);
+      font-family: var(--font-body);
+    }
+    .map-caption-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .map-quick-stops {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .map-quick-btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+    .map-quick-btn.is-current {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-container);
+    }
+
+    .steps {
+      display: grid;
+      gap: var(--space-xl);
+      padding-block: var(--space-md) var(--space-2xl);
+    }
+    .step {
+      min-height: 48vh;
+      display: grid;
+      align-content: center;
+      border-left: 2px solid var(--outline-variant);
+      padding-left: var(--space-lg);
+      opacity: 0.55;
+      transition: opacity var(--dur-long) var(--ease-out), border-color var(--dur-long) var(--ease-out);
+    }
+    .step.is-active {
+      opacity: 1;
+      border-left-color: var(--primary);
+    }
+    .step-meta {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .step h3 {
+      margin-bottom: var(--space-sm);
+    }
+    .step p + p {
+      margin-top: var(--space-sm);
+    }
+
+    /* Two-column editorial splits */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-grid-equal {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Broadsheet Table (Archival Card & Evidence Comparison) */
+    .bs-table-wrap {
+      overflow-x: auto;
+    }
+    table.bs-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      font-size: 0.98rem;
+    }
+    table.bs-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--rule-ink);
+    }
+    table.bs-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      text-align: left;
+    }
+    table.bs-table tr:last-child td {
+      border-bottom: 0;
+    }
+    table.bs-table td.num, table.bs-table th.num {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+    .card-row-btn {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .card-row-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .card-row-btn.is-selected {
+      background: var(--primary-container);
+    }
+    .row-select-btn {
+      background: transparent;
+      border: 0;
+      padding: var(--space-xs) 0;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .old-orthography {
+      font-style: italic;
+      color: var(--on-surface);
+    }
+
+    /* Rare filled aside panel (for document inspection & descendant notes) */
+    .aside-panel {
+      background: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .aside-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .aside-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .pull-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.2rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin: var(--space-sm) 0;
+    }
+
+    /* War Diary Strip & Tactical SVG */
+    .date-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-md);
+    }
+    .date-btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .date-btn:hover {
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .date-btn.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .diary-excerpt {
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .diary-verbatim {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 1.08rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+    .schematic-box {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      min-height: 300px;
+      display: block;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Evacuation Timeline Comparison */
+    .timeline-svg {
+      width: 100%;
+      height: auto;
+      min-height: 210px;
+      display: block;
+    }
+
+    /* Descendant Research Checklist & Notes Form */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .checklist-list {
+      display: grid;
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .checklist-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-column);
+      align-items: start;
+    }
+    .checklist-item:last-child {
+      border-bottom: 0;
+    }
+    @container (max-width: 520px) {
+      .checklist-item {
+        grid-template-columns: 1fr;
+      }
+    }
+    .item-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.06rem;
+      margin-bottom: var(--space-xs);
+    }
+    .item-desc {
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+    }
+    .status-controls {
+      display: grid;
+      gap: var(--space-xs);
+      min-width: 180px;
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-row > .field-group {
+      flex: 1 1 220px;
+    }
+    label.field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      display: block;
+    }
+    input[type="text"],
+    select,
+    textarea {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 100%;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .form-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-height: 1.4em;
+    }
+    .form-feedback.is-error {
+      color: var(--error);
+    }
+    .form-feedback.is-success {
+      color: var(--positive);
+    }
+
+    .notes-feed {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .note-entry {
+      border-left: 2px solid var(--outline);
+      padding-left: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .note-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .note-author {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .note-date {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .note-remove {
+      background: transparent;
+      border: 0;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      cursor: pointer;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Footer Sources */
+    .sources-footer {
+      border-top: var(--rule-section);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .sources-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .scrolly,
+      .split-grid,
+      .split-grid-equal {
+        grid-template-columns: 1fr;
+      }
+      .scrolly-graphic {
+        position: static;
+      }
+      .step {
+        min-height: auto;
+        padding-block: var(--space-sm);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .columns > * {
+        flex: 1 1 100%;
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .columns > :first-child {
+        border-top: 0;
+      }
+      #route-leaflet-map {
+        height: 340px;
+        min-height: 340px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead-wrap">
+      <div class="masthead-line">
+        <span class="masthead-subdomain">derezuk · семейный исторический поддомен</span>
+        <span id="google_translate_element"></span>
+        <span>Архив Первой мировой войны · Август 1917</span>
+      </div>
+
+      <nav class="edition-nav" aria-label="Разделы семейной летописи">
+        <a href="#route-map">I. Маршрут 1917 года</a>
+        <a href="#card-inspector">II. Госпитальная карточка</a>
+        <a href="#war-diary">III. Журнал полка</a>
+        <a href="#evidence">IV. Разбор версий</a>
+        <a href="#descendants-plan">V. План для потомков</a>
+      </nav>
+
+      <div class="masthead">
+        <h1>Феодосий Селиверстович Дерезюк: хроника августа 1917 года</h1>
+        <p class="standfirst">
+          Документальный портрет нашего предка — рядового 32-го пехотного Кременчугского полка. Сопоставление московской госпитальной карточки № 9653 и полевого Журнала военных действий из РГВИА позволило установить точный участок фронта под Поставами и восстановить путь его эвакуации.
+        </p>
+        <div class="byline-row">
+          <span class="tag">Памятный выпуск для потомков рода</span>
+          <span class="byline-meta">По материалам gwar.mil.ru и РГВИА (ф. 2646, оп. 1, д. 33)</span>
+        </div>
+      </div>
+
+      <div class="columns" aria-label="Ключевые установленные сведения">
+        <div>
+          <span class="fig-label">Возраст и сословие</span>
+          <span class="fig-value">21 год</span>
+          <span class="fig-delta">Крестьянин Волынской губернии, женат (на август 1917 г.)</span>
+        </div>
+        <div>
+          <span class="fig-label">Воинская часть</span>
+          <span class="fig-value">32-й полк</span>
+          <span class="fig-delta">Кременчугский пехотный, 15-й армейский корпус Западного фронта</span>
+        </div>
+        <div>
+          <span class="fig-label">Участок фронта</span>
+          <span class="fig-value">Поставы</span>
+          <span class="fig-delta">Окопы у оз. Орино и дер. Липники (Витебская обл. Беларуси)</span>
+        </div>
+        <div>
+          <span class="fig-label">Госпитализация</span>
+          <span class="fig-value">15 авг. 1917</span>
+          <span class="fig-delta">Москва, госпиталь № 5 в доме Болдырева, история болезни № 9653</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION I: GEOGRAPHIC SCROLLYTELLING -->
+    <section class="section-open" id="route-map">
+      <div class="section-head">
+        <span class="section-label">Раздел I · География и эвакуация</span>
+        <h2>От Волынской губернии до Постав и московского лазарета</h2>
+        <p class="section-intro">
+          Изначально предполагалось, что летом 1917 года полк находился в секторе Сморгонь — Крево — Барановичи. Однако листы Журнала военных действий уточнили дислокацию: позиции располагались севернее озера Нарочь, под местечком Поставы, откуда прямой железнодорожный путь вел в Москву.
+        </p>
+      </div>
+
+      <div class="scrolly">
+        <figure class="scrolly-graphic">
+          <div class="map-header">
+            <span class="map-title" id="map-active-title">1. Родина предка: Изяславский уезд</span>
+            <span class="map-stage-badge" id="map-stage-badge">Этап 1 из 5</span>
+          </div>
+
+          <div id="route-leaflet-map" role="region" aria-label="Интерактивная карта пути Феодосия Дерезюка в 1917 году"></div>
+
+          <div class="map-quick-stops" role="group" aria-label="Быстрый переход к точке маршрута">
+            <button type="button" class="map-quick-btn is-current" onclick="focusRouteStep(0)">1. Волынь</button>
+            <button type="button" class="map-quick-btn" onclick="focusRouteStep(1)">2. Поставы</button>
+            <button type="button" class="map-quick-btn" onclick="focusRouteStep(2)">3. Оз. Орино</button>
+            <button type="button" class="map-quick-btn" onclick="focusRouteStep(3)">4. Железная дорога</button>
+            <button type="button" class="map-quick-btn" onclick="focusRouteStep(4)">5. Москва</button>
+          </div>
+
+          <div class="map-caption-bar">
+            <span id="map-active-note">Тернавская волость, Изяславский уезд Волынской губернии</span>
+            <span>Границы: Natural Earth (public domain)</span>
+          </div>
+        </figure>
+
+        <div class="steps" id="scrolly-steps"></div>
+      </div>
+    </section>
+
+    <!-- SECTION II: INTERACTIVE HOSPITAL CARD -->
+    <section class="section-open" id="card-inspector">
+      <div class="section-head">
+        <span class="section-label">Раздел II · Первоисточник № 1</span>
+        <h2>Расшифровка карточки «Уведомление о приеме» № 9653</h2>
+        <p class="section-intro">
+          В архиве портала «Памяти героев Великой войны 1914–1918» сохранилась карточка Московского городского общественного управления с заголовком «Дерезюкъ 284». Выберите любую графу таблицы, чтобы сравнить дореволюционную запись с историческим комментарием.
+        </p>
+      </div>
+
+      <div class="btn-row" role="group" aria-label="Фильтр граф госпитальной карточки">
+        <button type="button" class="btn btn-active" id="filter-all" onclick="filterCardFields('all')">Все графы (14)</button>
+        <button type="button" class="btn" id="filter-personal" onclick="filterCardFields('personal')">Личные данные</button>
+        <button type="button" class="btn" id="filter-military" onclick="filterCardFields('military')">Служба и эвакуация</button>
+        <button type="button" class="btn" id="filter-medical" onclick="filterCardFields('medical')">Ранение и диагноз</button>
+      </div>
+
+      <div class="split-grid">
+        <div class="bs-table-wrap">
+          <table class="bs-table">
+            <thead>
+              <tr>
+                <th>Графа</th>
+                <th>Текст в документе</th>
+                <th>Современное чтение</th>
+              </tr>
+            </thead>
+            <tbody id="card-fields-body"></tbody>
+          </table>
+        </div>
+
+        <aside class="aside-panel" aria-live="polite">
+          <span class="aside-kicker" id="inspector-kicker">Комментарий к графе</span>
+          <h3 id="inspector-title">Уведомление о приеме · Госпиталь № 5</h3>
+          <p id="inspector-body"></p>
+          <div class="pull-quote" id="inspector-quote"></div>
+          <span class="aside-meta" id="inspector-source"></span>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION III: WAR DIARY LOGBOOK + SECTOR SCHEMATIC -->
+    <section class="section-open" id="war-diary">
+      <div class="section-head">
+        <span class="section-label">Раздел III · Первоисточник № 2</span>
+        <h2>Журнал военных действий 32-го Кременчугского полка (7–15 августа)</h2>
+        <p class="section-intro">
+          Листы 682–684 дела № 33 (РГВИА, фонд 2646) закрывают всю неделю перед госпитализацией Феодосия. За семь дней фронтовой хроники зафиксирована лишь одна боевая потеря во всем полку — 13 августа в 10-й роте.
+        </p>
+      </div>
+
+      <div class="date-strip" role="group" aria-label="Выбор даты по Журналу военных действий">
+        <button type="button" class="date-btn is-active" onclick="selectDiaryDay(0)">7–10 авг.</button>
+        <button type="button" class="date-btn" onclick="selectDiaryDay(1)">11 авг.</button>
+        <button type="button" class="date-btn" onclick="selectDiaryDay(2)">12 авг.</button>
+        <button type="button" class="date-btn" onclick="selectDiaryDay(3)">13 авг.</button>
+        <button type="button" class="date-btn" onclick="selectDiaryDay(4)">14 авг.</button>
+        <button type="button" class="date-btn" onclick="selectDiaryDay(5)">15 авг. (Москва)</button>
+      </div>
+
+      <div class="split-grid">
+        <div class="diary-excerpt" aria-live="polite">
+          <span class="tag" id="diary-ref-tag">Листы 682–683 · Смена позиций</span>
+          <h3 id="diary-day-title">7–10 августа 1917 г. — Занятие позиций под Поставами</h3>
+          <p class="diary-verbatim" id="diary-verbatim"></p>
+          <p id="diary-analysis"></p>
+          <div class="aside-panel">
+            <span class="aside-kicker">Значение для поиска Феодосия Дерезюка</span>
+            <p id="diary-significance"></p>
+          </div>
+        </div>
+
+        <div class="schematic-box">
+          <div class="map-header">
+            <span class="map-title">Схема участка полка по записям ЖВД</span>
+            <span class="map-stage-badge" id="schematic-badge">Поставы — оз. Орино</span>
+          </div>
+          <svg class="schematic-svg" viewBox="0 0 520 340" role="img" aria-label="Схема позиций 32-го пехотного Кременчугского полка в районе Постав и озера Орино в августе 1917 года">
+            <defs>
+              <pattern id="grid-pat" width="26" height="26" patternUnits="userSpaceOnUse">
+                <path d="M 26 0 L 0 0 0 26" fill="none" stroke="var(--outline-variant)" stroke-width="0.6" />
+              </pattern>
+            </defs>
+            <rect x="0" y="0" width="520" height="340" fill="var(--surface-container-low)" />
+            <rect x="0" y="0" width="520" height="340" fill="url(#grid-pat)" opacity="0.6" />
+
+            <!-- Compass & header inside schematic -->
+            <text x="16" y="24" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)" letter-spacing="1">ПОСТАВСКИЙ РАЙОН · СЕВЕРНЕЕ ОЗ. НАРОЧЬ (СХЕМА)</text>
+            <g aria-hidden="true">
+              <line x1="485" y1="20" x2="485" y2="54" stroke="var(--outline)" stroke-width="1.5" />
+              <polygon points="485,14 480,24 490,24" fill="var(--outline)" />
+              <text x="481" y="66" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--outline)">С</text>
+            </g>
+
+            <!-- Lakes -->
+            <path id="sch-orino" d="M 75,215 C 95,195 140,198 152,222 C 160,242 132,265 102,258 C 74,252 64,230 75,215 Z" fill="var(--surface-container-high)" stroke="var(--data-3)" stroke-width="1.8" />
+            <text x="86" y="234" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-3)">оз. Орино</text>
+
+            <path id="sch-dolzha" d="M 272,248 C 292,235 330,240 338,258 C 344,274 320,290 292,286 C 268,282 262,260 272,248 Z" fill="var(--surface-container-high)" stroke="var(--data-3)" stroke-width="1.5" />
+            <text x="278" y="268" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--data-3)">оз. Должа</text>
+
+            <!-- Trench line -->
+            <path d="M 95,165 L 185,158 L 265,172 L 345,160 L 420,175" fill="none" stroke="var(--outline)" stroke-width="2" stroke-dasharray="6 4" />
+            <text x="118" y="148" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">ЛИНИЯ ОКОПОВ ПОЛКА (АВГУСТ 1917)</text>
+
+            <!-- Villages & Towns -->
+            <g id="sch-postavy">
+              <rect x="295" y="54" width="12" height="12" fill="var(--on-surface)" />
+              <text x="314" y="65" font-family="var(--font-headline)" font-size="14" font-weight="700" fill="var(--on-surface)">м. Поставы</text>
+              <text x="314" y="80" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">полеты 2 наших аэропланов (13/VIII)</text>
+            </g>
+
+            <g id="sch-lipniki">
+              <circle cx="385" cy="115" r="5" fill="var(--on-surface)" />
+              <text x="396" y="119" font-family="var(--font-headline)" font-size="12" font-weight="700" fill="var(--on-surface)">д. Липники</text>
+              <text x="396" y="133" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">аэроплан противника 11:45</text>
+            </g>
+
+            <g id="sch-villages">
+              <circle cx="220" cy="240" r="4" fill="var(--on-surface-variant)" />
+              <text x="172" y="256" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)">Ромельки · Кашицы · Ботвины</text>
+            </g>
+
+            <!-- Trenches 8, 9, 10 -->
+            <g id="sch-trenches">
+              <rect x="135" y="156" width="10" height="10" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="112" y="185" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">Окоп № 8</text>
+
+              <rect x="215" y="160" width="10" height="10" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="195" y="188" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">Окоп № 9 (3 рота)</text>
+
+              <rect x="310" y="158" width="10" height="10" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="292" y="188" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)">Окоп № 10</text>
+            </g>
+
+            <!-- Active incident marker (mutated by JS) -->
+            <g id="sch-highlight-group">
+              <circle id="sch-pulse" cx="220" cy="240" r="18" fill="none" stroke="var(--primary)" stroke-width="2.5" />
+              <rect id="sch-callout-bg" x="16" y="294" width="488" height="32" fill="var(--background)" stroke="var(--outline)" stroke-width="1" />
+              <text id="sch-callout-text" x="26" y="314" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">7–10 АВГУСТА: СМЕНА ЧАСТЕЙ У ДЕРЕВЕНЬ РОМЕЛЬКИ, КАШИЦЫ, БОТВИНЫ И ОЗ. ДОЛЖА</text>
+            </g>
+          </svg>
+          <span class="fig-delta">Относительное расположение пунктов приведено по донесениям ЖВД (листы 682–684, старый стиль).</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION IV: WEIGHING THE EVIDENCE -->
+    <section class="section-open" id="evidence">
+      <div class="section-head">
+        <span class="section-label">Раздел IV · Исторический разбор</span>
+        <h2>Загадка роты и даты ранения: сопоставление двух версий</h2>
+        <p class="section-intro">
+          В карточке госпиталя № 5 записана 2-я рота, однако с 7 по 14 августа потерь в ней по журналу нет — единственный раненый за всю неделю служил в 10-й роте. Сравните обе гипотезы и посмотрите, как от них зависит график эвакуации.
+        </p>
+      </div>
+
+      <div class="bs-table-wrap">
+        <table class="bs-table">
+          <thead>
+            <tr>
+              <th>Критерий сопоставления</th>
+              <th>Версия А: Описка писаря (10-я рота)</th>
+              <th>Версия Б: 2-я рота (выбытие до 7 августа)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Запись в Журнале военных действий</strong></td>
+              <td>Подтверждена прямо: 13 августа на участке 10-й роты выпущено 15 мин, осколком ранен один солдат.</td>
+              <td>С 7 по 14 августа потерь во 2-й роте нет. Поиск требует проверки предыдущих листов (1–6 августа).</td>
+            </tr>
+            <tr>
+              <td><strong>Номер роты в документах</strong></td>
+              <td>При списании неразборчивого почерка или со слов контуженного солдата в Москве «10» могли прочесть как «2».</td>
+              <td>Указание «2 рота» в московском уведомлении принимается за точное без искажений.</td>
+            </tr>
+            <tr>
+              <td><strong>Характер поражения</strong></td>
+              <td>Осколок мины 13 августа согласуется с упоминанием осколочного ранения и «тяжелой контузии всего тела» от близкого разрыва.</td>
+              <td>Пометка карточки «легкое ружейной пулей» и ручная приписка «всего тела» могли относиться к более раннему бою или маршу.</td>
+            </tr>
+            <tr>
+              <td><strong>Длительность пути до Москвы</strong></td>
+              <td><strong>1,5–2 суток</strong> прямым санитарным поездом (Полоцк — Витебск — Смоленск — Москва, ок. 650–700 км) при свободных путях.</td>
+              <td><strong>9–12 дней</strong> с остановками в прифронтовых перевязочных отрядах и этапных лазаретах до 15 августа.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split-grid-equal">
+        <div class="section-head">
+          <h3>Окно эвакуации к 15 августа 1917 года</h3>
+          <p class="section-intro">
+            Выберите сценарий доставки в Москву, чтобы увидеть расчетное окно ранения относительно даты поступления в госпиталь № 5 через Анненгофскую рощу.
+          </p>
+          <div class="btn-row" role="group" aria-label="Выбор сценария эвакуации">
+            <button type="button" class="btn btn-active" id="scen-fast" onclick="selectEvacScenario('fast')">Версия А: 1,5–2 суток (13 авг.)</button>
+            <button type="button" class="btn" id="scen-staged" onclick="selectEvacScenario('staged')">Версия Б: 9–12 дней (до 7 авг.)</button>
+          </div>
+          <div class="aside-panel" id="evac-detail-box">
+            <span class="aside-kicker" id="evac-kicker">Прямой санитарный поезд · 650–700 км</span>
+            <p id="evac-summary"></p>
+          </div>
+        </div>
+
+        <div class="schematic-box">
+          <div class="map-header">
+            <span class="map-title">Хронологическая шкала (1–15 августа 1917 г.)</span>
+            <span class="map-stage-badge" id="evac-badge">Синхронизация с ЖВД</span>
+          </div>
+          <svg class="timeline-svg" viewBox="0 0 520 220" role="img" aria-label="Временная шкала возможных дат ранения с 1 по 15 августа 1917 года">
+            <line x1="28" y1="125" x2="492" y2="125" stroke="var(--outline)" stroke-width="1.5" />
+            <!-- Aug 1 to Aug 15 ticks -->
+            <g font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)" text-anchor="middle">
+              <line x1="40" y1="120" x2="40" y2="132" stroke="var(--outline)" stroke-width="1" /><text x="40" y="146">1</text>
+              <line x1="102" y1="120" x2="102" y2="132" stroke="var(--outline)" stroke-width="1" /><text x="102" y="146">3</text>
+              <line x1="164" y1="120" x2="164" y2="132" stroke="var(--outline)" stroke-width="1" /><text x="164" y="146">5</text>
+              <line x1="226" y1="120" x2="226" y2="132" stroke="var(--outline)" stroke-width="1.5" /><text x="226" y="146" font-weight="700">7</text>
+              <line x1="288" y1="120" x2="288" y2="132" stroke="var(--outline)" stroke-width="1" /><text x="288" y="146">9</text>
+              <line x1="350" y1="120" x2="350" y2="132" stroke="var(--outline)" stroke-width="1" /><text x="350" y="146">11</text>
+              <line x1="412" y1="120" x2="412" y2="132" stroke="var(--primary)" stroke-width="2" /><text x="412" y="146" font-weight="700" fill="var(--primary)">13</text>
+              <line x1="474" y1="120" x2="474" y2="132" stroke="var(--on-surface)" stroke-width="2" /><text x="474" y="146" font-weight="700" fill="var(--on-surface)">15 авг.</text>
+            </g>
+
+            <!-- Known JVD coverage bar (7-14 Aug) -->
+            <rect x="226" y="162" width="217" height="10" fill="var(--surface-container-high)" stroke="var(--outline-variant)" stroke-width="1" />
+            <text x="334" y="188" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">ПРОВЕРЕННЫЕ ЛИСТЫ ЖВД (7–14 АВГУСТА)</text>
+
+            <!-- Unchecked JVD bar (1-6 Aug) -->
+            <rect x="40" y="162" width="186" height="10" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 2" />
+            <text x="133" y="188" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)" text-anchor="middle">ЛИСТЫ 680–682 (ТРЕБУЮТ ПРОВЕРКИ)</text>
+
+            <!-- Active window highlight -->
+            <rect id="evac-bar-bg" x="412" y="72" width="62" height="32" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+            <line id="evac-arrow" x1="412" y1="88" x2="470" y2="88" stroke="var(--primary)" stroke-width="2" />
+            <circle cx="474" cy="125" r="5" fill="var(--on-surface)" />
+            <text x="474" y="54" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--on-surface)" text-anchor="end">ПРИЕМ В МОСКВЕ</text>
+            <text id="evac-svg-label" x="412" y="54" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--primary)" text-anchor="middle">13 АВГ. (10 РОТА)</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION V: DESCENDANT RESEARCH PLAN & FAMILY NOTES (WITH PERSISTENCE) -->
+    <section class="section-open" id="descendants-plan">
+      <div class="section-head">
+        <span class="section-label">Раздел V · Работа с архивом для семьи</span>
+        <h2>Что осталось установить потомкам: дорожная карта поиска</h2>
+        <p class="section-intro">
+          Отмечайте выполненные архивные запросы и добавляйте семейные заметки или новые находки. Записи сохраняются автоматически в пространстве этого документа; при необходимости их можно выгрузить в текстовый файл.
+        </p>
+      </div>
+
+      <div class="split-grid card-wrapper">
+        <div>
+          <div class="checklist-list" id="research-checklist"></div>
+          <div class="btn-row" style="margin-top: var(--space-lg);">
+            <button type="button" class="btn btn-primary" onclick="exportResearchLog()">Скачать памятку (.txt)</button>
+            <button type="button" class="btn" id="reset-log-btn" onclick="resetResearchLog(this)">Сбросить отметки</button>
+          </div>
+          <p class="form-feedback" id="checklist-feedback" aria-live="polite" style="margin-top: var(--space-sm);"></p>
+        </div>
+
+        <aside class="aside-panel">
+          <span class="aside-kicker">Семейная тетрадь потомков</span>
+          <h3>Заметки, воспоминания и новые шифры</h3>
+          <form onsubmit="handleAddFamilyNote(event)" novalidate>
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="note-author-input">Кто добавляет запись</label>
+                <input type="text" id="note-author-input" placeholder="Например: правнук Андрей">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="note-topic-select">Раздел</label>
+                <select id="note-topic-select">
+                  <option value="Воспоминания семьи">Воспоминания семьи</option>
+                  <option value="РГВИА / ЖВД (1–6 авг.)">РГВИА / ЖВД (1–6 авг.)</option>
+                  <option value="Картотека gwar.mil.ru">Картотека gwar.mil.ru</option>
+                  <option value="Дом Болдырева / Волынь">Дом Болдырева / Волынь</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group" style="margin-top: var(--space-md);">
+              <label class="field-label" for="note-text-input">Текст заметки или архивная находка</label>
+              <textarea id="note-text-input" placeholder="Запишите семейное предание о прадеде, дату после 1917 года или найденный номер карточки…"></textarea>
+            </div>
+
+            <div class="btn-row" style="margin-top: var(--space-md);">
+              <button type="submit" class="btn btn-primary">Сохранить в летопись</button>
+            </div>
+            <p class="form-feedback" id="note-form-feedback" aria-live="polite" style="margin-top: var(--space-xs);"></p>
+          </form>
+
+          <div class="notes-feed" id="family-notes-feed" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SOURCES FOOTER -->
+    <footer class="sources-footer">
+      <span class="section-label">Источники и архивные ссылки</span>
+      <ul class="sources-list">
+        <li>Портал «Памяти героев Великой войны 1914–1918» (gwar.mil.ru): карточка «Уведомление о приеме» Московского городского общественного управления, госпиталь № 5 д. Болдырева, история болезни № 9653 (заголовок «Дерезюкъ 284»).</li>
+        <li>Российский государственный военно-исторический архив (РГВИА): Фонд № 2646, опись 1, дело № 33 — Журнал военных действий 32-го пехотного Кременчугского полка за август 1917 года (листы 682–684; для дальнейшей проверки — листы 680–682 за 1–6 августа).</li>
+        <li>Электронная библиотека ГПИБ и Президентская библиотека: справочники «Список госпиталей, зарегистрированных в Городской управе» (Москва, 1914–1917 гг.) для уточнения принадлежности домовладения Болдырева (Яузский бульвар, 13 и др.).</li>
+        <li>Геометрия границ на обзорной карте: Natural Earth (public domain), набор данных world-atlas@2.0.2.</li>
+      </ul>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const ROUTE_STEPS = [
+      {
+        title: `1. Родина предка: Изяславский уезд Волынской губернии`,
+        badge: `Этап 1 из 5`,
+        meta: `До призыва · Волынская губерния`,
+        note: `Тернавская волость, Изяславский уезд — место рождения и жительства до войны`,
+        coords: [50.12, 26.82],
+        zoom: 5,
+        paragraphs: [
+          `По госпитальной карточке № 9653 Феодосию Селиверстовичу Дерезюку в августе 1917 года исполнился 21 год (ориентировочный год рождения — около 1896-го). В графе сословия указано «крестьянин», в графе семейного положения подчеркнуто «женат».`,
+          `Местом его родины и местом жительства перед войной записана Тернавская волость Изяславского уезда Волынской губернии (ныне территория Хмельницкой области). Отсюда он был призван в армию и направлен на Западный фронт.`
+        ]
+      },
+      {
+        title: `2. Линия Западного фронта: уточнение по Журналу полка`,
+        badge: `Этап 2 из 5`,
+        meta: `Август 1917 · 32-й пехотный Кременчугский полк`,
+        note: `Вместо Барановичей ЖВД точно указывает район местечка Поставы (севернее оз. Нарочь)`,
+        coords: [55.11, 26.83],
+        zoom: 5,
+        paragraphs: [
+          `32-й пехотный Кременчугский полк входил в состав 15-го армейского корпуса. На первом этапе поиска предполагалось, что после июльского «наступления Керенского» часть держала оборону на направлении Сморгонь — Крево — Барановичи.`,
+          `Обращение к подлинному Журналу военных действий полка (РГВИА, ф. 2646) опровергло это предположение: к началу августа 1917 года полк стоял севернее озера Нарочь — в районе местечка Поставы (современная Витебская область Беларуси).`
+        ]
+      },
+      {
+        title: `3. Окопы у озера Орино, деревень Кашицы и Липники`,
+        badge: `Этап 3 из 5`,
+        meta: `7–14 августа 1917 (ст. ст.) · Листы 682–684`,
+        note: `Озеро Орино (Арына) к юго-западу от Постав — привязка линии окопов № 8–10`,
+        coords: [55.05, 26.76],
+        zoom: 6,
+        paragraphs: [
+          `С 7 по 11 августа полк сменял части и занимал позиции у деревень Ромельки, Кашицы, Ботвины и озера Должа. 11 и 12 августа шла редкая ружейная и артиллерийская перестрелка: разбиты бочка для воды и козырек в окопе № 9, траверс в окопе № 10; наши разведчики обследовали берег озера Орино.`,
+          `13 августа в районе Постав и деревни Липники летали аэропланы, а по участку 10-й роты противник выпустил 15 мин — осколком был ранен один солдат. Это единственная боевая потеря полка за всю неделю с 7 по 14 августа.`
+        ]
+      },
+      {
+        title: `4. Санитарный эшелон: Полоцк — Витебск — Смоленск — Москва`,
+        badge: `Этап 4 из 5`,
+        meta: `Эвакуация · Около 650–700 км железной дорогой`,
+        note: `Железнодорожная магистраль Полоцк — Витебск — Смоленск — Москва`,
+        coords: [55.15, 32.1],
+        zoom: 5,
+        paragraphs: [
+          `От станции Поставы или близлежащей станции Крулевщизна и далее через Полоцк, Витебск и Смоленск прямая железнодорожная линия до Москвы составляет около 650–700 километров.`,
+          `В августе 1917 года на этом участке не было крупных наступлений и пути не были перегружены войсковыми эшелонами. Экстренная доставка раненого санитарным поездом до Москвы занимала 1,5–2 суток (а при задержке в прифронтовых лазаретах — 9–12 дней).`
+        ]
+      },
+      {
+        title: `5. Москва: Анненгофская роща и госпиталь № 5`,
+        badge: `Этап 5 из 5`,
+        meta: `15 августа 1917 (ст. ст.) · История болезни № 9653`,
+        note: `Распределительный пункт в Анненгофской роще и лазарет № 5 в доме Болдырева`,
+        coords: [55.75, 37.62],
+        zoom: 5,
+        paragraphs: [
+          `15 августа 1917 года Феодосий Дерезюк поступил с распределительного пункта в Анненгофской роще в московский госпиталь № 5, размещавшийся в доме Болдырева (в справочниках встречается доходный дом Болдыревых на Яузском бульваре, 13, что требует сверки по городским спискам лазаретов).`,
+          `В его приемной карточке № 9653 подчеркнуто «легкое, огнестрельное, ружейной пулей, без повреждения костей», а от руки добавлено «всего тела» — при сопоставлении с упоминаниями осколочного ранения и контузии это остается ключевой зацепкой для дальнейшего архивного поиска.`
+        ]
+      }
+    ];
+
+    const CARD_FIELDS = [
+      {
+        id: `header`,
+        cat: `personal`,
+        num: `Шапка`,
+        label: `Заголовок и учреждение`,
+        raw: `Дерезюкъ 284 · Московское городское общественное управление`,
+        modern: `Карточка № 284 · Организация помощи раненым и больным воинам`,
+        commentTitle: `Архивный учетный бланк Москвы`,
+        comment: `Бланк «Уведомление о приеме» заполнялся при поступлении воина в один из городских лазаретов. Надпись «Дерезюкъ 284» вверху сделана для алфавитной картотеки учета потерь, ныне оцифрованной на портале gwar.mil.ru.`,
+        quote: `«Московское городское общественное управление. Организация помощи раненымъ и больнымъ воинамъ. Уведомление о приеме»`,
+        source: `Источник: gwar.mil.ru · Заголовок карточки`
+      },
+      {
+        id: `hospital`,
+        cat: `military`,
+        num: `Бланк`,
+        label: `Госпиталь`,
+        raw: `№ 5 д. Болдырева`,
+        modern: `Госпиталь № 5 в доме Болдырева (Москва)`,
+        commentTitle: `Здание госпиталя № 5`,
+        comment: `В Москве известны сведения о доходном доме Болдыревых на Яузском бульваре, дом 13. Однако в дореволюционной Москве могло быть несколько домовладений Болдыревых, поэтому точный адрес следует проверить по «Списку госпиталей, зарегистрированных в Городской управе» (ГПИБ).`,
+        quote: `«Госпиталь: № 5 д. Болдырева»`,
+        source: `Источник: Бланк уведомления · строка госпиталя`
+      },
+      {
+        id: `case`,
+        cat: `medical`,
+        num: `1`,
+        label: `№ истории болезни`,
+        raw: `9653`,
+        modern: `История болезни № 9653`,
+        commentTitle: `Номер больничной истории`,
+        comment: `Порядковый номер истории болезни № 9653 позволяет в перспективе искать сопутствующие документы (листки выбытия, переводные карточки или книги регистрации больных этого же лазарета).`,
+        quote: `«№ ист. бол.: 9653»`,
+        source: `Источник: Графа 1 карточки`
+      },
+      {
+        id: `date`,
+        cat: `military`,
+        num: `2`,
+        label: `Поступил`,
+        raw: `15 Авг. мес. 1917 г.`,
+        modern: `15 августа 1917 года (по старому стилю)`,
+        commentTitle: `Опорная дата хронологии`,
+        comment: `Дата указана по юлианскому календарю (старый стиль), действовавшему в России до 1918 года — именно от нее отсчитывается 1,5–2-суточный или 9–12-дневный путь с фронта.`,
+        quote: `«Поступилъ: 15 Авг. мес. 1917 г.»`,
+        source: `Источник: Графа 2 карточки`
+      },
+      {
+        id: `origin`,
+        cat: `military`,
+        num: `3`,
+        label: `Откуда поступил`,
+        raw: `Аненгоф. роща`,
+        modern: `Анненгофская роща (распределительный пункт в Москве)`,
+        commentTitle: `Московский эвакуационный распределитель`,
+        comment: `Анненгофская роща в Лефортове служила главным приемно-распределительным пунктом, куда прибывали санитарные поезда с фронта перед направлением раненых в конкретные московские госпитали.`,
+        quote: `«Откуда поступилъ: Аненгоф. роща»`,
+        source: `Источник: Графа 3 карточки`
+      },
+      {
+        id: `name`,
+        cat: `personal`,
+        num: `4`,
+        label: `Фамилия, имя и отчество`,
+        raw: `Дерезюкъ Феодосий Селивестович`,
+        modern: `Дерезюк Феодосий Селиверстович`,
+        commentTitle: `Разночтение в написании отчества`,
+        comment: `В рукописной карточке писарь пропустил букву «р» — «Селивестович», тогда как в поисковой базе и семейном именовании используется форма «Селиверстович».`,
+        quote: `«Фамилия: Дерезюкъ · Имя и отчество: Феодосий Селивестович»`,
+        source: `Источник: Графа 4 карточки`
+      },
+      {
+        id: `age`,
+        cat: `personal`,
+        num: `5`,
+        label: `Возраст`,
+        raw: `21 летъ`,
+        modern: `21 год (рожд. ок. 1896 г.)`,
+        commentTitle: `Молодой возраст призывника`,
+        comment: `На момент поступления в московский лазарет в августе 1917 года Феодосию исполнился 21 год, при этом он уже состоял в браке.`,
+        quote: `«Возрастъ: 21 летъ»`,
+        source: `Источник: Графа 5 карточки`
+      },
+      {
+        id: `marital`,
+        cat: `personal`,
+        num: `6`,
+        label: `Семейное положение`,
+        raw: `подчеркнуто «жен.»`,
+        modern: `Женат`,
+        commentTitle: `Подтверждение семьи к 1917 году`,
+        comment: `В типографском ряду «Хол., жен., вдовъ» подчеркнуто слово «жен.» — важнейшее свидетельство для потомков, подтверждающее, что семья была создана еще до или во время службы.`,
+        quote: `«Хол., жен., вдовъ: подчеркнуто жен.»`,
+        source: `Источник: Графа 6 карточки`
+      },
+      {
+        id: `estate`,
+        cat: `personal`,
+        num: `7`,
+        label: `Звание или сословие`,
+        raw: `кр.`,
+        modern: `Крестьянин`,
+        commentTitle: `Сословная принадлежность`,
+        comment: `Сокращение «кр.» обозначает сословие крестьян, составлявших основную часть пехотных полков действующей армии.`,
+        quote: `«Звание или сословие: кр.»`,
+        source: `Источник: Графа 7 карточки`
+      },
+      {
+        id: `birthplace`,
+        cat: `personal`,
+        num: `8`,
+        label: `Место родины`,
+        raw: `Волынск. губ., Изяславск. уездъ, Тернавск. вол.`,
+        modern: `Волынская губерния, Изяславский уезд, Тернавская волость`,
+        commentTitle: `География истоков рода`,
+        comment: `Указание губернии, уезда и волости дает точную отправную точку для поиска метрических книг и посемейных списков в областных архивах (современная Хмельницкая область Украины).`,
+        quote: `«Волынск. губ., Изяславск. уездъ, Тернавск. вол.»`,
+        source: `Источник: Графа 8 карточки`
+      },
+      {
+        id: `residence`,
+        cat: `personal`,
+        num: `9`,
+        label: `Место жительства перед войной`,
+        raw: `т-же`,
+        modern: `То же самое (Тернавская волость)`,
+        commentTitle: `Постоянное место проживания`,
+        comment: `Пометка «т-же» означает, что перед мобилизацией Феодосий не переселялся и проживал в родной Тернавской волости.`,
+        quote: `«Место жительства передъ войной: т-же»`,
+        source: `Источник: Графа 9 карточки`
+      },
+      {
+        id: `rank`,
+        cat: `military`,
+        num: `10`,
+        label: `Чин`,
+        raw: `ряд.`,
+        modern: `Рядовой`,
+        commentTitle: `Воинское звание`,
+        comment: `Сокращение «ряд.» фиксирует нижний строевой чин — рядовой пехоты.`,
+        quote: `«Чинъ: ряд.»`,
+        source: `Источник: Графа 10 карточки`
+      },
+      {
+        id: `unit`,
+        cat: `military`,
+        num: `11`,
+        label: `Часть войска`,
+        raw: `32. Кременчугск. п-ка 2 рота`,
+        modern: `32-й пехотный Кременчугский полк, 2-я рота`,
+        commentTitle: `Ключевой вопрос о номере роты`,
+        comment: `Полк установлен точно — 32-й пехотный Кременчугский. Однако цифра «2 рота» расходится с записью Журнала военных действий за 13 августа (где ранен солдат 10-й роты): возможна либо описка тылового писаря («10» вместо «2»), либо выбытие Феодосия до 7 августа.`,
+        quote: `«32. Кременчугск. п-ка 2 рота»`,
+        source: `Источник: Графа 11 карточки`
+      },
+      {
+        id: `wound`,
+        cat: `medical`,
+        num: `12–13`,
+        label: `Ранение, контузия и болезнь`,
+        raw: `легкое, огнестрельн., руж. пулей, безъ повр. костей + «всего тела»; болезнь: не заполн.`,
+        modern: `Отмечено легкое пулевое без повреждения костей; от руки вписано «всего тела»`,
+        commentTitle: `Загадка формулировки диагноза`,
+        comment: `Подчеркнутые типографские пункты противоречат рукописной приписке «всего тела». В материалах семейного разбора также фигурируют сведения о ранении осколком и «тяжелой контузии всего тела»: близкий разрыв мины или снаряда мог одновременно дать осколочное поражение и общую контузию, что вызвало путаницу при первичном оформлении бланка. Подпись врача неразборчива.`,
+        quote: `«легкое, огнестрельн., руж. пулей, безъ повр. костей … всего тела»`,
+        source: `Источник: Графы 12–13 карточки`
+      }
+    ];
+
+    const DIARY_DAYS = [
+      {
+        ref: `Листы 682–683 · Смена позиций`,
+        title: `7–10 августа 1917 г. — Занятие новых позиций под Поставами`,
+        verbatim: `По данным листов Журнала военных действий за 7–10 августа полк совершал смену частей и занимал новые позиции в районе деревень Ромельки, Кашицы, Ботвины и озера Должа (Поставский район).`,
+        analysis: `Людских потерь в эти четверо суток в полковом журнале не зафиксировано. Если Феодосий Дерезюк действительно служил во 2-й роте, он должен был получить контузию или ранение до 7 августа — во время марша или на прежнем участке.`,
+        significance: `Листы за 1–6 августа (номера 680–682) еще не просмотрены в рамках этого расследования — именно там может скрываться потеря во 2-й роте.`,
+        badge: `7–10 авг. · Ромельки, Кашицы, Должа`,
+        pulseX: 220,
+        pulseY: 240,
+        callout: `7–10 АВГУСТА: СМЕНА ЧАСТЕЙ У ДЕРЕВЕНЬ РОМЕЛЬКИ, КАШИЦЫ, БОТВИНЫ И ОЗ. ДОЛЖА`
+      },
+      {
+        ref: `Лист 683 · Обстрел участка 3-й роты`,
+        title: `11 августа 1917 г. — Перестрелка и повреждение окопа № 9`,
+        verbatim: `«Ружейная перестрелка. Противникомъ обстрелянъ участокъ 3 роты, при чемъ въ окопе № 9 разбита бочка для воды и козырекъ».`,
+        analysis: `Повреждения касались только инженерного оборудования позиций 3-й роты. Потерь среди нижних чинов в этот день не отмечено.`,
+        significance: `Подтверждается спокойный позиционный характер обороны — крупных пехотных атак не было.`,
+        badge: `11 авг. · Окоп № 9 (3-я рота)`,
+        pulseX: 220,
+        pulseY: 165,
+        callout: `11 АВГУСТА: ОБСТРЕЛ УЧАСТКА 3-Й РОТЫ (ОКОП № 9), ПОТЕРЬ В ЛЮДЯХ НЕТ`
+      },
+      {
+        ref: `Лист 683 · Разведка у озера Орино`,
+        title: `12 августа 1917 г. — Ночная стычка и берег озера Орино`,
+        verbatim: `«День прошелъ въ редкой ружейной перестрелке. Батарея противника разбила въ окопе № 10 траверсъ и ходъ сообщения. Въ два часа партия неприятельскихъ разведчиковъ пыталась приблизиться къ проволочнымъ заграждениямъ у окопа № 8, но встреченная огнемъ, отошла. Партия нашихъ разведчиковъ, высланная для изследования береговъ озера Орино, нашла трупъ сильно разложившийся… Трупъ зарытъ…»`,
+        analysis: `Упоминание озера Орино (сегодня озеро Орино / Арына у деревни Орино к юго-западу от Постав) позволяет с точностью до нескольких сотен метров определить расположение полковых окопов № 8 и № 10.`,
+        significance: `Среди личного состава полка 12 августа потерь также не было — разведка противника была отбита ружейным огнем.`,
+        badge: `12 авг. · Оз. Орино и окопы № 8, 10`,
+        pulseX: 114,
+        pulseY: 228,
+        callout: `12 АВГУСТА: ОКОПЫ № 8 И № 10, РАЗВЕДКА БЕРЕГОВ ОЗЕРА ОРИНО — ПОТЕРЬ НЕТ`
+      },
+      {
+        ref: `Лист 684 · Единственная потеря недели`,
+        title: `13 августа 1917 г. — Минометный обстрел 10-й роты и авиация`,
+        verbatim: `«На участке полка спокойно. По участку 10 роты противникомъ выпущено 15 минъ, осколкомъ раненъ одинъ солдатъ. Летали 2 наши аэроплана надъ местечкомъ Поставы и в 11 ч. 45 м. неприятельский аэропланъ леталъ надъ дер. Липники, но обстрелянный нашей артиллерией, вернулся обратно».`,
+        analysis: `Это единственная боевая потеря 32-го Кременчугского полка за всю документированную неделю с 7 по 14 августа. Ранение осколком мины вписывается в логику контузии всего тела от близкого разрыва.`,
+        significance: `При доставке прямым санитарным поездом (1,5–2 суток) этот раненый боец прибыл бы в Москву ровно 15 августа — в день приема Феодосия Дерезюка.`,
+        badge: `13 авг. · Поставы, Липники, 10-я рота`,
+        pulseX: 315,
+        pulseY: 163,
+        callout: `13 АВГУСТА: ПО 10-Й РОТЕ ВЫПУЩЕНО 15 МИН, РАНЕН 1 СОЛДАТ · АЭРОПЛАНЫ НАД ПОСТАВАМИ И ЛИПНИКАМИ`
+      },
+      {
+        ref: `Лист 684 · Затишье`,
+        title: `14 августа 1917 г. — Редкая перестрелка без потерь`,
+        verbatim: `«Редкая ружейная и артиллерийская перестрелка. Потерь и повреждений нет…»`,
+        analysis: `Накануне даты московской госпитализации Феодосия полк по-прежнему не вел активных боев и не понес никаких потерь.`,
+        significance: `Исключает ранение 14 августа. Круг поиска окончательно сужается до двух дат: 13 августа (10-я рота) либо период до 7 августа (2-я рота).`,
+        badge: `14 авг. · Потерь нет`,
+        pulseX: 265,
+        pulseY: 170,
+        callout: `14 АВГУСТА: РЕДКАЯ ПЕРЕСТРЕЛКА, ПОТЕРЬ И ПОВРЕЖДЕНИЙ ПО ПОЛКУ НЕТ`
+      },
+      {
+        ref: `Карточка № 9653 · Москва`,
+        title: `15 августа 1917 г. — Прием в госпиталь № 5 в доме Болдырева`,
+        verbatim: `«Поступилъ: 15 Авг. мес. 1917 г. Откуда поступилъ: Аненгоф. роща. Госпиталь № 5 д. Болдырева, № ист. бол. 9653».`,
+        analysis: `Преодолев около 650–700 км по железнодорожной линии Полоцк — Витебск — Смоленск — Москва, рядовой Феодосий Дерезюк был распределен через Анненгофскую рощу в московский городской госпиталь № 5.`,
+        significance: `Эта точная дата и номер истории болезни связывают полковой журнал с московскими тыловыми архивами.`,
+        badge: `15 авг. · Госпиталь № 5 (Москва)`,
+        pulseX: 301,
+        pulseY: 60,
+        callout: `15 АВГУСТА: ПОСТУПЛЕНИЕ ЧЕРЕЗ АННЕНГОФСКУЮ РОЩУ В МОСКОВСКИЙ ГОСПИТАЛЬ № 5`
+      }
+    ];
+
+    const DEFAULT_CHECKLIST = [
+      {
+        id: `rgvia-aug1-6`,
+        title: `Проверить листы ЖВД 32-го Кременчугского полка за 1–6 августа 1917 г.`,
+        desc: `Фонд № 2646, опись 1, дело 33 (листы 680–682, РГВИА / gwar.mil.ru). Установить, где находился полк до переброски под Поставы и были ли потери именно во 2-й роте.`,
+        status: `pending`
+      },
+      {
+        id: `gwar-other-cards`,
+        title: `Найти карточки о выбытии или переводе Феодосия Дерезюка`,
+        desc: `Проверить картотеку потерь на портале «Памяти героев Великой войны 1914–1918» на имя «Дерезюк Феодосий Селиверстович» (возможны более разборчивые записи диагноза и дальнейшая судьба после госпиталя № 5).`,
+        status: `pending`
+      },
+      {
+        id: `boldyrev-address`,
+        title: `Уточнить адрес госпиталя № 5 в доме Болдырева в Москве`,
+        desc: `Сверить по справочникам «Список госпиталей, зарегистрированных в Городской управе» (ГПИБ / Президентская библиотека), относится ли запись к доходному дому Болдыревых на Яузском бульваре, д. 13 или другому зданию.`,
+        status: `pending`
+      },
+      {
+        id: `volhynia-roots`,
+        title: `Уточнить современное село в Тернавской волости и судьбу после 1917 г.`,
+        desc: `Сопоставить дореволюционную Тернавскую волость Изяславского уезда Волынской губернии с современной картой Хмельницкой области и записать устные семейные воспоминания о возвращении предка с войны.`,
+        status: `pending`
+      }
+    ];
+
+    const appState = {
+      checklist: DEFAULT_CHECKLIST.map(function (item) { return Object.assign({}, item); }),
+      familyNotes: [],
+      selectedFieldId: `unit`,
+      activeFilter: `all`
+    };
+
+    let mapInstance = null;
+    let routeMarkers = [];
+    let railPolyline = null;
+    let currentRouteStep = 0;
+
+    function getCssToken(name, fallback) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return val || fallback;
+    }
+
+    /* ── SECTION I: LEAFLET VECTOR MAP + SCROLLYTELLING ──────────────────── */
+    function initLeafletMap() {
+      const container = document.getElementById(`route-leaflet-map`);
+      if (!container || typeof L === `undefined`) return;
+
+      const cPrimary = getCssToken(`--primary`, `#990f3d`);
+      const cSecondary = getCssToken(`--secondary`, `#0d7680`);
+      const cTertiary = getCssToken(`--tertiary`, `#0f5499`);
+      const cSurface = getCssToken(`--background`, `#f7f3eb`);
+      const cBorder = getCssToken(`--outline-variant`, `#cdc3b2`);
+      const cInk = getCssToken(`--on-surface`, `#1a1817`);
+
+      mapInstance = L.map(`route-leaflet-map`, {
+        center: [53.2, 31.0],
+        zoom: 5,
+        scrollWheelZoom: false
+      });
+
+      if (mapInstance.attributionControl) {
+        mapInstance.attributionControl.setPrefix(false);
+        mapInstance.attributionControl.addAttribution(`Границы: Natural Earth (public domain)`);
+      }
+
+      fetch(`https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json`)
+        .then(function (resp) {
+          if (!resp.ok) throw new Error(`Geo fetch error`);
+          return resp.json();
+        })
+        .then(function (topo) {
+          if (typeof topojson === `undefined` || !mapInstance) return;
+          const geo = topojson.feature(topo, topo.objects.countries);
+          const geoLayer = L.geoJSON(geo, {
+            style: {
+              fillColor: cSurface,
+              fillOpacity: 0.92,
+              color: cBorder,
+              weight: 1
+            }
+          }).addTo(mapInstance);
+          geoLayer.bringToBack();
+        })
+        .catch(function () {
+          /* Graceful fallback: paper-grid background remains visible behind vector routes */
+        });
+
+      const railNodes = [
+        [55.11, 26.83],
+        [55.49, 28.78],
+        [55.19, 30.20],
+        [54.78, 32.04],
+        [55.75, 37.62]
+      ];
+      railPolyline = L.polyline(railNodes, {
+        color: cPrimary,
+        weight: 3,
+        dashArray: `7 5`
+      }).addTo(mapInstance);
+
+      const frontLineHint = L.polyline([[50.12, 26.82], [53.13, 26.01], [55.11, 26.83]], {
+        color: cSecondary,
+        weight: 2,
+        dashArray: `3 5`,
+        opacity: 0.85
+      }).addTo(mapInstance);
+      frontLineHint.bindTooltip(`Перемещение к участку Западного фронта (направление на Поставы)`);
+
+      const keyStops = [
+        { coords: [50.12, 26.82], title: `Изяславский уезд, Тернавская волость`, desc: `Родина и место жительства Феодосия Дерезюка до войны`, color: cSecondary },
+        { coords: [55.11, 26.83], title: `м. Поставы`, desc: `Штаб и район позиций 32-го Кременчугского полка (август 1917 г.)`, color: cPrimary },
+        { coords: [55.05, 26.76], title: `Озеро Орино (Арына)`, desc: `Участок окопов № 8–10, разведка 12 августа 1917 г.`, color: cTertiary },
+        { coords: [55.19, 30.20], title: `Линия Полоцк — Витебск — Смоленск`, desc: `Маршрут санитарного поезда (~650–700 км)`, color: cPrimary },
+        { coords: [55.75, 37.62], title: `Москва: Анненгофская роща и госпиталь № 5`, desc: `Поступление 15 августа 1917 г., история болезни № 9653`, color: cInk }
+      ];
+
+      routeMarkers = keyStops.map(function (st, idx) {
+        const marker = L.circleMarker(st.coords, {
+          radius: idx === 0 ? 9 : 7,
+          color: cInk,
+          fillColor: st.color,
+          fillOpacity: 1,
+          weight: 2
+        }).addTo(mapInstance);
+        marker.bindPopup(`<strong>` + st.title + `</strong><br>` + st.desc);
+        return marker;
+      });
+    }
+
+    function buildScrollySteps() {
+      const container = document.getElementById(`scrolly-steps`);
+      if (!container) return;
+      let html = ``;
+      ROUTE_STEPS.forEach(function (step, idx) {
+        html += `<article class="step" data-step="` + idx + `">`;
+        html += `<div class="step-meta">` + step.meta + `</div>`;
+        html += `<h3>` + step.title + `</h3>`;
+        step.paragraphs.forEach(function (p) {
+          html += `<p>` + p + `</p>`;
+        });
+        html += `</article>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderRouteGraphic(idx) {
+      if (idx < 0 || idx >= ROUTE_STEPS.length) return;
+      currentRouteStep = idx;
+      const step = ROUTE_STEPS[idx];
+
+      const titleEl = document.getElementById(`map-active-title`);
+      const badgeEl = document.getElementById(`map-stage-badge`);
+      const noteEl = document.getElementById(`map-active-note`);
+      if (titleEl) titleEl.textContent = step.title;
+      if (badgeEl) badgeEl.textContent = step.badge;
+      if (noteEl) noteEl.textContent = step.note;
+
+      const quickBtns = document.querySelectorAll(`.map-quick-btn`);
+      quickBtns.forEach(function (btn, bIdx) {
+        if (bIdx === idx) btn.classList.add(`is-current`);
+        else btn.classList.remove(`is-current`);
+      });
+
+      const stepEls = document.querySelectorAll(`#scrolly-steps .step`);
+      stepEls.forEach(function (el, sIdx) {
+        if (sIdx === idx) el.classList.add(`is-active`);
+        else el.classList.remove(`is-active`);
+      });
+
+      if (mapInstance) {
+        const reduced = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+        if (reduced) {
+          mapInstance.setView(step.coords, step.zoom, { animate: false });
+        } else {
+          mapInstance.flyTo(step.coords, step.zoom, { duration: 0.9 });
+        }
+        routeMarkers.forEach(function (mk, mIdx) {
+          mk.setRadius(mIdx === idx ? 10 : 6);
+        });
+      }
+    }
+
+    function focusRouteStep(idx) {
+      renderRouteGraphic(idx);
+    }
+
+    function initScrollytelling() {
+      buildScrollySteps();
+      renderRouteGraphic(0);
+
+      const stepNodes = document.querySelectorAll(`#scrolly-steps .step`);
+      if (window.scrollama && stepNodes.length > 0) {
+        const scroller = window.scrollama();
+        scroller
+          .setup({ step: `#scrolly-steps .step`, offset: 0.55 })
+          .onStepEnter(function (resp) {
+            renderRouteGraphic(resp.index);
+          });
+        window.addEventListener(`resize`, function () {
+          scroller.resize();
+          if (mapInstance) mapInstance.invalidateSize();
+        });
+      } else if (`IntersectionObserver` in window && stepNodes.length > 0) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const idx = Number(entry.target.getAttribute(`data-step`));
+              renderRouteGraphic(idx);
+            }
+          });
+        }, { rootMargin: `-40% 0px -40% 0px`, threshold: 0 });
+        stepNodes.forEach(function (node) { io.observe(node); });
+      }
+    }
+
+    /* ── SECTION II: HOSPITAL CARD INSPECTOR ─────────────────────────────── */
+    function renderCardTable() {
+      const tbody = document.getElementById(`card-fields-body`);
+      if (!tbody) return;
+      const rows = CARD_FIELDS.filter(function (f) {
+        return appState.activeFilter === `all` || f.cat === appState.activeFilter;
+      });
+      let html = ``;
+      rows.forEach(function (f) {
+        const selectedClass = f.id === appState.selectedFieldId ? ` is-selected` : ``;
+        html += `<tr class="card-row-btn` + selectedClass + `">`;
+        html += `<td class="num"><strong>` + f.num + `</strong></td>`;
+        html += `<td><button type="button" class="row-select-btn" onclick="selectCardField('` + f.id + `')">`;
+        html += `<span><strong>` + f.label + `:</strong> <span class="old-orthography">` + f.raw + `</span></span>`;
+        html += `</button></td>`;
+        html += `<td>` + f.modern + `</td>`;
+        html += `</tr>`;
+      });
+      tbody.innerHTML = html;
+    }
+
+    function updateInspectorPanel() {
+      const field = CARD_FIELDS.find(function (f) { return f.id === appState.selectedFieldId; }) || CARD_FIELDS[0];
+      const kicker = document.getElementById(`inspector-kicker`);
+      const title = document.getElementById(`inspector-title`);
+      const body = document.getElementById(`inspector-body`);
+      const quote = document.getElementById(`inspector-quote`);
+      const source = document.getElementById(`inspector-source`);
+      if (kicker) kicker.textContent = `Графа ` + field.num + ` · ` + field.label;
+      if (title) title.textContent = field.commentTitle;
+      if (body) body.textContent = field.comment;
+      if (quote) quote.textContent = field.quote;
+      if (source) source.textContent = field.source;
+    }
+
+    function selectCardField(fieldId) {
+      appState.selectedFieldId = fieldId;
+      renderCardTable();
+      updateInspectorPanel();
+    }
+
+    function filterCardFields(cat) {
+      appState.activeFilter = cat;
+      const ids = [`all`, `personal`, `military`, `medical`];
+      ids.forEach(function (c) {
+        const btn = document.getElementById(`filter-` + c);
+        if (!btn) return;
+        if (c === cat) btn.classList.add(`btn-active`);
+        else btn.classList.remove(`btn-active`);
+      });
+
+      const visible = CARD_FIELDS.filter(function (f) {
+        return cat === `all` || f.cat === cat;
+      });
+      if (visible.length > 0 && !visible.some(function (f) { return f.id === appState.selectedFieldId; })) {
+        appState.selectedFieldId = visible[0].id;
+      }
+      renderCardTable();
+      updateInspectorPanel();
+    }
+
+    /* ── SECTION III: WAR DIARY LOGBOOK ──────────────────────────────────── */
+    function selectDiaryDay(idx) {
+      if (idx < 0 || idx >= DIARY_DAYS.length) return;
+      const d = DIARY_DAYS[idx];
+
+      const btns = document.querySelectorAll(`.date-btn`);
+      btns.forEach(function (btn, bIdx) {
+        if (bIdx === idx) btn.classList.add(`is-active`);
+        else btn.classList.remove(`is-active`);
+      });
+
+      const refTag = document.getElementById(`diary-ref-tag`);
+      const dayTitle = document.getElementById(`diary-day-title`);
+      const verbatim = document.getElementById(`diary-verbatim`);
+      const analysis = document.getElementById(`diary-analysis`);
+      const significance = document.getElementById(`diary-significance`);
+      const badge = document.getElementById(`schematic-badge`);
+      const pulse = document.getElementById(`sch-pulse`);
+      const callout = document.getElementById(`sch-callout-text`);
+
+      if (refTag) refTag.textContent = d.ref;
+      if (dayTitle) dayTitle.textContent = d.title;
+      if (verbatim) verbatim.textContent = d.verbatim;
+      if (analysis) analysis.textContent = d.analysis;
+      if (significance) significance.textContent = d.significance;
+      if (badge) badge.textContent = d.badge;
+      if (pulse) {
+        pulse.setAttribute(`cx`, String(d.pulseX));
+        pulse.setAttribute(`cy`, String(d.pulseY));
+      }
+      if (callout) callout.textContent = d.callout;
+    }
+
+    /* ── SECTION IV: EVACUATION TIMELINE EXPLORER ────────────────────────── */
+    function selectEvacScenario(mode) {
+      const fastBtn = document.getElementById(`scen-fast`);
+      const stagedBtn = document.getElementById(`scen-staged`);
+      const kicker = document.getElementById(`evac-kicker`);
+      const summary = document.getElementById(`evac-summary`);
+      const badge = document.getElementById(`evac-badge`);
+      const barBg = document.getElementById(`evac-bar-bg`);
+      const arrow = document.getElementById(`evac-arrow`);
+      const svgLabel = document.getElementById(`evac-svg-label`);
+
+      if (mode === `fast`) {
+        if (fastBtn) fastBtn.classList.add(`btn-active`);
+        if (stagedBtn) stagedBtn.classList.remove(`btn-active`);
+        if (kicker) kicker.textContent = `Прямой санитарный поезд · 1,5–2 суток (650–700 км)`;
+        if (summary) summary.textContent = `При свободном графике движения в августе 1917 года санитарный состав из района Постав доходил по ветке Полоцк — Витебск — Смоленск — Москва за 1,5–2 суток. Раненый 13 августа солдат 10-й роты прибывал в Москву как раз 15 августа; «2 рота» в карточке при этом объясняется опиской писаря («10» прочли как «2»).`;
+        if (badge) badge.textContent = `Совпадение с записью 13 августа`;
+        if (barBg) {
+          barBg.setAttribute(`x`, `412`);
+          barBg.setAttribute(`width`, `62`);
+        }
+        if (arrow) {
+          arrow.setAttribute(`x1`, `412`);
+          arrow.setAttribute(`x2`, `470`);
+        }
+        if (svgLabel) {
+          svgLabel.setAttribute(`x`, `412`);
+          svgLabel.textContent = `13 АВГ. (10 РОТА)`;
+        }
+      } else {
+        if (fastBtn) fastBtn.classList.remove(`btn-active`);
+        if (stagedBtn) stagedBtn.classList.add(`btn-active`);
+        if (kicker) kicker.textContent = `Этапная эвакуация через лазареты · 9–12 дней`;
+        if (summary) summary.textContent = `Если запись «2 рота» в московской карточке абсолютно точна, Феодосий выбыл из строя до 7 августа — во время марша или на прежних позициях до заступления полка под Поставы. Прохождение через передовые перевязочные пункты и прифронтовые лазареты до Москвы в среднем занимало 9–12 дней.`;
+        if (badge) badge.textContent = `Требуется проверка 1–6 августа`;
+        if (barBg) {
+          barBg.setAttribute(`x`, `102`);
+          barBg.setAttribute(`width`, `372`);
+        }
+        if (arrow) {
+          arrow.setAttribute(`x1`, `102`);
+          arrow.setAttribute(`x2`, `470`);
+        }
+        if (svgLabel) {
+          svgLabel.setAttribute(`x`, `164`);
+          svgLabel.textContent = `ДО 7 АВГ. (2 РОТА)`;
+        }
+      }
+    }
+
+    /* ── SECTION V: PERSISTENT DESCENDANT CHECKLIST & NOTES ──────────────── */
+    function renderChecklist() {
+      const container = document.getElementById(`research-checklist`);
+      if (!container) return;
+
+      let html = ``;
+      appState.checklist.forEach(function (item) {
+        html += `<div class="checklist-item">`;
+        html += `<div>`;
+        html += `<div class="item-title">` + item.title + `</div>`;
+        html += `<p class="item-desc">` + item.desc + `</p>`;
+        html += `</div>`;
+        html += `<div class="status-controls">`;
+        html += `<label class="field-label" for="status-` + item.id + `">Статус поиска</label>`;
+        html += `<select id="status-` + item.id + `" onchange="updateChecklistStatus('` + item.id + `', this.value)">`;
+        html += `<option value="pending"` + (item.status === `pending` ? ` selected` : ``) + `>Не начато</option>`;
+        html += `<option value="in_progress"` + (item.status === `in_progress` ? ` selected` : ``) + `>В работе</option>`;
+        html += `<option value="done"` + (item.status === `done` ? ` selected` : ``) + `>Проверено</option>`;
+        html += `</select>`;
+        html += `</div>`;
+        html += `</div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderFamilyNotes() {
+      const feed = document.getElementById(`family-notes-feed`);
+      if (!feed) return;
+
+      if (appState.familyNotes.length === 0) {
+        feed.innerHTML = `<p class="item-desc">Пока нет добавленных семейных заметок. Выше можно записать воспоминание родных, новый архивный шифр или ссылку на документ (в виде текстового описания) — все сохранится для последующих посещений.</p>`;
+        return;
+      }
+
+      let html = ``;
+      appState.familyNotes.forEach(function (note) {
+        html += `<article class="note-entry">`;
+        html += `<div class="note-head">`;
+        html += `<span class="note-author">` + escapeHtml(note.author) + ` · ` + escapeHtml(note.topic) + `</span>`;
+        html += `<span class="note-date">` + escapeHtml(note.date) + `</span>`;
+        html += `</div>`;
+        html += `<p>` + escapeHtml(note.text) + `</p>`;
+        html += `<div><button type="button" class="note-remove" onclick="deleteFamilyNote('` + note.id + `')">Удалить запись</button></div>`;
+        html += `</article>`;
+      });
+      feed.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          checklist: appState.checklist.map(function (c) { return { id: c.id, status: c.status }; }),
+          familyNotes: appState.familyNotes
+        });
+      } catch (err) {
+        /* Safe fallback if storage unavailable */
+      }
+    }
+
+    async function loadSavedState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== `function`) return;
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (!saved || typeof saved !== `object`) return;
+
+        if (Array.isArray(saved.checklist)) {
+          saved.checklist.forEach(function (savedItem) {
+            const target = appState.checklist.find(function (c) { return c.id === savedItem.id; });
+            if (target && (savedItem.status === `pending` || savedItem.status === `in_progress` || savedItem.status === `done`)) {
+              target.status = savedItem.status;
+            }
+          });
+        }
+        if (Array.isArray(saved.familyNotes)) {
+          appState.familyNotes = saved.familyNotes.filter(function (n) {
+            return n && typeof n.id === `string` && typeof n.text === `string`;
+          });
+        }
+      } catch (err) {
+        /* Safe fallback */
+      }
+    }
+
+    async function updateChecklistStatus(itemId, newStatus) {
+      const target = appState.checklist.find(function (c) { return c.id === itemId; });
+      if (!target) return;
+      target.status = newStatus;
+      await persistState();
+
+      const fb = document.getElementById(`checklist-feedback`);
+      if (fb) {
+        fb.className = `form-feedback is-success`;
+        fb.textContent = `Статус архивной задачи сохранен.`;
+      }
+    }
+
+    async function handleAddFamilyNote(evt) {
+      if (evt) evt.preventDefault();
+      const authorEl = document.getElementById(`note-author-input`);
+      const topicEl = document.getElementById(`note-topic-select`);
+      const textEl = document.getElementById(`note-text-input`);
+      const fb = document.getElementById(`note-form-feedback`);
+
+      if (!textEl || !fb) return;
+      const author = authorEl && authorEl.value.trim() ? authorEl.value.trim() : `Потомок семьи Дерезюков`;
+      const topic = topicEl ? topicEl.value : `Воспоминания семьи`;
+      const text = textEl.value.trim();
+
+      if (text.length < 5) {
+        fb.className = `form-feedback is-error`;
+        fb.textContent = `Не удалось сохранить: введите текст заметки длиной не менее 5 символов.`;
+        return;
+      }
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString(`ru-RU`);
+      appState.familyNotes.unshift({
+        id: `note-` + Date.now(),
+        author: author,
+        topic: topic,
+        text: text,
+        date: dateStr
+      });
+
+      textEl.value = ``;
+      renderFamilyNotes();
+      await persistState();
+
+      fb.className = `form-feedback is-success`;
+      fb.textContent = `Запись добавлена в семейную тетрадь.`;
+    }
+
+    async function deleteFamilyNote(noteId) {
+      appState.familyNotes = appState.familyNotes.filter(function (n) { return n.id !== noteId; });
+      renderFamilyNotes();
+      await persistState();
+    }
+
+    async function resetResearchLog(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Нажмите еще раз для сброса`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Сбросить отметки`;
+      appState.checklist = DEFAULT_CHECKLIST.map(function (item) { return Object.assign({}, item); });
+      appState.familyNotes = [];
+      renderChecklist();
+      renderFamilyNotes();
+      await persistState();
+
+      const fb = document.getElementById(`checklist-feedback`);
+      if (fb) {
+        fb.className = `form-feedback is-success`;
+        fb.textContent = `Отметки и семейные заметки очищены.`;
+      }
+    }
+
+    function exportResearchLog() {
+      const statusNames = {
+        pending: `Не начато`,
+        in_progress: `В работе`,
+        done: `Проверено`
+      };
+      const lines = [
+        `АРХИВНАЯ ПАМЯТКА ДЛЯ ПОТОМКОВ: ДЕРЕЗЮК ФЕОДОСИЙ СЕЛИВЕРСТОВИЧ`,
+        `================================================================`,
+        `Установленные сведения: рядовой 32-го пехотного Кременчугского полка (2 рота / возможно 10 рота),`,
+        `крестьянин Волынской губ., Изяславского у., Тернавской вол., 21 год, женат.`,
+        `Поступил 15 августа 1917 г. из Анненгофской рощи в московский госпиталь № 5 (д. Болдырева), ист. бол. № 9653.`,
+        ``,
+        `ПЛАН ДАЛЬНЕЙШЕГО ПОИСКА:`,
+        ``
+      ];
+      appState.checklist.forEach(function (c, i) {
+        lines.push((i + 1) + `. [` + (statusNames[c.status] || c.status) + `] ` + c.title);
+        lines.push(`   ` + c.desc);
+      });
+      if (appState.familyNotes.length > 0) {
+        lines.push(``);
+        lines.push(`СЕМЕЙНЫЕ ЗАМЕТКИ:`);
+        appState.familyNotes.forEach(function (n) {
+          lines.push(`- ` + n.date + ` | ` + n.author + ` (` + n.topic + `): ` + n.text);
+        });
+      }
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `derezuk-1917-pamyatka.txt`
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `derezuk-1917-pamyatka.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    /* ── BOOTSTRAP ───────────────────────────────────────────────────────── */
+    async function bootstrap() {
+      initLeafletMap();
+      initScrollytelling();
+      renderCardTable();
+      updateInspectorPanel();
+      selectDiaryDay(0);
+      selectEvacScenario(`fast`);
+
+      await loadSavedState();
+      renderChecklist();
+      renderFamilyNotes();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, bootstrap);
+  </script>
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'ru', // Основной язык вашей страницы
+        includedLanguages: 'en,pl,de,fr,es,ru', // Список доступных языков (удалите строку, если нужны все)
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="https://google.com"></script>
+
+</body>
+</html>
