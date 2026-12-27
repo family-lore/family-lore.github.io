@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Zwischen Postawy und Moskau: Das Rätsel um Feodossij Derezjuk (1917)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tone@14.9.17/build/Tone.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Additional semantic & surface tokens (all colors named here) */
+      --positive: #2b6e52;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+      --tag-warm-bg: #f5e6c4;
+      --tag-teal-bg: #e3eef1;
+      --tag-alert-bg: #fbeae8;
+      --stage-dark: #14171a;
+      --stage-dark-border: #2c3138;
+      --stage-ink: #f4f2ec;
+      --stage-muted: #a6abb3;
+      --map-ocean: #e7eef1;
+      --map-land: #f1efe8;
+      --map-border: #b8b2a4;
+      --border-control: #c8c4b8;
+
+      /* 3. Narrative Type Scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* 4. Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* 5. Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header & Sections */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-header {
+      padding-top: var(--space-sm);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+      max-width: 24ch;
+    }
+
+    .hero-standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 62ch;
+    }
+
+    /* Millennial Media Hook Strip inside Header */
+    .media-hooks-shell {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-bottom: var(--card-border);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+
+    .media-hooks-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .media-hooks-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .drive-host-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      background: var(--tag-warm-bg);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-weight: 500;
+    }
+
+    .media-links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .media-hook-link {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      text-decoration: none;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+      cursor: pointer;
+    }
+
+    .media-hook-link:hover {
+      background: var(--surface-container-high);
+      box-shadow: 0 0 0 1px var(--outline);
+      transform: translateY(-1px);
+    }
+
+    .media-hook-link.is-active {
+      background: var(--surface-container-low);
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+
+    .media-hook-link.is-trailer {
+      border-left: 4px solid var(--primary-container);
+    }
+
+    .media-hook-link.is-audio {
+      border-left: 4px solid var(--secondary);
+    }
+
+    .media-hook-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .media-format-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    .media-format-badge.trailer {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .media-format-badge.audio {
+      background: var(--tag-teal-bg);
+      color: var(--secondary);
+    }
+
+    .media-duration {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .media-hook-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .media-hook-tease {
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .media-hook-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      padding-top: var(--space-xs);
+      border-top: var(--card-border);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+
+    /* Interactive Media Deck (opens inside header below the hook links) */
+    .media-deck {
+      margin-top: var(--space-md);
+      background: var(--stage-dark);
+      color: var(--stage-ink);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--stage-dark-border);
+      padding: var(--space-lg);
+      display: none;
+    }
+
+    .media-deck.is-open {
+      display: block;
+    }
+
+    .media-deck-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--stage-dark-border);
+      margin-bottom: var(--space-md);
+    }
+
+    .media-deck-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .media-deck-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--primary-container);
+    }
+
+    .media-deck-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--stage-ink);
+    }
+
+    .media-deck-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .deck-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--stage-dark-border);
+      background: var(--primary);
+      color: var(--stage-ink);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .deck-btn:hover {
+      background: var(--secondary);
+    }
+
+    .deck-btn.primary-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+
+    .deck-btn.primary-gold:hover {
+      background: var(--warning);
+    }
+
+    .media-stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .trailer-screen {
+      background: var(--on-surface);
+      border: 1px solid var(--stage-dark-border);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .trailer-scene-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--primary-container);
+    }
+
+    .trailer-scene-headline {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--stage-ink);
+    }
+
+    .trailer-scene-caption {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--stage-muted);
+      margin: 0;
+    }
+
+    .waveform-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 36px;
+      padding-top: var(--space-xs);
+    }
+
+    .wave-bar {
+      flex: 1;
+      background: var(--secondary);
+      border-radius: 2px;
+      height: 20%;
+      transition: height var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .wave-bar.is-lit {
+      background: var(--primary-container);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--stage-dark-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary-container);
+      transition: width var(--dur-short) linear;
+    }
+
+    .transcript-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .transcript-beat {
+      background: transparent;
+      border: 1px solid var(--stage-dark-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      color: var(--stage-muted);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .transcript-beat:hover {
+      background: var(--stage-dark-border);
+      color: var(--stage-ink);
+    }
+
+    .transcript-beat.is-current {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--stage-ink);
+    }
+
+    .transcript-beat-time {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      display: block;
+      margin-bottom: 2px;
+      color: var(--primary-container);
+    }
+
+    .drive-manifest-details {
+      margin-top: var(--space-md);
+      border-top: 1px solid var(--stage-dark-border);
+      padding-top: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--stage-muted);
+    }
+
+    .drive-manifest-details summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--stage-ink);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .drive-path-list {
+      margin: var(--space-sm) 0 0 0;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--on-surface);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      list-style: none;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Key Figures Grid */
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .figure-card .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .figure-card .caption {
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Section typography and dividers */
+    .story-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 34ch;
+    }
+
+    .prose-col {
+      max-width: 65ch;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .prose-col p {
+      margin: 0;
+    }
+
+    .two-col-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn-briefing {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-briefing:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-briefing.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Archival Card Inspector */
+    .card-inspector {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .card-inspector-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .card-doc-id {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    .card-fields-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .card-fields-table th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--section-rule);
+    }
+
+    .card-fields-table td {
+      padding: var(--space-sm);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+
+    .card-fields-table tr.is-highlighted {
+      background: var(--tag-warm-bg);
+    }
+
+    .card-fields-table tr.is-alert-row {
+      background: var(--tag-alert-bg);
+    }
+
+    .orig-ru {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .reading-callout {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+    }
+
+    .reading-callout strong {
+      color: var(--secondary);
+    }
+
+    /* War Diary Timeline */
+    .diary-timeline-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .diary-day-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .diary-day-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .diary-day-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .diary-day-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .diary-day-date {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    .diary-day-status {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 2px var(--space-sm);
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .diary-day-status.has-casualty {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .diary-detail-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .diary-quote {
+      margin: 0;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    .diary-facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .diary-fact-box {
+      background: var(--background);
+      border: var(--card-border);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .diary-fact-label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .diary-fact-val {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* Vector Map Panel */
+    .map-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    #route-map {
+      width: 100%;
+      height: 440px;
+      min-height: 440px;
+      background: var(--map-ocean);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      z-index: 1;
+    }
+
+    .leaflet-container {
+      background: var(--map-ocean);
+      font-family: var(--font-body);
+    }
+
+    .map-stage-caption {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    /* Hypothesis Weigher */
+    .hypothesis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .hypothesis-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .hypothesis-card.is-emphasized {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 1px var(--secondary);
+    }
+
+    .badge-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+      align-self: flex-start;
+    }
+
+    .clue-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .clue-btn {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .clue-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .clue-btn.is-active {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .footer-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .media-stage-grid,
+      .two-col-split,
+      .diary-timeline-wrap,
+      .map-stage-caption {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      #route-map {
+        height: 340px;
+        min-height: 340px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HEADER ("ШАПКА") WITH MILLENNIAL TRAILER & AUDIO-RECAP HOOKS -->
+    <header class="hero-header" id="top">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Archiv-Dossier · 1917</span>
+          <span class="dossier-meta">RGVIA Fonds 2646 · gwar.mil.ru · Statisches Paket</span>
+        </div>
+        <span class="dossier-meta">Lesezeit: 6 Min. · 4 Medien-Drops</span>
+      </div>
+
+      <h1 class="hero-title">Zwischen Postawy und Moskau: Das Rätsel um Feodossij Derezjuk</h1>
+      <p class="hero-standfirst">
+        Eine einzige Lazarettkarte vom 15. August 1917, ein handschriftliches Kriegstagebuch aus Belarus – und ein Widerspruch über 700 Kilometer Ostfront, den erst ein genauer Blick auf die Tinte aufdeckt.
+      </p>
+
+      <!-- Millennial Hook Links in the Header -->
+      <nav class="media-hooks-shell" aria-label="Videotrailer und Audio-Zusammenfassungen">
+        <div class="media-hooks-top">
+          <p class="media-hooks-kicker">Schnelleinstieg · Trailer &amp; Audio-Recaps (Bite-Sized History)</p>
+          <span class="drive-host-tag">Statisch gehostet auf drive.google.com</span>
+        </div>
+
+        <div class="media-links-grid">
+          <a href="#media-deck" class="media-hook-link is-trailer" id="hook-trailer" onclick="openMediaHook('trailer'); return false;">
+            <div class="media-hook-head">
+              <span class="media-format-badge trailer">
+                <i data-lucide="clapperboard" aria-hidden="true" style="width:14px;height:14px;"></i>
+                Videotrailer
+              </span>
+              <span class="media-duration">01:25 Min.</span>
+            </div>
+            <h2 class="media-hook-title">90-Sekunden-Cut: Eine Karte, zwei Fronten</h2>
+            <p class="media-hook-tease">Warum aus „leichter Schusswunde“ plötzlich eine schwere Ganzkörper-Kontusion wurde.</p>
+            <div class="media-hook-footer">
+              <span>./media/trailer-derezuk-1917.mp4</span>
+              <i data-lucide="play" aria-hidden="true" style="width:14px;height:14px;"></i>
+            </div>
+          </a>
+
+          <a href="#media-deck" class="media-hook-link is-audio" id="hook-audio1" onclick="openMediaHook('audio1'); return false;">
+            <div class="media-hook-head">
+              <span class="media-format-badge audio">
+                <i data-lucide="headphones" aria-hidden="true" style="width:14px;height:14px;"></i>
+                Audio-Recap 01
+              </span>
+              <span class="media-duration">03:10 Min.</span>
+            </div>
+            <h2 class="media-hook-title">Plot-Twist in Zeile 12: Die Tinte lügt nicht</h2>
+            <p class="media-hook-tease">Deep-Dive zur Moskauer Aufnahmekarte Nr. 9653 im Haus Boldyrew.</p>
+            <div class="media-hook-footer">
+              <span>./media/audio-01-zeile12.mp3</span>
+              <i data-lucide="volume-2" aria-hidden="true" style="width:14px;height:14px;"></i>
+            </div>
+          </a>
+
+          <a href="#media-deck" class="media-hook-link is-audio" id="hook-audio2" onclick="openMediaHook('audio2'); return false;">
+            <div class="media-hook-head">
+              <span class="media-format-badge audio">
+                <i data-lucide="headphones" aria-hidden="true" style="width:14px;height:14px;"></i>
+                Audio-Recap 02
+              </span>
+              <span class="media-duration">03:45 Min.</span>
+            </div>
+            <h2 class="media-hook-title">Stille Woche am See Orino: Das Front-Tagebuch</h2>
+            <p class="media-hook-tease">Was im 32. Regiment zwischen dem 7. und 14. August wirklich passierte.</p>
+            <div class="media-hook-footer">
+              <span>./media/audio-02-postawy.mp3</span>
+              <i data-lucide="volume-2" aria-hidden="true" style="width:14px;height:14px;"></i>
+            </div>
+          </a>
+
+          <a href="#media-deck" class="media-hook-link is-audio" id="hook-audio3" onclick="openMediaHook('audio3'); return false;">
+            <div class="media-hook-head">
+              <span class="media-format-badge audio">
+                <i data-lucide="headphones" aria-hidden="true" style="width:14px;height:14px;"></i>
+                Audio-Recap 03
+              </span>
+              <span class="media-duration">02:55 Min.</span>
+            </div>
+            <h2 class="media-hook-title">48h-Express oder Zahlendreher „10 vs. 2“?</h2>
+            <p class="media-hook-tease">Sanitätszug nach Moskau und die zwei Erklärungen des Rätsels.</p>
+            <div class="media-hook-footer">
+              <span>./media/audio-03-moskau.mp3</span>
+              <i data-lucide="volume-2" aria-hidden="true" style="width:14px;height:14px;"></i>
+            </div>
+          </a>
+        </div>
+
+        <!-- Inline Interactive Media Deck triggered by Header Links -->
+        <section class="media-deck" id="media-deck" aria-live="polite">
+          <div class="media-deck-bar">
+            <div class="media-deck-title-group">
+              <span class="media-deck-kicker" id="deck-kicker">VIDEOTRAILER · INTERAKTIVE VORSCHAU</span>
+              <h3 class="media-deck-title" id="deck-title">90-Sekunden-Cut: Eine Karte, zwei Fronten</h3>
+            </div>
+            <div class="media-deck-actions">
+              <button type="button" class="deck-btn primary-gold" id="deck-play-btn" onclick="toggleMediaPlayback()">
+                <i data-lucide="play" aria-hidden="true" style="width:16px;height:16px;"></i>
+                <span id="deck-play-label">Vorschau starten</span>
+              </button>
+              <button type="button" class="deck-btn" id="deck-voice-btn" onclick="toggleGermanVoice()">
+                <i data-lucide="mic" aria-hidden="true" style="width:16px;height:16px;"></i>
+                <span id="deck-voice-label">Sprachausgabe: Aus</span>
+              </button>
+              <button type="button" class="deck-btn" onclick="closeMediaDeck()">
+                <i data-lucide="x" aria-hidden="true" style="width:16px;height:16px;"></i>
+                <span>Schließen</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="media-stage-grid">
+            <div class="trailer-screen">
+              <div>
+                <span class="trailer-scene-tag" id="scene-tag">SZENE 01 / 04</span>
+                <h4 class="trailer-scene-headline" id="scene-headline">Ein junger Bauer aus Wolhynien taucht in Moskau auf</h4>
+              </div>
+              <p class="trailer-scene-caption" id="scene-caption">
+                15. August 1917: Im Moskauer Lazarett Nr. 5 (Haus Boldyrew) wird der 21-jährige Soldat Feodossij Derezjuk registriert. Doch die entscheidende Information steckt in Zeile 12.
+              </p>
+              <div>
+                <div class="waveform-row" id="waveform-row" aria-hidden="true">
+                  <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                  <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                  <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                  <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                  <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                </div>
+                <div class="progress-track" style="margin-top: var(--space-sm);">
+                  <div class="progress-fill" id="deck-progress-fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="transcript-panel" id="transcript-panel">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <details class="drive-manifest-details">
+            <summary>
+              <i data-lucide="hard-drive" aria-hidden="true" style="width:15px;height:15px;"></i>
+              Statisches Hosting auf drive.google.com: Dateizuordnung anzeigen
+            </summary>
+            <ul class="drive-path-list">
+              <li><strong>Trailer (MP4):</strong> ./media/trailer-derezuk-1917.mp4</li>
+              <li><strong>Audio-Recap 01 (MP3):</strong> ./media/audio-01-zeile12.mp3</li>
+              <li><strong>Audio-Recap 02 (MP3):</strong> ./media/audio-02-postawy.mp3</li>
+              <li><strong>Audio-Recap 03 (MP3):</strong> ./media/audio-03-moskau.mp3</li>
+            </ul>
+          </details>
+        </section>
+      </nav>
+    </header>
+
+    <!-- KEY FIGURES ROW -->
+    <section aria-label="Kernfakten der Akte">
+      <div class="figure-grid">
+        <div class="figure-card">
+          <span class="index-num">01 · Soldat</span>
+          <div class="value">21 Jahre</div>
+          <p class="caption">Feodossij Seliwerstowitsch Derezjuk, verheirateter Bauer aus Ternawka (Wolhynien).</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">02 · Aufnahme</span>
+          <div class="value">15. Aug. 1917</div>
+          <p class="caption">Lazarett Nr. 5 im Haus Boldyrew (Jauski-Boulevard 13, Moskau), Akte Nr. 9653.</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">03 · Bahndistanz</span>
+          <div class="value">~700 km</div>
+          <p class="caption">Direktstrecke vom Abschnitt Postawy über Polozk, Witebsk und Smolensk nach Moskau.</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">04 · Regimentsverlust</span>
+          <div class="value">1 Soldat</div>
+          <p class="caption">Einziger gemeldeter Gefechtsverlust im 32. Regiment zwischen 7. und 14. August.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: INTERACTIVE HOSPITAL CARD INSPECTOR -->
+    <section class="story-section" id="karte">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Spur 01</span>
+          <span class="dossier-meta">Moskauer Aufnahme-Benachrichtigung · Akte 9653</span>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Zeile 12 ändert alles: Wie ein einziger Tintenstrich die Diagnose umschrieb</h2>
+
+      <div class="two-col-split">
+        <div class="prose-col">
+          <p>
+            Auf den ersten Blick wirkt die Archivkarte aus dem Portal „Zum Gedenken an die Helden des Großen Krieges 1914–1918“ (gwar.mil.ru) wie eine Routineakte: Am <strong>15. August 1917</strong> wird der 21-jährige Gemeine <strong>Feodossij Seliwerstowitsch Derezjuk</strong> über den großen Moskauer Verteilerpunkt <em>Annenhof-Hain</em> in das städtische Lazarett Nr. 5 eingeliefert.
+          </p>
+          <p>
+            Dieses provisorische Lazarett befand sich im privaten Mietshaus des Eigentümers Boldyrew – historische Moskauer Krankenhausverzeichnisse weisen das Mietshaus Boldyrew am <strong>Jauski-Boulevard 13</strong> aus.
+          </p>
+          <p>
+            Entscheidend ist jedoch Zeile 12: Eine erste schnelle Lesart deutete die handschriftliche Unterstreichung als <em>„leichte Schusswunde (Gewehrkugel)“</em>. Doch beim genauen Hinsehen verläuft der Tintenstrich unter <strong>„Kontusion“</strong> und erfasst das Wort <strong>„schwer“</strong> – ergänzt um die handschriftliche Notiz <em>„am ganzen Körper“</em>. Das passt exakt zu einer schweren Druckwellen- oder Verschüttungskontusion ohne Knochenbruch.
+          </p>
+
+          <div class="reading-callout" id="reading-callout">
+            <strong>Aktuelle Lesart (Korrigierter Archivbefund):</strong> Schwere Kontusion am ganzen Körper ohne Knochenschaden. Damit rückt ein Minen- oder Granateinschlag unmittelbar in den Fokus – und wirft sofort die Frage nach dem exakten Fronttag auf.
+          </div>
+        </div>
+
+        <div class="card-inspector">
+          <div class="card-inspector-header">
+            <span class="card-doc-id">Kopfzeile: Дерезюкъ 284 · Nr. 9653</span>
+            <div class="btn-row">
+              <button type="button" class="btn-briefing" id="btn-read-first" onclick="setCardReading('first')">Erste Lesart (Irrtum)</button>
+              <button type="button" class="btn-briefing is-selected" id="btn-read-corrected" onclick="setCardReading('corrected')">Korrigierte Lesart</button>
+            </div>
+          </div>
+
+          <table class="card-fields-table">
+            <thead>
+              <tr>
+                <th>Feld</th>
+                <th>Eintrag (Übersetzung &amp; Original)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Hospital / Nr.</strong></td>
+                <td>Lazarett Nr. 5, Haus Boldyrew (Jauski-Boulevard 13) · Akte 9653
+                  <span class="orig-ru">Госпиталь № 5 д. Болдырева · № ист. бол. 9653</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Eingeliefert / Von</strong></td>
+                <td>15. August 1917 · aus Annenhof-Hain (Verteilerpunkt Moskau)
+                  <span class="orig-ru">Поступилъ: 15 Авг. 1917 г. · Аненгоф. роща</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Person &amp; Herkunft</strong></td>
+                <td>Derezjuk, Feodossij Seliwerstowitsch · 21 J., verh., Bauer · Gouv. Wolhynien, Kr. Isjaslaw, Wolost Ternawka
+                  <span class="orig-ru">Дерезюкъ Феодосий Селивестович · Волынск. губ., Изяславск. у., Тернавск. вол.</span>
+                </td>
+              </tr>
+              <tr class="is-highlighted">
+                <td><strong>10–11. Truppenteil</strong></td>
+                <td>Gemeiner · 32. Inf.-Regiment Krementschug, <strong>2. Kompanie</strong>
+                  <span class="orig-ru">ряд. · 32. Кременчугск. п-ка 2 рота</span>
+                </td>
+              </tr>
+              <tr class="is-alert-row" id="row-zeile-12">
+                <td><strong>12. Verwundung / Kontusion</strong></td>
+                <td id="cell-zeile-12">
+                  Unterstrichen: <strong>Kontusion, schwer</strong>, ohne Knochenschaden · Zusatz: <strong>am ganzen Körper</strong>
+                  <span class="orig-ru">подчеркнуто: контузия, тяжелое, безъ повр. костей · от руки: всего тела</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: WAR DIARY TIMELINE -->
+    <section class="story-section" id="tagebuch">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Spur 02</span>
+          <span class="dossier-meta">Kriegstagebuch 32. Regiment · RGVIA Fonds 2646, Blatt 683 ff.</span>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Sieben Tage bei Postawy – und im gesamten Regiment nur ein einziger Verwundeter</h2>
+
+      <div class="prose-col">
+        <p>
+          Wo stand das 32. Infanterie-Regiment Krementschug in jenen Tagen? Während erste Vermutungen auf den Raum Baranowitschi zeigten, liefert das digitalisierte Kriegstagebuch den genauen Beweis: Das Regiment lag im <strong>Abschnitt Postawy</strong> (heute Rajon Pastawy im Gebiet Wizebsk, Belarus, nördlich des Narotsch-Sees) bei den Dörfern <strong>Romelki, Kaschizy, Botwiny, Lipniki</strong> sowie am <strong>See Orino</strong> und <strong>See Dolscha</strong>.
+        </p>
+        <p>
+          Zwischen dem 7. und 14. August 1917 war es dort auffallend ruhig – mit genau einer Ausnahme am <strong>13. August</strong>, die jedoch nicht die 2., sondern die <strong>10. Kompanie</strong> traf.
+        </p>
+      </div>
+
+      <div class="diary-timeline-wrap">
+        <div class="diary-day-list" role="tablist" aria-label="Tagebucheinträge 7. bis 14. August 1917">
+          <button type="button" class="diary-day-btn" id="day-btn-0" onclick="selectDiaryDay(0)">
+            <span class="diary-day-date">7.–10. August 1917</span>
+            <span class="diary-day-status">0 Verluste</span>
+          </button>
+          <button type="button" class="diary-day-btn" id="day-btn-1" onclick="selectDiaryDay(1)">
+            <span class="diary-day-date">11. August 1917 · Blatt 683</span>
+            <span class="diary-day-status">0 Verluste</span>
+          </button>
+          <button type="button" class="diary-day-btn" id="day-btn-2" onclick="selectDiaryDay(2)">
+            <span class="diary-day-date">12. August 1917 · Blatt 683</span>
+            <span class="diary-day-status">0 Verluste</span>
+          </button>
+          <button type="button" class="diary-day-btn is-active" id="day-btn-3" onclick="selectDiaryDay(3)">
+            <span class="diary-day-date">13. August 1917</span>
+            <span class="diary-day-status has-casualty">1 Soldat (10. Komp.)</span>
+          </button>
+          <button type="button" class="diary-day-btn" id="day-btn-4" onclick="selectDiaryDay(4)">
+            <span class="diary-day-date">14. August 1917</span>
+            <span class="diary-day-status">0 Verluste</span>
+          </button>
+        </div>
+
+        <div class="diary-detail-card" id="diary-detail-card">
+          <span class="index-num" id="diary-detail-kicker">13. AUGUST 1917 · ABSCHNITT POSTAWY &amp; LIPNIKI</span>
+          <blockquote class="diary-quote" id="diary-detail-quote">
+            „Im Abschnitt des Regiments ruhig. Auf den Abschnitt der 10. Kompanie feuerte der Gegner 15 Minen ab, durch einen Splitter wurde ein Soldat verwundet. 2 unserer Aeroplane flogen über dem Städtchen Postawy, und um 11 Uhr 45 Min. flog ein feindlicher Aeroplan über das Dorf Lipniki, kehrte aber unter Beschuss unserer Artillerie um.“
+          </blockquote>
+          <p id="diary-detail-analysis" style="margin:0;">
+            Dieser Eintrag ist der einzige dokumentierte Kampfverlust im gesamten Regiment zwischen dem 7. und 14. August. Ein naher Mineneinschlag erklärt sowohl die Frontmeldung („durch Splitter verwundet“) als auch eine schwere Ganzkörper-Kontusion durch die Druckwelle.
+          </p>
+          <div class="diary-facts-grid">
+            <div class="diary-fact-box">
+              <span class="diary-fact-label">Betroffene Einheit</span>
+              <span class="diary-fact-val" id="diary-fact-unit">10. Kompanie</span>
+            </div>
+            <div class="diary-fact-box">
+              <span class="diary-fact-label">Ortsbezug im Blatt</span>
+              <span class="diary-fact-val" id="diary-fact-place">Postawy / Dorf Lipniki</span>
+            </div>
+            <div class="diary-fact-box">
+              <span class="diary-fact-label">Personenverluste</span>
+              <span class="diary-fact-val" id="diary-fact-loss">1 Verwundeter</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: VECTOR MAP (POSTAWY -> POLOTSK -> VITEBSK -> SMOLENSK -> MOSCOW) -->
+    <section class="story-section" id="route">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Spur 03</span>
+          <span class="dossier-meta">Geografie &amp; Eisenbahnlogistik · 650–700 km Ost-West-Achse</span>
+        </div>
+      </div>
+
+      <h2 class="section-heading">48 Stunden auf der Schiene: Konnte ein Verwundeter vom 13. August schon am 15. in Moskau sein?</h2>
+
+      <div class="prose-col">
+        <p>
+          Die Antwort lautet: <strong>Ja.</strong> Zwischen dem Frontraum Postawy (über den nahen Bahnanschluss Postawy bzw. Krulewschtschina / Polozk) und Moskau verläuft die direkte Eisenbahnlinie <strong>Polozk – Witebsk – Smolensk – Moskau</strong>. Im August 1917 gab es in diesem Abschnitt keine Großoffensiven, die die Gleise mit Truppentransporten verstopften – ein Sanitätszug benötigte rund <strong>1,5 bis 2 Tage</strong> bis zum Verteilerpunkt Annenhof-Hain.
+        </p>
+      </div>
+
+      <div class="map-shell">
+        <div class="btn-row" role="group" aria-label="Kartenansicht wählen">
+          <button type="button" class="btn-briefing is-selected" id="map-btn-all" onclick="focusMapStage('all')">Gesamtroute (Postawy – Moskau)</button>
+          <button type="button" class="btn-briefing" id="map-btn-front" onclick="focusMapStage('front')">Frontraum Postawy &amp; See Orino</button>
+          <button type="button" class="btn-briefing" id="map-btn-moscow" onclick="focusMapStage('moscow')">Ziel Moskau (Haus Boldyrew)</button>
+          <button type="button" class="btn-briefing" id="map-btn-origin" onclick="focusMapStage('origin')">Herkunft Wolhynien (Ternawka)</button>
+        </div>
+
+        <div id="route-map" aria-label="Vektorkarte der Evakuierungsroute von Postawy nach Moskau"></div>
+
+        <div class="map-stage-caption">
+          <p id="map-caption-text" style="margin:0;">
+            <strong>Eisenbahnachse (~650–700 km):</strong> Von der Front bei Postawy über Polozk, Witebsk und Smolensk bis zum Moskauer Verteilerpunkt Annenhof-Hain und weiter ins Lazarett Nr. 5 am Jauski-Boulevard 13.
+          </p>
+          <span class="dossier-meta">Grenzen: Natural Earth (Public Domain)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: TWO HYPOTHESES WEIGHER -->
+    <section class="story-section" id="hypothesen">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Synthese</span>
+          <span class="dossier-meta">Abwägung des Widerspruchs · 2. vs. 10. Kompanie</span>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Zwei historische Erklärungen für den Widerspruch zwischen Akte und Tagebuch</h2>
+
+      <div class="clue-list" role="group" aria-label="Indizien prüfen">
+        <button type="button" class="clue-btn is-active" id="clue-btn-0" onclick="selectClue(0)">
+          <span><strong>Indiz 01:</strong> „10. Kompanie“ im Tagebuch vs. „2. Kompanie“ auf der Karte</span>
+          <span class="badge-tag">Stützt Hypothese A</span>
+        </button>
+        <button type="button" class="clue-btn" id="clue-btn-1" onclick="selectClue(1)">
+          <span><strong>Indiz 02:</strong> Minensplitter am 13. August + Ganzkörper-Kontusion am 15. August</span>
+          <span class="badge-tag">Stützt Hypothese A</span>
+        </button>
+        <button type="button" class="clue-btn" id="clue-btn-2" onclick="selectClue(2)">
+          <span><strong>Indiz 03:</strong> Lücke vor dem 7. August (Marsch oder frühere Gefechte)</span>
+          <span class="badge-tag">Stützt Hypothese B</span>
+        </button>
+      </div>
+
+      <div class="reading-callout" id="clue-callout">
+        <strong>Indiz-Analyse:</strong> Ein schwer kontusionierter Soldat konnte in Moskau nur eingeschränkt Auskunft geben – oder der Schreiber übertrug einen flüchtigen Begleitzettel. In russischer Schreibschrift lässt sich eine hastige „10“ leicht als „2“ oder „12“ verlesen.
+      </div>
+
+      <div class="hypothesis-grid">
+        <article class="hypothesis-card is-emphasized" id="hyp-a">
+          <span class="badge-tag">Hypothese A · Wahrscheinlicher</span>
+          <h3 style="font-family: var(--font-headline); font-size: 1.35rem; margin: 0;">Schreibfehler im Hinterland + 48-Stunden-Evakuierung</h3>
+          <p style="margin:0;">
+            Feodossij Derezjuk war genau jener Soldat, der am <strong>13. August</strong> bei den 15 Mineneinschlägen auf die 10. Kompanie durch Druckwelle und Splitter schwer kontusioniert wurde. Der Sanitätszug brachte ihn bei freien Gleisen innerhalb von 1,5–2 Tagen nach Moskau (15. August), wo ein Lazarettschreiber die „10.“ versehentlich als „2. Kompanie“ eintrug.
+          </p>
+        </article>
+
+        <article class="hypothesis-card" id="hyp-b">
+          <span class="badge-tag">Hypothese B · Alternative</span>
+          <h3 style="font-family: var(--font-headline); font-size: 1.35rem; margin: 0;">Kontusion vor dem 7. August + gestaffelte Etappenfahrt</h3>
+          <p style="margin:0;">
+            Derezjuk gehörte tatsächlich zur <strong>2. Kompanie</strong>. Da zwischen dem 7. und 14. August im Tagebuch keine Verluste der 2. Kompanie stehen, müsste er seine schwere Kontusion bereits <strong>vor dem 7. August</strong> (etwa vom 4.–6. August während des Marsches oder vorheriger Gefechte vor dem Bezug der ruhigen Postawy-Stellung) erlitten haben – mit 9–12 Tagen Transport über frontnahe Feldlazarette.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="dossier-footer">
+      <span class="footer-label">Quellen &amp; Archivnachweise</span>
+      <p style="margin:0;">
+        Archivportal „Zum Gedenken an die Helden des Großen Krieges 1914–1918“ (gwar.mil.ru): Aufnahmekarte Moskauer Städtische Verwaltung, Lazarett Nr. 5 im Haus Boldyrew (Akte Nr. 9653, Derezjuk Feodossij Seliwerstowitsch, 15.08.1917); Kriegstagebuch des 32. Infanterie-Regiments Krementschug (RGVIA Fonds 2646, Findbuch 1, Akte 33, Blatt 683 u. angrenzende Blätter, 7.–14.08.1917); Moskauer Lazarettverzeichnisse (Jauski-Boulevard 13). Kartenbasis: Natural Earth (Public Domain) via TopoJSON.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. MILLENNIAL HEADER HOOKS: VIDEO TRAILER & 3 AUDIO-RECAPS
+    // =========================================================================
+    const MEDIA_CATALOG = {
+      trailer: {
+        kicker: `VIDEOTRAILER · INTERAKTIVE VORSCHAU (./media/trailer-derezuk-1917.mp4)`,
+        title: `90-Sekunden-Cut: Eine Karte, zwei Fronten`,
+        durationSec: 85,
+        beats: [
+          {
+            time: `00:00 – 00:20`,
+            tag: `SZENE 01 / 04 · DER FUND`,
+            headline: `Ein 21-jähriger Bauer taucht am 15. August 1917 in Moskau auf`,
+            caption: `Lazarett Nr. 5 im Haus Boldyrew, Jauski-Boulevard 13: Akte 9653 nennt Feodossij Derezjuk aus Wolhynien – eingeliefert über den Verteilerpunkt Annenhof-Hain.`
+          },
+          {
+            time: `00:20 – 00:42`,
+            tag: `SZENE 02 / 04 · DER PLOT-TWIST`,
+            headline: `Zeile 12 kippt die Diagnose: Keine leichte Schusswunde`,
+            caption: `Ein genauer Blick auf den Tintenstrich entlarvt den Irrtum: Unterstrichen sind „Kontusion“ und „schwer“ – mit dem Zusatz „am ganzen Körper“.`
+          },
+          {
+            time: `00:42 – 01:05`,
+            tag: `SZENE 03 / 04 · DAS KRIEGSTAGEBUCH`,
+            headline: `Im Abschnitt Postawy gibt es in sieben Tagen nur einen Treffer`,
+            caption: `Blatt 683 zeigt: Am 13. August treffen 15 Minen die 10. Kompanie – ein einziger Soldat wird verwundet. Aber Derezjuks Karte nennt die 2. Kompanie.`
+          },
+          {
+            time: `01:05 – 01:25`,
+            tag: `SZENE 04 / 04 · DIE FRAGE`,
+            headline: `700 Kilometer in 48 Stunden – Zufall oder Zahlendreher?`,
+            caption: `Schaffte es der Sanitätszug bis zum 15. August nach Moskau? Scrolle durch das Dossier und wiege beide Spuren selbst gegeneinander ab.`
+          }
+        ]
+      },
+      audio1: {
+        kicker: `AUDIO-RECAP 01 · ARCHIV-CHECK (./media/audio-01-zeile12.mp3)`,
+        title: `Plot-Twist in Zeile 12: Die Tinte lügt nicht`,
+        durationSec: 190,
+        beats: [
+          {
+            time: `00:00 – 00:55`,
+            tag: `KAPITEL 01 / 03 · HAUS BOLDYREW`,
+            headline: `Ein Mietshaus wird zum Kriegslazarett`,
+            caption: `Mitten im August 1917 landet der 21-jährige Soldat Feodossij Derezjuk aus Ternawka im städtischen Lazarett Nr. 5 am Jauski-Boulevard 13 in Moskau.`
+          },
+          {
+            time: `00:55 – 02:05`,
+            tag: `KAPITEL 02 / 03 · DIE KORREKTUR`,
+            headline: `Warum „leicht“ völlig falsch gelesen war`,
+            caption: `Beim zweiten Blick fällt auf: Die Tinte streift nicht „leicht“, sondern unterstreicht „Kontusion“ und „schwer“ – ohne Knochenschaden, aber am ganzen Körper.`
+          },
+          {
+            time: `02:05 – 03:10`,
+            tag: `KAPITEL 03 / 03 · DIE BEDEUTUNG`,
+            headline: `Druckwelle statt Gewehrkugel`,
+            caption: `Eine Ganzkörper-Kontusion deutet auf einen nahen Minen- oder Granateinschlag hin. Genau das schlägt die Brücke zum Front-Tagebuch seines Regiments.`
+          }
+        ]
+      },
+      audio2: {
+        kicker: `AUDIO-RECAP 02 · FRONT-LOGBUCH (./media/audio-02-postawy.mp3)`,
+        title: `Stille Woche am See Orino: Das Front-Tagebuch`,
+        durationSec: 225,
+        beats: [
+          {
+            time: `00:00 – 01:10`,
+            tag: `KAPITEL 01 / 03 · ORTSKORREKTUR`,
+            headline: `Nicht Baranowitschi – sondern Postawy in Belarus`,
+            caption: `Das Tagebuch des 32. Regiments Krementschug verortet die Gräben exakt bei Romelki, Kaschizy, Botwiny, Lipniki und am See Orino nördlich des Narotsch-Sees.`
+          },
+          {
+            time: `01:10 – 02:25`,
+            tag: `KAPITEL 02 / 03 · 11.–12. AUGUST`,
+            headline: `Zerschossene Wasserfässer und ein Spähtrupp am See`,
+            caption: `Am 11. August trifft es im Graben Nr. 9 ein Wasserfass der 3. Kompanie. Am 12. August treiben Wachen feindliche Späher ab; eine Patrouille bestattet einen Toten am Seeufer.`
+          },
+          {
+            time: `02:25 – 03:45`,
+            tag: `KAPITEL 03 / 03 · 13. AUGUST`,
+            headline: `15 Minen auf die 10. Kompanie`,
+            caption: `Erst am 13. August fällt der einzige Verlust der gesamten Woche: Ein Soldat der 10. Kompanie wird von einem Minensplitter getroffen – während Flugzeuge über Postawy kreisen.`
+          }
+        ]
+      },
+      audio3: {
+        kicker: `AUDIO-RECAP 03 · LOGISTIK & THESEN (./media/audio-03-moskau.mp3)`,
+        title: `48h-Express nach Moskau oder Zahlendreher „10 vs. 2“?`,
+        durationSec: 175,
+        beats: [
+          {
+            time: `00:00 – 00:55`,
+            tag: `KAPITEL 01 / 03 · 700 KILOMETER`,
+            headline: `Freie Gleise über Polozk, Witebsk und Smolensk`,
+            caption: `Weil an diesem ruhigen Frontabschnitt im August 1917 keine Offensiven die Schienen blockieren, schafft ein Sanitätszug die 650 bis 700 Kilometer in rund 1,5 bis 2 Tagen.`
+          },
+          {
+            time: `00:55 – 01:55`,
+            tag: `KAPITEL 02 / 03 · SCHREIBERFEHLER?`,
+            headline: `Wenn aus einer „10“ eine „2“ wird`,
+            caption: `Ein schwer kontusionierter Soldat spricht undeutlich, und ein überlasteter Lazarettschreiber verliest auf dem Begleitzettel leicht die Ziffern 10 und 2.`
+          },
+          {
+            time: `01:55 – 02:55`,
+            tag: `KAPITEL 03 / 03 · DIE ZWEITE SPUR`,
+            headline: `Oder lag das Ereignis vor dem 7. August?`,
+            caption: `Blieb Derezjuk tatsächlich in der 2. Kompanie, muss ihn die Druckwelle schon vor dem 7. August erwischt haben – mit 9 bis 12 Tagen Etappenreise nach Moskau.`
+          }
+        ]
+      }
+    };
+
+    let activeMediaId = 'trailer';
+    let activeBeatIndex = 0;
+    let isPlayingMedia = false;
+    let voiceEnabled = false;
+    let playbackTimer = null;
+    let synth = null;
+
+    function openMediaHook(mediaId) {
+      if (!MEDIA_CATALOG[mediaId]) return;
+      activeMediaId = mediaId;
+      activeBeatIndex = 0;
+      stopPlaybackLoop();
+
+      const deck = document.getElementById('media-deck');
+      if (deck) {
+        deck.classList.add('is-open');
+        deck.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      const hookIds = ['hook-trailer', 'hook-audio1', 'hook-audio2', 'hook-audio3'];
+      const mapKey = {
+        'hook-trailer': 'trailer',
+        'hook-audio1': 'audio1',
+        'hook-audio2': 'audio2',
+        'hook-audio3': 'audio3'
+      };
+      hookIds.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.toggle('is-active', mapKey[id] === mediaId);
+        }
+      });
+
+      renderMediaDeck();
+    }
+
+    function closeMediaDeck() {
+      stopPlaybackLoop();
+      const deck = document.getElementById('media-deck');
+      if (deck) deck.classList.remove('is-open');
+      ['hook-trailer', 'hook-audio1', 'hook-audio2', 'hook-audio3'].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('is-active');
+      });
+    }
+
+    function renderMediaDeck() {
+      const item = MEDIA_CATALOG[activeMediaId];
+      if (!item) return;
+      const beat = item.beats[activeBeatIndex] || item.beats[0];
+
+      const kickerEl = document.getElementById('deck-kicker');
+      const titleEl = document.getElementById('deck-title');
+      const tagEl = document.getElementById('scene-tag');
+      const headEl = document.getElementById('scene-headline');
+      const capEl = document.getElementById('scene-caption');
+      const fillEl = document.getElementById('deck-progress-fill');
+      const panelEl = document.getElementById('transcript-panel');
+
+      if (kickerEl) kickerEl.textContent = item.kicker;
+      if (titleEl) titleEl.textContent = item.title;
+      if (tagEl) tagEl.textContent = beat.tag;
+      if (headEl) headEl.textContent = beat.headline;
+      if (capEl) capEl.textContent = beat.caption;
+
+      const pct = Math.round(((activeBeatIndex + 1) / item.beats.length) * 100);
+      if (fillEl) fillEl.style.width = pct + '%';
+
+      if (panelEl) {
+        panelEl.innerHTML = '';
+        item.beats.forEach(function(b, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'transcript-beat' + (idx === activeBeatIndex ? ' is-current' : '');
+          btn.onclick = function() { selectBeat(idx); };
+          btn.innerHTML = `<span class="transcript-beat-time">${b.time}</span><strong>${b.headline}</strong>`;
+          panelEl.appendChild(btn);
+        });
+      }
+
+      updateWaveformVisual();
+    }
+
+    function selectBeat(idx) {
+      const item = MEDIA_CATALOG[activeMediaId];
+      if (!item || idx < 0 || idx >= item.beats.length) return;
+      activeBeatIndex = idx;
+      renderMediaDeck();
+      if (isPlayingMedia) {
+        triggerBeatAudioCue();
+      }
+    }
+
+    function toggleMediaPlayback() {
+      if (isPlayingMedia) {
+        stopPlaybackLoop();
+      } else {
+        startPlaybackLoop();
+      }
+    }
+
+    function startPlaybackLoop() {
+      isPlayingMedia = true;
+      const playLabel = document.getElementById('deck-play-label');
+      if (playLabel) playLabel.textContent = `Pause`;
+      triggerBeatAudioCue();
+
+      if (playbackTimer) clearInterval(playbackTimer);
+      playbackTimer = setInterval(function() {
+        const item = MEDIA_CATALOG[activeMediaId];
+        if (!item) return;
+        if (activeBeatIndex + 1 < item.beats.length) {
+          activeBeatIndex += 1;
+          renderMediaDeck();
+          triggerBeatAudioCue();
+        } else {
+          stopPlaybackLoop();
+        }
+      }, 4200);
+    }
+
+    function stopPlaybackLoop() {
+      isPlayingMedia = false;
+      if (playbackTimer) {
+        clearInterval(playbackTimer);
+        playbackTimer = null;
+      }
+      const playLabel = document.getElementById('deck-play-label');
+      if (playLabel) playLabel.textContent = `Vorschau starten`;
+      if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+      updateWaveformVisual();
+    }
+
+    function toggleGermanVoice() {
+      voiceEnabled = !voiceEnabled;
+      const label = document.getElementById('deck-voice-label');
+      if (label) {
+        label.textContent = voiceEnabled ? `Sprachausgabe: Ein` : `Sprachausgabe: Aus`;
+      }
+      if (!voiceEnabled && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      } else if (voiceEnabled && isPlayingMedia) {
+        speakCurrentBeat();
+      }
+    }
+
+    function triggerBeatAudioCue() {
+      updateWaveformVisual();
+      try {
+        if (typeof Tone !== 'undefined') {
+          if (Tone.context && Tone.context.state !== 'running') {
+            Tone.start();
+          }
+          if (!synth) {
+            synth = new Tone.Synth({
+              oscillator: { type: 'triangle' },
+              envelope: { attack: 0.04, decay: 0.25, sustain: 0.1, release: 0.6 }
+            }).toDestination();
+            synth.volume.value = -20;
+          }
+          const notes = ['D4', 'F4', 'A4', 'C5'];
+          synth.triggerAttackRelease(notes[activeBeatIndex % notes.length], '8n');
+        }
+      } catch (e) {
+        // Audio cue gracefully ignored if blocked
+      }
+      if (voiceEnabled) {
+        speakCurrentBeat();
+      }
+    }
+
+    function speakCurrentBeat() {
+      if (!window.speechSynthesis) return;
+      const item = MEDIA_CATALOG[activeMediaId];
+      if (!item) return;
+      const beat = item.beats[activeBeatIndex];
+      if (!beat) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(beat.headline + '. ' + beat.caption);
+      utter.lang = 'de-DE';
+      utter.rate = 1.04;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function updateWaveformVisual() {
+      const row = document.getElementById('waveform-row');
+      if (!row) return;
+      const bars = row.querySelectorAll('.wave-bar');
+      bars.forEach(function(bar, idx) {
+        const seed = (idx * 17 + activeBeatIndex * 11) % 75;
+        const heightPct = isPlayingMedia ? (25 + seed) : (18 + (idx % 4) * 10);
+        bar.style.height = heightPct + '%';
+        bar.classList.toggle('is-lit', isPlayingMedia && (idx <= (activeBeatIndex + 1) * 4));
+      });
+    }
+
+    // =========================================================================
+    // 2. HOSPITAL CARD READING TOGGLE
+    // =========================================================================
+    function setCardReading(mode) {
+      const btnFirst = document.getElementById('btn-read-first');
+      const btnCorr = document.getElementById('btn-read-corrected');
+      const cell = document.getElementById('cell-zeile-12');
+      const callout = document.getElementById('reading-callout');
+
+      if (btnFirst) btnFirst.classList.toggle('is-selected', mode === 'first');
+      if (btnCorr) btnCorr.classList.toggle('is-selected', mode === 'corrected');
+
+      if (!cell || !callout) return;
+
+      if (mode === 'first') {
+        cell.innerHTML = `Erste Fehllesung: <strong>leicht, Schusswunde (Gewehrkugel)</strong>, ohne Knochenschaden · Zusatz: <em>am ganzen Körper</em> <span class="orig-ru">Irrtum: Tintenstrich wurde zu hoch bei „легкое, огнестрельн.“ verortet</span>`;
+        callout.innerHTML = `<strong>Erste Lesart (verworfen):</strong> Eine „leichte Schusswunde am ganzen Körper“ ergab medizinisch kaum Sinn und wirkte wie ein Schreibversehen bei der Aufnahme.`;
+      } else {
+        cell.innerHTML = `Unterstrichen: <strong>Kontusion, schwer</strong>, ohne Knochenschaden · Zusatz: <strong>am ganzen Körper</strong> <span class="orig-ru">подчеркнуто: контузия, тяжелое, безъ повр. костей · от руки: всего тела</span>`;
+        callout.innerHTML = `<strong>Aktuelle Lesart (Korrigierter Archivbefund):</strong> Schwere Kontusion am ganzen Körper ohne Knochenschaden. Damit rückt ein Minen- oder Granateinschlag unmittelbar in den Fokus – und wirft sofort die Frage nach dem exakten Fronttag auf.`;
+      }
+    }
+
+    // =========================================================================
+    // 3. WAR DIARY TIMELINE (AUG 7 - 14, 1917)
+    // =========================================================================
+    const DIARY_DAYS = [
+      {
+        kicker: `7.–10. AUGUST 1917 · STELLUNGSWECHSEL`,
+        quote: `„Das Regiment löst Einheiten ab und bezieht neue Stellungen im Raum der Dörfer Romelki, Kaschizy, Botwiny und am See Dolscha.“`,
+        analysis: `In diesen vier Tagen verzeichnet das Kriegstagebuch des 32. Infanterie-Regiments Krementschug keinerlei Menschenverluste. Die Truppe übernimmt einen ruhigen Abschnitt bei Postawy.`,
+        unit: `Regimentsstab / Ablösung`,
+        place: `Romelki, Kaschizy, Botwiny, See Dolscha`,
+        loss: `Keine Menschenverluste`
+      },
+      {
+        kicker: `11. AUGUST 1917 · BLATT 683`,
+        quote: `„Gewehrfeuerwechsel. Vom Gegner wurde der Abschnitt der 3. Kompanie beschossen, wobei im Graben Nr. 9 ein Wasserfass und ein Schutzschild zerschlagen wurden.“`,
+        analysis: `Nur Sachschaden im Graben Nr. 9 bei der 3. Kompanie – Soldaten wurden an diesem Tag laut Protokoll nicht verwundet.`,
+        unit: `3. Kompanie (Graben Nr. 9)`,
+        place: `Abschnitt Postawy`,
+        loss: `Keine Menschenverluste`
+      },
+      {
+        kicker: `12. AUGUST 1917 · BLATT 683`,
+        quote: `„Der Tag verlief bei seltenem Gewehrfeuer. Eine feindliche Batterie zerschlug im Graben Nr. 10 eine Traverse und einen Laufgraben. Um zwei Uhr versuchte ein feindlicher Spähtrupp sich den Drahtverhauen bei Graben Nr. 8 zu nähern, zog sich unter Feuer jedoch zurück. Eine unserer Patrouillen zur Erkundung der Ufer des Sees Orino fand einen stark verwesten Leichnam…“`,
+        analysis: `Trotz nächtlicher Spähtrupp-Aktivität und Artilleriebeschuss auf Graben Nr. 10 meldet das Regiment am 12. August keine eigenen Verwundeten. Der See Orino liegt südwestlich von Postawy.`,
+        unit: `Spähtrupps (Gräben Nr. 8 & 10)`,
+        place: `See Orino (südwestl. Postawy)`,
+        loss: `Keine eigenen Verluste`
+      },
+      {
+        kicker: `13. AUGUST 1917 · ABSCHNITT POSTAWY & LIPNIKI`,
+        quote: `„Im Abschnitt des Regiments ruhig. Auf den Abschnitt der 10. Kompanie feuerte der Gegner 15 Minen ab, durch einen Splitter wurde ein Soldat verwundet. 2 unserer Aeroplane flogen über dem Städtchen Postawy, und um 11 Uhr 45 Min. flog ein feindlicher Aeroplan über das Dorf Lipniki, kehrte aber unter Beschuss unserer Artillerie um.“`,
+        analysis: `Dieser Eintrag ist der einzige dokumentierte Kampfverlust im gesamten Regiment zwischen dem 7. und 14. August. Ein naher Mineneinschlag erklärt sowohl die Frontmeldung („durch Splitter verwundet“) als auch eine schwere Ganzkörper-Kontusion durch die Druckwelle.`,
+        unit: `10. Kompanie`,
+        place: `Postawy / Dorf Lipniki`,
+        loss: `1 Verwundeter (Minensplitter)`
+      },
+      {
+        kicker: `14. AUGUST 1917 · BLATT 683 FF.`,
+        quote: `„Seltener Gewehr- und Artilleriefeuerwechsel. Keine Verluste und keine Beschädigungen…“`,
+        analysis: `Auch am Vortag von Derezjuks Aufnahme in Moskau herrscht im Abschnitt Postawy Ruhe. Das Zeitfenster für eine sofortige Bahnevakuierung verweist somit exakt auf den 13. August – oder die Zeit vor dem 7. August.`,
+        unit: `Gesamtes Regiment`,
+        place: `Abschnitt Postawy`,
+        loss: `Keine Verluste`
+      }
+    ];
+
+    function selectDiaryDay(idx) {
+      const day = DIARY_DAYS[idx];
+      if (!day) return;
+
+      for (let i = 0; i < DIARY_DAYS.length; i++) {
+        const btn = document.getElementById('day-btn-' + i);
+        if (btn) btn.classList.toggle('is-active', i === idx);
+      }
+
+      const kicker = document.getElementById('diary-detail-kicker');
+      const quote = document.getElementById('diary-detail-quote');
+      const analysis = document.getElementById('diary-detail-analysis');
+      const unit = document.getElementById('diary-fact-unit');
+      const place = document.getElementById('diary-fact-place');
+      const loss = document.getElementById('diary-fact-loss');
+
+      if (kicker) kicker.textContent = day.kicker;
+      if (quote) quote.textContent = day.quote;
+      if (analysis) analysis.textContent = day.analysis;
+      if (unit) unit.textContent = day.unit;
+      if (place) place.textContent = day.place;
+      if (loss) loss.textContent = day.loss;
+    }
+
+    // =========================================================================
+    // 4. VECTOR MAP (LEAFLET + NATURAL EARTH COUNTRIES-50M, NO TILE LAYER)
+    // =========================================================================
+    let routeMap = null;
+    let routePolyline = null;
+    let originPolyline = null;
+
+    const MAP_STOPS = [
+      { id: 'postawy', name: `Postawy / See Orino & Lipniki`, desc: `Frontabschnitt des 32. Regiments (7.–14. August 1917)`, lat: 55.12, lng: 26.83, role: 'front' },
+      { id: 'polotsk', name: `Polozk`, desc: `Bahnanbindung Richtung Osten`, lat: 55.49, lng: 28.77, role: 'rail' },
+      { id: 'vitebsk', name: `Witebsk`, desc: `Eisenbahnknoten auf der Hauptachse`, lat: 55.19, lng: 30.20, role: 'rail' },
+      { id: 'smolensk', name: `Smolensk`, desc: `Weiterfahrt Richtung Moskau`, lat: 54.78, lng: 32.05, role: 'rail' },
+      { id: 'moscow', name: `Moskau (Annenhof-Hain & Jauski-Boulevard 13)`, desc: `Verteilerpunkt & Lazarett Nr. 5 im Haus Boldyrew (15. August 1917)`, lat: 55.75, lng: 37.64, role: 'dest' }
+    ];
+
+    const ORIGIN_STOP = {
+      name: `Wolhynien (Kreis Isjaslaw / Ternawka)`,
+      desc: `Geburts- und Wohnort von Feodossij Derezjuk vor dem Krieg`,
+      lat: 50.12,
+      lng: 26.82
+    };
+
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function initVectorMap() {
+      const container = document.getElementById('route-map');
+      if (!container || typeof L === 'undefined' || typeof topojson === 'undefined') return;
+
+      routeMap = L.map('route-map', {
+        center: [55.3, 32.2],
+        zoom: 5,
+        minZoom: 4,
+        maxZoom: 7,
+        scrollWheelZoom: false
+      });
+
+      routeMap.attributionControl.addAttribution('Grenzen: Natural Earth (Public Domain)');
+
+      const landFill = getCssVar('--map-land');
+      const borderStroke = getCssVar('--map-border');
+      const railColor = getCssVar('--data-1');
+      const highlightColor = getCssVar('--data-4');
+      const goldColor = getCssVar('--primary-container');
+      const inkColor = getCssVar('--on-surface');
+
+      fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json')
+        .then(function(r) { return r.json(); })
+        .then(function(topo) {
+          const geo = topojson.feature(topo, topo.objects.countries);
+          L.geoJSON(geo, {
+            style: {
+              fillColor: landFill,
+              fillOpacity: 1,
+              color: borderStroke,
+              weight: 0.9
+            }
+          }).addTo(routeMap);
+
+          const railCoords = MAP_STOPS.map(function(s) { return [s.lat, s.lng]; });
+          routePolyline = L.polyline(railCoords, {
+            color: railColor,
+            weight: 3.5,
+            dashArray: '8 5'
+          }).addTo(routeMap);
+
+          originPolyline = L.polyline([
+            [ORIGIN_STOP.lat, ORIGIN_STOP.lng],
+            [MAP_STOPS[0].lat, MAP_STOPS[0].lng]
+          ], {
+            color: highlightColor,
+            weight: 2,
+            dashArray: '4 6'
+          }).addTo(routeMap);
+
+          MAP_STOPS.forEach(function(stop) {
+            const isEnd = stop.role === 'front' || stop.role === 'dest';
+            L.circleMarker([stop.lat, stop.lng], {
+              radius: isEnd ? 8 : 5,
+              color: inkColor,
+              fillColor: stop.role === 'dest' ? goldColor : (stop.role === 'front' ? highlightColor : railColor),
+              fillOpacity: 1,
+              weight: 2
+            }).bindPopup(`<strong>${stop.name}</strong><br>${stop.desc}`).addTo(routeMap);
+          });
+
+          L.circleMarker([ORIGIN_STOP.lat, ORIGIN_STOP.lng], {
+            radius: 7,
+            color: inkColor,
+            fillColor: highlightColor,
+            fillOpacity: 0.9,
+            weight: 2
+          }).bindPopup(`<strong>${ORIGIN_STOP.name}</strong><br>${ORIGIN_STOP.desc}`).addTo(routeMap);
+
+          routeMap.fitBounds(routePolyline.getBounds(), { padding: [45, 45] });
+          routeMap.invalidateSize();
+        })
+        .catch(function() {
+          const cap = document.getElementById('map-caption-text');
+          if (cap) {
+            cap.innerHTML = `<strong>Hinweis:</strong> Vektor-Geometrie konnte im Offline-Modus nicht geladen werden. Die Achse verläuft über Postawy – Polozk – Witebsk – Smolensk – Moskau (~650–700 km).`;
+          }
+        });
+    }
+
+    function focusMapStage(stage) {
+      const stages = ['all', 'front', 'moscow', 'origin'];
+      stages.forEach(function(s) {
+        const btn = document.getElementById('map-btn-' + s);
+        if (btn) btn.classList.toggle('is-selected', s === stage);
+      });
+
+      const cap = document.getElementById('map-caption-text');
+      if (!routeMap) return;
+
+      if (stage === 'all') {
+        if (routePolyline) routeMap.fitBounds(routePolyline.getBounds(), { padding: [45, 45] });
+        if (cap) cap.innerHTML = `<strong>Eisenbahnachse (~650–700 km):</strong> Von der Front bei Postawy über Polozk, Witebsk und Smolensk bis zum Moskauer Verteilerpunkt Annenhof-Hain und weiter ins Lazarett Nr. 5 am Jauski-Boulevard 13.`;
+      } else if (stage === 'front') {
+        routeMap.flyTo([55.12, 26.83], 6, { duration: 0.6 });
+        if (cap) cap.innerHTML = `<strong>Frontraum Postawy (Belarus):</strong> Stellung des 32. Krementschuger Regiments bei Romelki, Kaschizy, Botwiny, Lipniki und am See Orino.`;
+      } else if (stage === 'moscow') {
+        routeMap.flyTo([55.75, 37.64], 6, { duration: 0.6 });
+        if (cap) cap.innerHTML = `<strong>Ziel Moskau (15. August 1917):</strong> Ankunft über den Verteilerpunkt Annenhof-Hain, Aufnahme im städtischen Lazarett Nr. 5 (Haus Boldyrew, Jauski-Boulevard 13).`;
+      } else if (stage === 'origin') {
+        if (originPolyline) routeMap.fitBounds(originPolyline.getBounds(), { padding: [45, 45] });
+        if (cap) cap.innerHTML = `<strong>Herkunft Wolhynien:</strong> Derezjuk stammte aus der Wolost Ternawka (Kreis Isjaslaw, Gouvernement Wolhynien) und lebte dort vor Kriegsbeginn als Bauer.`;
+      }
+    }
+
+    // =========================================================================
+    // 5. HYPOTHESIS CLUE CHECKER
+    // =========================================================================
+    const CLUE_ANALYSIS = [
+      `<strong>Indiz-Analyse (Kompanie-Abgleich):</strong> Ein schwer kontusionierter Soldat konnte in Moskau nur eingeschränkt Auskunft geben – oder der Schreiber übertrug einen flüchtigen Begleitzettel. In russischer Schreibschrift lässt sich eine hastige „10“ leicht als „2“ oder „12“ verlesen.`,
+      `<strong>Indiz-Analyse (Verletzung &amp; Zeitachse):</strong> Die Frontmeldung vom 13. August („durch Minensplitter verwundet“) und der Moskauer Befund vom 15. August („schwere Kontusion am ganzen Körper“) passen zu derselben Explosion – und zur 48-stündigen Bahnfahrt über Polozk und Smolensk.`,
+      `<strong>Indiz-Analyse (Alternative vor dem 7. August):</strong> Nur wenn Derezjuk schon vor dem 7. August (während eines Marsches oder früherer Gefechte vor dem Bezug der Stellung bei Postawy) in der 2. Kompanie verletzt wurde, entfällt der Schreibfehler – die Reise dauerte dann 9–12 Tage.`
+    ];
+
+    function selectClue(idx) {
+      for (let i = 0; i < CLUE_ANALYSIS.length; i++) {
+        const btn = document.getElementById('clue-btn-' + i);
+        if (btn) btn.classList.toggle('is-active', i === idx);
+      }
+      const callout = document.getElementById('clue-callout');
+      if (callout && CLUE_ANALYSIS[idx]) {
+        callout.innerHTML = CLUE_ANALYSIS[idx];
+      }
+      const hypA = document.getElementById('hyp-a');
+      const hypB = document.getElementById('hyp-b');
+      if (hypA && hypB) {
+        hypA.classList.toggle('is-emphasized', idx !== 2);
+        hypB.classList.toggle('is-emphasized', idx === 2);
+      }
+    }
+
+    // =========================================================================
+    // INIT ON DOM READY
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+      updateWaveformVisual();
+      initVectorMap();
+    });
+  </script>
+</body>
+</html>
