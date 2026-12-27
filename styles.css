@@ -1831,5 +1831,42 @@ body {
   text-decoration-color: var(--primary);
 }
 
+/* Broadsheet styling for Leaflet zoom and layer switcher under +/- */
+.leaflet-control-zoom,
+.leaflet-control-layers {
+  border: 1px solid var(--outline) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: var(--background) !important;
+}
+
+.leaflet-control-zoom a {
+  border-radius: 0 !important;
+  color: var(--on-surface) !important;
+  background: var(--background) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: var(--surface-container) !important;
+  color: var(--primary) !important;
+}
+
+.leaflet-control-layers-expanded {
+  padding: 6px 10px !important;
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  line-height: 1.45;
+}
+
+.leaflet-control-layers-base label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+
 
 
