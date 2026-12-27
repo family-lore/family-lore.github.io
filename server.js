@@ -21,6 +21,8 @@ app.get('/styles.css', (_req, res) => {
   res.type('text/css').sendFile(path.join(__dirname, 'styles.css'));
 });
 
+app.use('/media', express.static(path.join(__dirname, 'media')));
+
 app.get('/favicon.ico', (_req, res) => {
   res.status(204).end();
 });
