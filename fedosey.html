@@ -45,12 +45,30 @@
 
       <div class="masthead">
         <h1>Феодосий Селиверстович Дерезюк: хроника августа 1917 года</h1>
-        <p class="standfirst">
-          Документальный портрет нашего предка — рядового 32-го пехотного Кременчугского полка. Сопоставление московской госпитальной карточки № 9653 и полевого Журнала военных действий из РГВИА позволило установить точный участок фронта под Поставами и восстановить путь его эвакуации.
-        </p>
-        <div class="byline-row">
-          <span class="tag">Памятный выпуск для потомков рода</span>
-          <span class="byline-meta">По материалам gwar.mil.ru и РГВИА (ф. 2646, оп. 1, д. 33)</span>
+        <div class="masthead-body">
+          <div class="masthead-copy">
+            <p class="standfirst">
+              Документальный портрет нашего предка — рядового 32-го пехотного Кременчугского полка. Сопоставление московской госпитальной карточки № 9653 и полевого Журнала военных действий из РГВИА позволило установить точный участок фронта под Поставами и восстановить путь его эвакуации.
+            </p>
+            <div class="byline-row">
+              <span class="tag">Памятный выпуск для потомков рода</span>
+              <span class="byline-meta">По материалам gwar.mil.ru и РГВИА (ф. 2646, оп. 1, д. 33)</span>
+            </div>
+          </div>
+          <figure class="masthead-portrait">
+            <a href="./media/portrait-fedosey.jpg" class="masthead-portrait-link" onclick="openImageLightbox(event, this.getAttribute('href'), 'Феодосий Селиверстович Дерезюк (ок. 1896 г. р.)')">
+              <img src="./media/portrait-fedosey.jpg" alt="Портрет Феодосия Селиверстовича Дерезюка" class="masthead-portrait-img" onerror="this.parentElement.classList.add('is-fallback');">
+              <div class="masthead-portrait-fallback" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="4" width="52" height="56"/>
+                  <circle cx="32" cy="24" r="10"/>
+                  <path d="M14 54c1.5-10 8.5-16 18-16s16.5 6 18 16"/>
+                </svg>
+                <span>Портрет<br>portrait-fedosey.jpg</span>
+              </div>
+            </a>
+            <figcaption class="masthead-portrait-caption">Ф. С. Дерезюк (ок. 1896 г. р.)</figcaption>
+          </figure>
         </div>
       </div>
 
@@ -77,10 +95,10 @@
         </div>
       </div>
 
-      <!-- HEADER MEDIA SUBSECTIONS (stacked collapsed <details>) -->
+      <!-- HEADER MEDIA SUBSECTIONS (stacked collapsed <details> with 30%/70% tables) -->
       <nav class="media-hooks-shell" aria-label="Медиаматериалы и архив">
         <div class="media-hooks-top">
-          <p class="media-hooks-kicker">Материалы дела · медиа, документы, фото и карты</p>
+          <p class="media-hooks-kicker">Материалы дела · медиа, документы, фото, карты и ссылки</p>
           <span class="media-host-tag">Хранение: ./media/</span>
         </div>
 
@@ -97,25 +115,36 @@
                 <svg class="media-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </span>
             </summary>
-            <ul class="media-details-list" aria-label="Список видеотрейлеров">
-              <li>
-                <a href="./media/trailer-derezuk-1917.mp4" class="media-hook-link is-trailer" id="hook-trailer" onclick="openFullscreenMedia(event, this.getAttribute('href'), 'video', '90-секундный обзор: одна карточка, два участка фронта')">
-                  <div class="media-hook-head">
-                    <span class="media-format-badge trailer">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
-                      Видеотрейлер
-                    </span>
-                    <span class="media-duration">01:25 мин.</span>
-                  </div>
-                  <h2 class="media-hook-title">90-секундный обзор: одна карточка, два участка фронта</h2>
-                  <p class="media-hook-tease">Почему из «легкого пулевого ранения» в строке 12 выросла версия о тяжелой контузии всего тела.</p>
-                  <div class="media-hook-footer">
-                    <span>./media/trailer-derezuk-1917.mp4</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-                  </div>
-                </a>
-              </li>
-            </ul>
+            <div class="media-table-wrap">
+              <table class="media-table" aria-label="Список видеотрейлеров">
+                <tbody>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="./media/trailer-derezuk-1917.mp4" class="media-thumb-link" aria-label="Смотреть: 90-секундный обзор" onclick="openFullscreenMedia(event, this.getAttribute('href'), 'video', '90-секундный обзор: одна карточка, два участка фронта')">
+                        <div class="media-thumb-box is-trailer">
+                          <img src="./media/thumb-trailer-derezuk-1917.jpg" alt="Превью видеотрейлера" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">Видео · MP4</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge trailer">Видеотрейлер</span>
+                          <span class="media-duration">01:25 мин.</span>
+                        </div>
+                        <a href="./media/trailer-derezuk-1917.mp4" class="media-item-title-link" id="hook-trailer" onclick="openFullscreenMedia(event, this.getAttribute('href'), 'video', '90-секундный обзор: одна карточка, два участка фронта')">90-секундный обзор: одна карточка, два участка фронта</a>
+                        <p class="media-item-desc">Почему из «легкого пулевого ранения» в строке 12 выросла версия о тяжелой контузии всего тела: короткий визуальный разбор расхождений между московской приемной карточкой № 9653 и полевым Журналом военных действий 32-го Кременчугского полка за август 1917 года.</p>
+                        <span class="media-item-path">./media/trailer-derezuk-1917.mp4</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </details>
 
           <!-- 2. АУДИООБЗОРЫ -->
@@ -130,59 +159,84 @@
                 <svg class="media-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </span>
             </summary>
-            <ul class="media-details-list" aria-label="Список аудиообзоров">
-              <li>
-                <a href="./media/audio-01-zeile12.mp3" class="media-hook-link is-audio" id="hook-audio1" onclick="openFullscreenMedia(event, this.getAttribute('href'), 'audio', 'Поворот в строке 12: чернила не лгут')">
-                  <div class="media-hook-head">
-                    <span class="media-format-badge audio">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
-                      Аудиообзор 01
-                    </span>
-                    <span class="media-duration">03:10 мин.</span>
-                  </div>
-                  <h2 class="media-hook-title">Поворот в строке 12: чернила не лгут</h2>
-                  <p class="media-hook-tease">Подробный разбор московской приемной карточки № 9653 в доме Болдырева.</p>
-                  <div class="media-hook-footer">
-                    <span>./media/audio-01-zeile12.mp3</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a href="./media/audio-02-postawy.mp3" class="media-hook-link is-audio" id="hook-audio2" onclick="openFullscreenMedia(event, this.getAttribute('href'), 'audio', 'Тихая неделя у озера Орино: дневник фронта')">
-                  <div class="media-hook-head">
-                    <span class="media-format-badge audio">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
-                      Аудиообзор 02
-                    </span>
-                    <span class="media-duration">03:45 мин.</span>
-                  </div>
-                  <h2 class="media-hook-title">Тихая неделя у озера Орино: дневник фронта</h2>
-                  <p class="media-hook-tease">Что на самом деле произошло в 32-м полку с 7 по 14 августа.</p>
-                  <div class="media-hook-footer">
-                    <span>./media/audio-02-postawy.mp3</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a href="./media/audio-03-moskau.mp3" class="media-hook-link is-audio" id="hook-audio3" onclick="openFullscreenMedia(event, this.getAttribute('href'), 'audio', '48 часов до Москвы или описка «10 вместо 2»?')">
-                  <div class="media-hook-head">
-                    <span class="media-format-badge audio">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
-                      Аудиообзор 03
-                    </span>
-                    <span class="media-duration">02:55 мин.</span>
-                  </div>
-                  <h2 class="media-hook-title">48 часов до Москвы или описка «10 вместо 2»?</h2>
-                  <p class="media-hook-tease">Санитарный поезд по ветке Полоцк — Смоленск и две версии загадки номера роты.</p>
-                  <div class="media-hook-footer">
-                    <span>./media/audio-03-moskau.mp3</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>
-                  </div>
-                </a>
-              </li>
-            </ul>
+            <div class="media-table-wrap">
+              <table class="media-table" aria-label="Список аудиообзоров">
+                <tbody>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="./media/audio-01-zeile12.mp3" class="media-thumb-link" aria-label="Слушать: Поворот в строке 12" onclick="openFullscreenMedia(event, this.getAttribute('href'), 'audio', 'Поворот в строке 12: чернила не лгут')">
+                        <div class="media-thumb-box is-audio">
+                          <img src="./media/thumb-audio-01-zeile12.jpg" alt="Обложка аудиообзора 01" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">Аудио · MP3</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge audio">Аудиообзор 01</span>
+                          <span class="media-duration">03:10 мин.</span>
+                        </div>
+                        <a href="./media/audio-01-zeile12.mp3" class="media-item-title-link" id="hook-audio1" onclick="openFullscreenMedia(event, this.getAttribute('href'), 'audio', 'Поворот в строке 12: чернила не лгут')">Поворот в строке 12: чернила не лгут</a>
+                        <p class="media-item-desc">Подробный разбор московской приемной карточки № 9653 в доме Болдырева.</p>
+                        <span class="media-item-path">./media/audio-01-zeile12.mp3</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="./media/audio-02-postawy.mp3" class="media-thumb-link" aria-label="Слушать: Тихая неделя у озера Орино" onclick="openFullscreenMedia(event, this.getAttribute('href'), 'audio', 'Тихая неделя у озера Орино: дневник фронта')">
+                        <div class="media-thumb-box is-audio">
+                          <img src="./media/thumb-audio-02-postawy.jpg" alt="Обложка аудиообзора 02" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">Аудио · MP3</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge audio">Аудиообзор 02</span>
+                          <span class="media-duration">03:45 мин.</span>
+                        </div>
+                        <a href="./media/audio-02-postawy.mp3" class="media-item-title-link" id="hook-audio2" onclick="openFullscreenMedia(event, this.getAttribute('href'), 'audio', 'Тихая неделя у озера Орино: дневник фронта')">Тихая неделя у озера Орино: дневник фронта</a>
+                        <p class="media-item-desc">Что на самом деле произошло в 32-м полку с 7 по 14 августа.</p>
+                        <span class="media-item-path">./media/audio-02-postawy.mp3</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="./media/audio-03-moskau.mp3" class="media-thumb-link" aria-label="Слушать: 48 часов до Москвы" onclick="openFullscreenMedia(event, this.getAttribute('href'), 'audio', '48 часов до Москвы или описка «10 вместо 2»?')">
+                        <div class="media-thumb-box is-audio">
+                          <img src="./media/thumb-audio-03-moskau.jpg" alt="Обложка аудиообзора 03" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">Аудио · MP3</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge audio">Аудиообзор 03</span>
+                          <span class="media-duration">02:55 мин.</span>
+                        </div>
+                        <a href="./media/audio-03-moskau.mp3" class="media-item-title-link" id="hook-audio3" onclick="openFullscreenMedia(event, this.getAttribute('href'), 'audio', '48 часов до Москвы или описка «10 вместо 2»?')">48 часов до Москвы или описка «10 вместо 2»?</a>
+                        <p class="media-item-desc">Санитарный поезд по ветке Полоцк — Смоленск и две версии загадки номера роты.</p>
+                        <span class="media-item-path">./media/audio-03-moskau.mp3</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </details>
 
           <!-- 3. ДОКУМЕНТЫ -->
@@ -197,59 +251,84 @@
                 <svg class="media-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </span>
             </summary>
-            <ul class="media-details-list" aria-label="Список документов">
-              <li>
-                <a href="./media/doc-01-card-9653.pdf" class="media-hook-link is-doc" id="hook-doc1" target="_blank" rel="noopener">
-                  <div class="media-hook-head">
-                    <span class="media-format-badge doc">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
-                      Документ 01
-                    </span>
-                    <span class="media-duration">gwar.mil.ru</span>
-                  </div>
-                  <h2 class="media-hook-title">Уведомление о приеме № 9653 (госпиталь № 5, д. Болдырева)</h2>
-                  <p class="media-hook-tease">Карточка Московского городского общественного управления «Дерезюкъ 284» от 15 августа 1917 года.</p>
-                  <div class="media-hook-footer">
-                    <span>./media/doc-01-card-9653.pdf</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a href="./media/doc-02-jvd-682-684.pdf" class="media-hook-link is-doc" id="hook-doc2" target="_blank" rel="noopener">
-                  <div class="media-hook-head">
-                    <span class="media-format-badge doc">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
-                      Документ 02
-                    </span>
-                    <span class="media-duration">РГВИА ф. 2646</span>
-                  </div>
-                  <h2 class="media-hook-title">Журнал военных действий 32-го полка (листы 682–684)</h2>
-                  <p class="media-hook-tease">Полевые записи за 7–14 августа 1917 г.: смена позиций, разведка у оз. Орино и обстрел 10-й роты.</p>
-                  <div class="media-hook-footer">
-                    <span>./media/doc-02-jvd-682-684.pdf</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a href="./media/doc-03-boldyrev-list.pdf" class="media-hook-link is-doc" id="hook-doc3" target="_blank" rel="noopener">
-                  <div class="media-hook-head">
-                    <span class="media-format-badge doc">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
-                      Документ 03
-                    </span>
-                    <span class="media-duration">ГПИБ</span>
-                  </div>
-                  <h2 class="media-hook-title">Список московских госпиталей (1914–1917 гг.)</h2>
-                  <p class="media-hook-tease">Справочная выписка для уточнения адреса домовладения Болдыревых (Яузский бульвар, 13).</p>
-                  <div class="media-hook-footer">
-                    <span>./media/doc-03-boldyrev-list.pdf</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                  </div>
-                </a>
-              </li>
-            </ul>
+            <div class="media-table-wrap">
+              <table class="media-table" aria-label="Список документов">
+                <tbody>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="./media/doc-01-card-9653.pdf" class="media-thumb-link" target="_blank" rel="noopener" aria-label="Открыть PDF: Уведомление о приеме № 9653">
+                        <div class="media-thumb-box is-doc">
+                          <img src="./media/thumb-doc-01-card-9653.jpg" alt="Превью документа 01" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay is-pdf-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><text x="12" y="17.5" text-anchor="middle" font-family="sans-serif" font-size="6.4" font-weight="800" fill="currentColor" stroke="none">PDF</text></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">Документ · PDF</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge doc">Документ 01</span>
+                          <span class="media-duration">gwar.mil.ru</span>
+                        </div>
+                        <a href="./media/doc-01-card-9653.pdf" class="media-item-title-link" id="hook-doc1" target="_blank" rel="noopener">Уведомление о приеме № 9653 (госпиталь № 5, д. Болдырева)</a>
+                        <p class="media-item-desc">Карточка Московского городского общественного управления «Дерезюкъ 284» от 15 августа 1917 года. Содержит сведения о возрасте, семейном положении, воинской части, месте выбытия и первоначальной формулировке диагноза при поступлении рядового в городской госпиталь.</p>
+                        <span class="media-item-path">./media/doc-01-card-9653.pdf</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="./media/doc-02-jvd-682-684.pdf" class="media-thumb-link" target="_blank" rel="noopener" aria-label="Открыть PDF: Журнал военных действий 32-го полка">
+                        <div class="media-thumb-box is-doc">
+                          <img src="./media/thumb-doc-02-jvd-682-684.jpg" alt="Превью документа 02" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay is-pdf-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><text x="12" y="17.5" text-anchor="middle" font-family="sans-serif" font-size="6.4" font-weight="800" fill="currentColor" stroke="none">PDF</text></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">Документ · PDF</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge doc">Документ 02</span>
+                          <span class="media-duration">РГВИА ф. 2646</span>
+                        </div>
+                        <a href="./media/doc-02-jvd-682-684.pdf" class="media-item-title-link" id="hook-doc2" target="_blank" rel="noopener">Журнал военных действий 32-го полка (листы 682–684)</a>
+                        <p class="media-item-desc">Полевые записи за 7–14 августа 1917 г.: смена позиций, разведка у оз. Орино и обстрел 10-й роты. Скан-копии рукописных разворотов позволяют точно сопоставить даты артиллерийского огня и расположение окопов с датой госпитализации в Москве.</p>
+                        <span class="media-item-path">./media/doc-02-jvd-682-684.pdf</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="./media/doc-03-boldyrev-list.pdf" class="media-thumb-link" target="_blank" rel="noopener" aria-label="Открыть PDF: Список московских госпиталей">
+                        <div class="media-thumb-box is-doc">
+                          <img src="./media/thumb-doc-03-boldyrev-list.jpg" alt="Превью документа 03" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay is-pdf-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><text x="12" y="17.5" text-anchor="middle" font-family="sans-serif" font-size="6.4" font-weight="800" fill="currentColor" stroke="none">PDF</text></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">Документ · PDF</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge doc">Документ 03</span>
+                          <span class="media-duration">ГПИБ</span>
+                        </div>
+                        <a href="./media/doc-03-boldyrev-list.pdf" class="media-item-title-link" id="hook-doc3" target="_blank" rel="noopener">Список московских госпиталей (1914–1917 гг.)</a>
+                        <p class="media-item-desc">Справочная выписка для уточнения адреса домовладения Болдыревых (Яузский бульвар, 13).</p>
+                        <span class="media-item-path">./media/doc-03-boldyrev-list.pdf</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </details>
 
           <!-- 4. ФОТО -->
@@ -264,59 +343,84 @@
                 <svg class="media-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </span>
             </summary>
-            <ul class="media-details-list" aria-label="Список фотографий">
-              <li>
-                <a href="./media/photo-01-boldyrev-house.jpg" class="media-hook-link is-photo" id="hook-photo1" onclick="openImageLightbox(event, this.getAttribute('href'), 'Доходный дом Болдыревых на Яузском бульваре, 13')">
-                  <div class="media-hook-head">
-                    <span class="media-format-badge photo">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                      Фото 01
-                    </span>
-                    <span class="media-duration">Москва</span>
-                  </div>
-                  <h2 class="media-hook-title">Доходный дом Болдыревых на Яузском бульваре, 13</h2>
-                  <p class="media-hook-tease">Предполагаемое здание городского госпиталя № 5, куда был направлен Феодосий Дерезюк.</p>
-                  <div class="media-hook-footer">
-                    <span>./media/photo-01-boldyrev-house.jpg</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a href="./media/photo-02-annenhof.jpg" class="media-hook-link is-photo" id="hook-photo2" onclick="openImageLightbox(event, this.getAttribute('href'), 'Анненгофская роща — приемный распределительный пункт')">
-                  <div class="media-hook-head">
-                    <span class="media-format-badge photo">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                      Фото 02
-                    </span>
-                    <span class="media-duration">1914–1917 гг.</span>
-                  </div>
-                  <h2 class="media-hook-title">Анненгофская роща — приемный распределительный пункт</h2>
-                  <p class="media-hook-tease">Сюда в Лефортове прибывали санитарные составы с фронта перед распределением по лазаретам.</p>
-                  <div class="media-hook-footer">
-                    <span>./media/photo-02-annenhof.jpg</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a href="./media/photo-03-postawy.jpg" class="media-hook-link is-photo" id="hook-photo3" onclick="openImageLightbox(event, this.getAttribute('href'), 'Окрестности местечка Поставы и озера Орино')">
-                  <div class="media-hook-head">
-                    <span class="media-format-badge photo">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                      Фото 03
-                    </span>
-                    <span class="media-duration">Август 1917</span>
-                  </div>
-                  <h2 class="media-hook-title">Окрестности местечка Поставы и озера Орино</h2>
-                  <p class="media-hook-tease">Исторические и современные виды местности, где проходила линия обороны 32-го полка.</p>
-                  <div class="media-hook-footer">
-                    <span>./media/photo-03-postawy.jpg</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                  </div>
-                </a>
-              </li>
-            </ul>
+            <div class="media-table-wrap">
+              <table class="media-table" aria-label="Список фотографий">
+                <tbody>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="./media/photo-01-boldyrev-house.jpg" class="media-thumb-link" aria-label="Открыть фото: Доходный дом Болдыревых" onclick="openImageLightbox(event, this.getAttribute('href'), 'Доходный дом Болдыревых на Яузском бульваре, 13')">
+                        <div class="media-thumb-box is-photo">
+                          <img src="./media/photo-01-boldyrev-house.jpg" alt="Доходный дом Болдыревых" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">Фото · JPG</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge photo">Фото 01</span>
+                          <span class="media-duration">Москва</span>
+                        </div>
+                        <a href="./media/photo-01-boldyrev-house.jpg" class="media-item-title-link" id="hook-photo1" onclick="openImageLightbox(event, this.getAttribute('href'), 'Доходный дом Болдыревых на Яузском бульваре, 13')">Доходный дом Болдыревых на Яузском бульваре, 13</a>
+                        <p class="media-item-desc">Предполагаемое здание городского госпиталя № 5, куда был направлен Феодосий Дерезюк.</p>
+                        <span class="media-item-path">./media/photo-01-boldyrev-house.jpg</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="./media/photo-02-annenhof.jpg" class="media-thumb-link" aria-label="Открыть фото: Анненгофская роща" onclick="openImageLightbox(event, this.getAttribute('href'), 'Анненгофская роща — приемный распределительный пункт')">
+                        <div class="media-thumb-box is-photo">
+                          <img src="./media/photo-02-annenhof.jpg" alt="Анненгофская роща" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">Фото · JPG</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge photo">Фото 02</span>
+                          <span class="media-duration">1914–1917 гг.</span>
+                        </div>
+                        <a href="./media/photo-02-annenhof.jpg" class="media-item-title-link" id="hook-photo2" onclick="openImageLightbox(event, this.getAttribute('href'), 'Анненгофская роща — приемный распределительный пункт')">Анненгофская роща — приемный распределительный пункт</a>
+                        <p class="media-item-desc">Сюда в Лефортове прибывали санитарные составы с фронта перед распределением по лазаретам.</p>
+                        <span class="media-item-path">./media/photo-02-annenhof.jpg</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="./media/photo-03-postawy.jpg" class="media-thumb-link" aria-label="Открыть фото: Окрестности местечка Поставы" onclick="openImageLightbox(event, this.getAttribute('href'), 'Окрестности местечка Поставы и озера Орино')">
+                        <div class="media-thumb-box is-photo">
+                          <img src="./media/photo-03-postawy.jpg" alt="Окрестности местечка Поставы и озера Орино" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">Фото · JPG</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge photo">Фото 03</span>
+                          <span class="media-duration">Август 1917</span>
+                        </div>
+                        <a href="./media/photo-03-postawy.jpg" class="media-item-title-link" id="hook-photo3" onclick="openImageLightbox(event, this.getAttribute('href'), 'Окрестности местечка Поставы и озера Орино')">Окрестности местечка Поставы и озера Орино</a>
+                        <p class="media-item-desc">Исторические и современные виды местности, где проходила линия обороны 32-го полка.</p>
+                        <span class="media-item-path">./media/photo-03-postawy.jpg</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </details>
 
           <!-- 5. КАРТЫ -->
@@ -331,59 +435,384 @@
                 <svg class="media-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </span>
             </summary>
-            <ul class="media-details-list" aria-label="Список карт">
-              <li>
-                <a href="./media/map-01-evacuation.png" class="media-hook-link is-map" id="hook-map1" onclick="openImageLightbox(event, this.getAttribute('href'), 'Маршрут эвакуации: Волынь — Поставы — Москва')">
-                  <div class="media-hook-head">
-                    <span class="media-format-badge map">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0Z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>
-                      Карта 01
-                    </span>
-                    <span class="media-duration">~650–700 км</span>
-                  </div>
-                  <h2 class="media-hook-title">Маршрут эвакуации: Волынь — Поставы — Москва</h2>
-                  <p class="media-hook-tease">Железнодорожная магистраль через Полоцк, Витебск и Смоленск к Анненгофской роще.</p>
-                  <div class="media-hook-footer">
-                    <span>./media/map-01-evacuation.png</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a href="./media/map-02-orino-sector.png" class="media-hook-link is-map" id="hook-map2" onclick="openImageLightbox(event, this.getAttribute('href'), 'Схема позиций полка у озера Орино и дер. Липники')">
-                  <div class="media-hook-head">
-                    <span class="media-format-badge map">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0Z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>
-                      Карта 02
-                    </span>
-                    <span class="media-duration">Август 1917</span>
-                  </div>
-                  <h2 class="media-hook-title">Схема позиций полка у озера Орино и дер. Липники</h2>
-                  <p class="media-hook-tease">Расположение окопов № 8, № 9, № 10 и деревень Ромельки, Кашицы и Ботвины.</p>
-                  <div class="media-hook-footer">
-                    <span>./media/map-02-orino-sector.png</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a href="./media/map-03-volhynia.png" class="media-hook-link is-map" id="hook-map3" onclick="openImageLightbox(event, this.getAttribute('href'), 'Уездная карта Волынской губернии: Тернавская волость')">
-                  <div class="media-hook-head">
-                    <span class="media-format-badge map">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0Z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>
-                      Карта 03
-                    </span>
-                    <span class="media-duration">Изяславский у.</span>
-                  </div>
-                  <h2 class="media-hook-title">Уездная карта Волынской губернии: Тернавская волость</h2>
-                  <p class="media-hook-tease">Место рождения и жительства Феодосия Дерезюка до призыва в армию.</p>
-                  <div class="media-hook-footer">
-                    <span>./media/map-03-volhynia.png</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                  </div>
-                </a>
-              </li>
-            </ul>
+            <div class="media-table-wrap">
+              <table class="media-table" aria-label="Список карт">
+                <tbody>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="./media/map-01-evacuation.png" class="media-thumb-link" aria-label="Открыть карту: Маршрут эвакуации" onclick="openImageLightbox(event, this.getAttribute('href'), 'Маршрут эвакуации: Волынь — Поставы — Москва')">
+                        <div class="media-thumb-box is-map">
+                          <img src="./media/map-01-evacuation.png" alt="Карта маршрута эвакуации" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0Z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">Карта · PNG</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge map">Карта 01</span>
+                          <span class="media-duration">~650–700 км</span>
+                        </div>
+                        <a href="./media/map-01-evacuation.png" class="media-item-title-link" id="hook-map1" onclick="openImageLightbox(event, this.getAttribute('href'), 'Маршрут эвакуации: Волынь — Поставы — Москва')">Маршрут эвакуации: Волынь — Поставы — Москва</a>
+                        <p class="media-item-desc">Железнодорожная магистраль через Полоцк, Витебск и Смоленск к Анненгофской роще.</p>
+                        <span class="media-item-path">./media/map-01-evacuation.png</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="./media/map-02-orino-sector.png" class="media-thumb-link" aria-label="Открыть карту: Схема позиций полка" onclick="openImageLightbox(event, this.getAttribute('href'), 'Схема позиций полка у озера Орино и дер. Липники')">
+                        <div class="media-thumb-box is-map">
+                          <img src="./media/map-02-orino-sector.png" alt="Схема позиций у озера Орино" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0Z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">Карта · PNG</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge map">Карта 02</span>
+                          <span class="media-duration">Август 1917</span>
+                        </div>
+                        <a href="./media/map-02-orino-sector.png" class="media-item-title-link" id="hook-map2" onclick="openImageLightbox(event, this.getAttribute('href'), 'Схема позиций полка у озера Орино и дер. Липники')">Схема позиций полка у озера Орино и дер. Липники</a>
+                        <p class="media-item-desc">Расположение окопов № 8, № 9, № 10 и деревень Ромельки, Кашицы и Ботвины.</p>
+                        <span class="media-item-path">./media/map-02-orino-sector.png</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="./media/map-03-volhynia.png" class="media-thumb-link" aria-label="Открыть карту: Уездная карта Волынской губернии" onclick="openImageLightbox(event, this.getAttribute('href'), 'Уездная карта Волынской губернии: Тернавская волость')">
+                        <div class="media-thumb-box is-map">
+                          <img src="./media/map-03-volhynia.png" alt="Уездная карта Волынской губернии" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0Z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">Карта · PNG</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge map">Карта 03</span>
+                          <span class="media-duration">Изяславский у.</span>
+                        </div>
+                        <a href="./media/map-03-volhynia.png" class="media-item-title-link" id="hook-map3" onclick="openImageLightbox(event, this.getAttribute('href'), 'Уездная карта Волынской губернии: Тернавская волость')">Уездная карта Волынской губернии: Тернавская волость</a>
+                        <p class="media-item-desc">Место рождения и жительства Феодосия Дерезюка до призыва в армию.</p>
+                        <span class="media-item-path">./media/map-03-volhynia.png</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <!-- 6. ПРЕДОК В НАШЕМ ДЕРЕВЕ -->
+          <details class="media-details is-tree">
+            <summary>
+              <span class="media-summary-left">
+                <svg class="media-summary-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v5"/><path d="M6 17v-2a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v2"/></svg>
+                Предок в нашем дереве
+              </span>
+              <span class="media-summary-right">
+                <span class="media-summary-count">5 ссылок</span>
+                <svg class="media-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </summary>
+            <div class="media-table-wrap">
+              <table class="media-table" aria-label="Ссылки на генеалогические сервисы">
+                <tbody>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="https://www.myheritage.com/" class="media-thumb-link" target="_blank" rel="noopener" aria-label="Открыть MyHeritage">
+                        <div class="media-thumb-box is-tree">
+                          <img src="./media/thumb-tree-myheritage.jpg" alt="MyHeritage" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v5"/><path d="M6 17v-2a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v2"/></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">Древо · MyHeritage</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge tree">Генеалогия</span>
+                          <span class="media-duration">myheritage.com</span>
+                        </div>
+                        <a href="https://www.myheritage.com/" class="media-item-title-link" id="hook-tree1" target="_blank" rel="noopener">MyHeritage</a>
+                        <p class="media-item-desc">Страница профиля Феодосия Селиверстовича Дерезюка и родственных связей в семейном древе MyHeritage.</p>
+                        <span class="media-item-path">https://www.myheritage.com/</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="https://www.ancestry.com/" class="media-thumb-link" target="_blank" rel="noopener" aria-label="Открыть Ancestry">
+                        <div class="media-thumb-box is-tree">
+                          <img src="./media/thumb-tree-ancestry.jpg" alt="Ancestry" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v5"/><path d="M6 17v-2a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v2"/></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">Древо · Ancestry</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge tree">Генеалогия</span>
+                          <span class="media-duration">ancestry.com</span>
+                        </div>
+                        <a href="https://www.ancestry.com/" class="media-item-title-link" id="hook-tree2" target="_blank" rel="noopener">Ancestry</a>
+                        <p class="media-item-desc">Профиль предка и архивные сопоставления по ветви Дерезюков в каталоге Ancestry.</p>
+                        <span class="media-item-path">https://www.ancestry.com/</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="https://www.familysearch.org/" class="media-thumb-link" target="_blank" rel="noopener" aria-label="Открыть FamilySearch">
+                        <div class="media-thumb-box is-tree">
+                          <img src="./media/thumb-tree-familysearch.jpg" alt="FamilySearch" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v5"/><path d="M6 17v-2a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v2"/></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">Древо · FamilySearch</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge tree">Генеалогия</span>
+                          <span class="media-duration">familysearch.org</span>
+                        </div>
+                        <a href="https://www.familysearch.org/" class="media-item-title-link" id="hook-tree3" target="_blank" rel="noopener">FamilySearch</a>
+                        <p class="media-item-desc">Запись в открытом мировом дереве FamilySearch и ссылки на метрические книги Волынской губернии.</p>
+                        <span class="media-item-path">https://www.familysearch.org/</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="https://familio.org/" class="media-thumb-link" target="_blank" rel="noopener" aria-label="Открыть Familio">
+                        <div class="media-thumb-box is-tree">
+                          <img src="./media/thumb-tree-familio.jpg" alt="Familio" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v5"/><path d="M6 17v-2a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v2"/></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">Древо · Familio</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge tree">Генеалогия</span>
+                          <span class="media-duration">familio.org</span>
+                        </div>
+                        <a href="https://familio.org/" class="media-item-title-link" id="hook-tree4" target="_blank" rel="noopener">Familio</a>
+                        <p class="media-item-desc">Карточка персоны и привязка к населенному пункту Тернавской волости Изяславского уезда.</p>
+                        <span class="media-item-path">https://familio.org/</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="https://www.geni.com/" class="media-thumb-link" target="_blank" rel="noopener" aria-label="Открыть Geni">
+                        <div class="media-thumb-box is-tree">
+                          <img src="./media/thumb-tree-geni.jpg" alt="Geni" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v5"/><path d="M6 17v-2a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v2"/></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">Древо · Geni</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge tree">Генеалогия</span>
+                          <span class="media-duration">geni.com</span>
+                        </div>
+                        <a href="https://www.geni.com/" class="media-item-title-link" id="hook-tree5" target="_blank" rel="noopener">Geni</a>
+                        <p class="media-item-desc">Профиль в объединенном семейном древе Geni с перекрестными ссылками на ветви рода.</p>
+                        <span class="media-item-path">https://www.geni.com/</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <!-- 7. RELATED -->
+          <details class="media-details is-related">
+            <summary>
+              <span class="media-summary-left">
+                <svg class="media-summary-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Related
+              </span>
+              <span class="media-summary-right">
+                <span class="media-summary-count">3 ссылки</span>
+                <svg class="media-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </summary>
+            <div class="media-table-wrap">
+              <table class="media-table" aria-label="Связанные материалы">
+                <tbody>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D1%87%D1%83%D0%B3%D1%81%D0%BA%D0%B8%D0%B9_32-%D0%B9_%D0%BF%D0%B5%D1%85%D0%BE%D1%82%D0%BD%D1%8B%D0%B9_%D0%BF%D0%BE%D0%BB%D0%BA" class="media-thumb-link" target="_blank" rel="noopener" aria-label="Открыть: 32-й Кременчугский полк">
+                        <div class="media-thumb-box is-related">
+                          <img src="./media/thumb-related-32-regiment.jpg" alt="32-й Кременчугский полк" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">Статья · Полк</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge related">Related</span>
+                          <span class="media-duration">ru.wikipedia.org</span>
+                        </div>
+                        <a href="https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D1%87%D1%83%D0%B3%D1%81%D0%BA%D0%B8%D0%B9_32-%D0%B9_%D0%BF%D0%B5%D1%85%D0%BE%D1%82%D0%BD%D1%8B%D0%B9_%D0%BF%D0%BE%D0%BB%D0%BA" class="media-item-title-link" id="hook-related1" target="_blank" rel="noopener">32-й Кременчугский полк</a>
+                        <p class="media-item-desc">Историческая справка о боевом пути, подчинении и полковом составе 32-го пехотного Кременчугского полка.</p>
+                        <span class="media-item-path">https://ru.wikipedia.org/wiki/Кременчугский_32-й_пехотный_полк</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D1%80%D0%BE%D1%87%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D1%8F" class="media-thumb-link" target="_blank" rel="noopener" aria-label="Открыть: Нарочанская операция">
+                        <div class="media-thumb-box is-related">
+                          <img src="./media/thumb-related-naroch.jpg" alt="Нарочанская операция" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">Статья · Фронт</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge related">Related</span>
+                          <span class="media-duration">ru.wikipedia.org</span>
+                        </div>
+                        <a href="https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D1%80%D0%BE%D1%87%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D1%8F" class="media-item-title-link" id="hook-related2" target="_blank" rel="noopener">Нарочанская операция</a>
+                        <p class="media-item-desc">Обзор боевых действий в районе озера Нарочь и Постав, сформировавших позиционный участок Западного фронта.</p>
+                        <span class="media-item-path">https://ru.wikipedia.org/wiki/Нарочанская_операция</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="https://ru.wikipedia.org/wiki/%D0%A1%D0%BD%D0%B0%D1%80%D1%8F%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%BE%D0%B9_%D0%B0%D1%80%D0%BC%D0%B8%D0%B8" class="media-thumb-link" target="_blank" rel="noopener" aria-label="Открыть: WW1 accessories">
+                        <div class="media-thumb-box is-related">
+                          <img src="./media/thumb-related-ww1-accessories.jpg" alt="WW1 accessories" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">WW1 · Снаряжение</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge related">Related</span>
+                          <span class="media-duration">ru.wikipedia.org</span>
+                        </div>
+                        <a href="https://ru.wikipedia.org/wiki/%D0%A1%D0%BD%D0%B0%D1%80%D1%8F%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%BE%D0%B9_%D0%B0%D1%80%D0%BC%D0%B8%D0%B8" class="media-item-title-link" id="hook-related3" target="_blank" rel="noopener">WW1 accessories</a>
+                        <p class="media-item-desc">Справочные материалы об обмундировании, флягах, ранцах и полевом снаряжении солдат Первой мировой войны.</p>
+                        <span class="media-item-path">https://ru.wikipedia.org/wiki/Снаряжение_русской_армии</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <!-- 8. ПЕСНИ -->
+          <details class="media-details is-song">
+            <summary>
+              <span class="media-summary-left">
+                <svg class="media-summary-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                Песни
+              </span>
+              <span class="media-summary-right">
+                <span class="media-summary-count">2 материала</span>
+                <svg class="media-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </summary>
+            <div class="media-table-wrap">
+              <table class="media-table" aria-label="Список песен">
+                <tbody>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="./media/song-old-soldier.mp3" class="media-thumb-link" aria-label="Слушать: Старая солдатская песня" onclick="openFullscreenMedia(event, this.getAttribute('href'), 'audio', 'Старая солдатская песня')">
+                        <div class="media-thumb-box is-song">
+                          <img src="./media/thumb-song-old-soldier.jpg" alt="Старая солдатская песня" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">Песня · MP3</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge song">Песня 01</span>
+                          <span class="media-duration">Аудиозапись</span>
+                        </div>
+                        <a href="./media/song-old-soldier.mp3" class="media-item-title-link" id="hook-song1" onclick="openFullscreenMedia(event, this.getAttribute('href'), 'audio', 'Старая солдатская песня')">Старая солдатская песня</a>
+                        <p class="media-item-desc">Архивное исполнение старинной строевой и походной солдатской песни эпохи Первой мировой войны.</p>
+                        <span class="media-item-path">./media/song-old-soldier.mp3</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="media-thumb-cell">
+                      <a href="./media/song-ne-dlya-menya.mp3" class="media-thumb-link" aria-label="Слушать: Не для меня придет весна" onclick="openFullscreenMedia(event, this.getAttribute('href'), 'audio', 'Не для меня придет весна')">
+                        <div class="media-thumb-box is-song">
+                          <img src="./media/thumb-song-ne-dlya-menya.jpg" alt="Не для меня придет весна" class="media-thumb-img" onerror="this.style.display='none';">
+                          <span class="media-thumb-overlay" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                          </span>
+                          <span class="media-thumb-fallback-label">Песня · MP3</span>
+                        </div>
+                      </a>
+                    </td>
+                    <td class="media-desc-cell">
+                      <div class="media-desc-inner">
+                        <div class="media-item-meta">
+                          <span class="media-format-badge song">Песня 02</span>
+                          <span class="media-duration">Аудиозапись</span>
+                        </div>
+                        <a href="./media/song-ne-dlya-menya.mp3" class="media-item-title-link" id="hook-song2" onclick="openFullscreenMedia(event, this.getAttribute('href'), 'audio', 'Не для меня придет весна')">Не для меня придет весна</a>
+                        <p class="media-item-desc">Классический романс XIX века, широко звучавший в солдатских эшелонах и лазаретах 1914–1917 годов.</p>
+                        <span class="media-item-path">./media/song-ne-dlya-menya.mp3</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </details>
         </div>
       </nav>
@@ -1718,6 +2147,61 @@
       overlay.hidden = false;
     }
 
+    function openTextModal(title, fullText) {
+      const overlay = document.getElementById(`media-lightbox`);
+      const frame = document.getElementById(`media-lightbox-frame`);
+      const content = document.getElementById(`media-lightbox-content`);
+      const caption = document.getElementById(`media-lightbox-caption`);
+      if (!overlay || !frame || !content || !caption) return;
+
+      closeMediaLightbox();
+
+      frame.className = `media-lightbox-frame is-text`;
+      caption.textContent = ``;
+
+      const heading = document.createElement(`h3`);
+      heading.className = `media-lightbox-text-title`;
+      heading.textContent = title || `Описание материала`;
+
+      const body = document.createElement(`p`);
+      body.className = `media-lightbox-text-body`;
+      body.textContent = fullText || ``;
+
+      content.appendChild(heading);
+      content.appendChild(body);
+      overlay.hidden = false;
+    }
+
+    function initTruncatedDescriptions() {
+      const MAX_LEN = 200;
+      document.querySelectorAll(`.media-item-desc`).forEach(function (el) {
+        if (el.dataset.truncInitialized === `1`) return;
+        const fullText = (el.textContent || ``).replace(/\s+/g, ` `).trim();
+        if (fullText.length <= MAX_LEN) return;
+
+        el.dataset.truncInitialized = `1`;
+        let cut = fullText.slice(0, MAX_LEN);
+        const lastSpace = cut.lastIndexOf(` `);
+        if (lastSpace > MAX_LEN - 30) {
+          cut = cut.slice(0, lastSpace);
+        }
+        el.textContent = cut + `…`;
+
+        const row = el.closest(`.media-desc-inner`);
+        const titleEl = row ? row.querySelector(`.media-item-title-link`) : null;
+        const modalTitle = titleEl ? titleEl.textContent.trim() : `Полное описание`;
+
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `media-read-more-btn`;
+        btn.textContent = `Читать полностью`;
+        btn.addEventListener(`click`, function () {
+          openTextModal(modalTitle, fullText);
+        });
+        el.insertAdjacentElement(`afterend`, btn);
+      });
+    }
+
     function closeMediaLightbox() {
       const overlay = document.getElementById(`media-lightbox`);
       const content = document.getElementById(`media-lightbox-content`);
@@ -1787,6 +2271,7 @@
       updateInspectorPanel();
       selectDiaryDay(0);
       selectEvacScenario(`fast`);
+      initTruncatedDescriptions();
       markExternalLinks();
 
       await loadSavedState();
@@ -1803,9 +2288,8 @@
   <script type="text/javascript">
     function googleTranslateElementInit() {
       new google.translate.TranslateElement({
-        pageLanguage: 'ru', // Основной язык вашей страницы
-        includedLanguages: 'de,en,uk,fr,es,ru', // Список доступных языков (удалите строку, если нужны все)
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        pageLanguage: 'ru',
+        includedLanguages: 'de,en,uk,fr,ru'
       }, 'google_translate_element');
     }
   </script>
