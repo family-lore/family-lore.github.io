@@ -1688,3 +1688,51 @@ body {
   }
 }
 
+/* Leaflet popup footer links (Google maps, Panoramic, Old maps, Fotos) */
+.leaflet-popup-content {
+  font-family: var(--font-body);
+  color: var(--on-surface);
+  line-height: 1.4;
+}
+
+.leaflet-popup-content .media-hook-footer {
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: var(--rule-column);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.leaflet-popup-content .media-hook-footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 8px;
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  font-family: var(--font-label);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.leaflet-popup-content .media-hook-footer a:hover,
+.leaflet-popup-content .media-hook-footer a:focus-visible {
+  background: var(--primary-container);
+  border-color: var(--primary);
+  color: var(--on-primary-container);
+}
+
+.leaflet-popup-content .media-hook-footer svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: block;
+}
+
+
