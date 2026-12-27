@@ -40,7 +40,6 @@
         <a href="#card-inspector">II. Госпитальная карточка</a>
         <a href="#war-diary">III. Журнал полка</a>
         <a href="#evidence">IV. Разбор версий</a>
-        <a href="#descendants-plan">V. План для потомков</a>
       </nav>
 
       <div class="masthead">
@@ -873,6 +872,17 @@
         </p>
       </div>
 
+      <figure class="doc-figure">
+        <a href="./media/card-9653.jpg" class="doc-figure-link" onclick="openImageLightbox(event, this.getAttribute('href'), 'Уведомление о приеме № 9653 («Дерезюкъ 284», госпиталь № 5 д. Болдырева)')">
+          <img src="./media/card-9653.jpg" alt="Скан госпитальной карточки Уведомление о приеме № 9653" class="doc-figure-img" onerror="this.parentElement.classList.add('is-fallback');">
+          <div class="doc-figure-fallback" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+            <span>Скан карточки № 9653 · ./media/card-9653.jpg</span>
+          </div>
+        </a>
+        <figcaption class="doc-figure-caption">Уведомление о приеме № 9653 («Дерезюкъ 284»), госпиталь № 5 д. Болдырева · 15 августа 1917 г. (gwar.mil.ru)</figcaption>
+      </figure>
+
       <div class="btn-row" role="group" aria-label="Фильтр граф госпитальной карточки">
         <button type="button" class="btn btn-active" id="filter-all" onclick="filterCardFields('all')">Все графы (14)</button>
         <button type="button" class="btn" id="filter-personal" onclick="filterCardFields('personal')">Личные данные</button>
@@ -913,6 +923,17 @@
           Листы 682–684 дела № 33 (РГВИА, фонд 2646) закрывают всю неделю перед госпитализацией Феодосия. За семь дней фронтовой хроники зафиксирована лишь одна боевая потеря во всем полку — 13 августа в 10-й роте.
         </p>
       </div>
+
+      <figure class="doc-figure">
+        <a href="./media/jvd-682-684.jpg" class="doc-figure-link" onclick="openImageLightbox(event, this.getAttribute('href'), 'Журнал военных действий 32-го пехотного Кременчугского полка, листы 682–684')">
+          <img src="./media/jvd-682-684.jpg" alt="Скан Журнала военных действий 32-го пехотного Кременчугского полка за август 1917 года" class="doc-figure-img" onerror="this.parentElement.classList.add('is-fallback');">
+          <div class="doc-figure-fallback" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>Разворот ЖВД (л. 682–684) · ./media/jvd-682-684.jpg</span>
+          </div>
+        </a>
+        <figcaption class="doc-figure-caption">Журнал военных действий 32-го пехотного Кременчугского полка, листы 682–684 · август 1917 г. (РГВИА, ф. 2646, оп. 1, д. 33)</figcaption>
+      </figure>
 
       <div class="date-strip" role="group" aria-label="Выбор даты по Журналу военных действий">
         <button type="button" class="date-btn is-active" onclick="selectDiaryDay(0)">7–10 авг.</button>
@@ -1108,70 +1129,14 @@
       </div>
     </section>
 
-    <!-- SECTION V: DESCENDANT RESEARCH PLAN & FAMILY NOTES (WITH PERSISTENCE) -->
-    <section class="section-open" id="descendants-plan">
-      <div class="section-head">
-        <span class="section-label">Раздел V · Работа с архивом для семьи</span>
-        <h2>Что осталось установить потомкам: дорожная карта поиска</h2>
-        <p class="section-intro">
-          Отмечайте выполненные архивные запросы и добавляйте семейные заметки или новые находки. Записи сохраняются автоматически в пространстве этого документа; при необходимости их можно выгрузить в текстовый файл.
-        </p>
-      </div>
-
-      <div class="split-grid card-wrapper">
-        <div>
-          <div class="checklist-list" id="research-checklist"></div>
-          <div class="btn-row mt-lg">
-            <button type="button" class="btn btn-primary" onclick="exportResearchLog()">Скачать памятку (.txt)</button>
-            <button type="button" class="btn" id="reset-log-btn" onclick="resetResearchLog(this)">Сбросить отметки</button>
-          </div>
-          <p class="form-feedback mt-sm" id="checklist-feedback" aria-live="polite"></p>
-        </div>
-
-        <aside class="aside-panel">
-          <span class="aside-kicker">Семейная тетрадь потомков</span>
-          <h3>Заметки, воспоминания и новые шифры</h3>
-          <form onsubmit="handleAddFamilyNote(event)" novalidate>
-            <div class="field-row">
-              <div class="field-group">
-                <label class="field-label" for="note-author-input">Кто добавляет запись</label>
-                <input type="text" id="note-author-input" placeholder="Например: правнук Андрей">
-              </div>
-              <div class="field-group">
-                <label class="field-label" for="note-topic-select">Раздел</label>
-                <select id="note-topic-select">
-                  <option value="Воспоминания семьи">Воспоминания семьи</option>
-                  <option value="РГВИА / ЖВД (1–6 авг.)">РГВИА / ЖВД (1–6 авг.)</option>
-                  <option value="Картотека gwar.mil.ru">Картотека gwar.mil.ru</option>
-                  <option value="Дом Болдырева / Волынь">Дом Болдырева / Волынь</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="field-group mt-md">
-              <label class="field-label" for="note-text-input">Текст заметки или архивная находка</label>
-              <textarea id="note-text-input" placeholder="Запишите семейное предание о прадеде, дату после 1917 года или найденный номер карточки…"></textarea>
-            </div>
-
-            <div class="btn-row mt-md">
-              <button type="submit" class="btn btn-primary">Сохранить в летопись</button>
-            </div>
-            <p class="form-feedback mt-xs" id="note-form-feedback" aria-live="polite"></p>
-          </form>
-
-          <div class="notes-feed" id="family-notes-feed" aria-live="polite"></div>
-        </aside>
-      </div>
-    </section>
-
     <!-- SOURCES FOOTER -->
     <footer class="sources-footer">
       <span class="section-label">Источники и архивные ссылки</span>
       <ul class="sources-list">
-        <li>Портал «Памяти героев Великой войны 1914–1918» (gwar.mil.ru): карточка «Уведомление о приеме» Московского городского общественного управления, госпиталь № 5 д. Болдырева, история болезни № 9653 (заголовок «Дерезюкъ 284»).</li>
-        <li>Российский государственный военно-исторический архив (РГВИА): Фонд № 2646, опись 1, дело № 33 — Журнал военных действий 32-го пехотного Кременчугского полка за август 1917 года (листы 682–684; для дальнейшей проверки — листы 680–682 за 1–6 августа).</li>
-        <li>Электронная библиотека ГПИБ и Президентская библиотека: справочники «Список госпиталей, зарегистрированных в Городской управе» (Москва, 1914–1917 гг.) для уточнения принадлежности домовладения Болдырева (Яузский бульвар, 13 и др.).</li>
-        <li>Геометрия границ на обзорной карте: Natural Earth (public domain), набор данных world-atlas@2.0.2.</li>
+        <li><a href="https://gwar.mil.ru/" target="_blank" rel="noopener">Портал «Памяти героев Великой войны 1914–1918» (gwar.mil.ru): карточка «Уведомление о приеме» Московского городского общественного управления, госпиталь № 5 д. Болдырева, история болезни № 9653 (заголовок «Дерезюкъ 284»).</a></li>
+        <li><a href="https://gwar.mil.ru/documents/" target="_blank" rel="noopener">Российский государственный военно-исторический архив (РГВИА): Фонд № 2646, опись 1, дело № 33 — Журнал военных действий 32-го пехотного Кременчугского полка за август 1917 года (листы 682–684; для дальнейшей проверки — листы 680–682 за 1–6 августа).</a></li>
+        <li><a href="https://elib.shpl.ru/" target="_blank" rel="noopener">Электронная библиотека ГПИБ и Президентская библиотека: справочники «Список госпиталей, зарегистрированных в Городской управе» (Москва, 1914–1917 гг.) для уточнения принадлежности домовладения Болдырева (Яузский бульвар, 13 и др.).</a></li>
+        <li><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Геометрия границ на обзорной карте: Natural Earth (public domain), набор данных world-atlas@2.0.2.</a></li>
       </ul>
     </footer>
 
@@ -1497,36 +1462,7 @@
       }
     ];
 
-    const DEFAULT_CHECKLIST = [
-      {
-        id: `rgvia-aug1-6`,
-        title: `Проверить листы ЖВД 32-го Кременчугского полка за 1–6 августа 1917 г.`,
-        desc: `Фонд № 2646, опись 1, дело 33 (листы 680–682, РГВИА / gwar.mil.ru). Установить, где находился полк до переброски под Поставы и были ли потери именно во 2-й роте.`,
-        status: `pending`
-      },
-      {
-        id: `gwar-other-cards`,
-        title: `Найти карточки о выбытии или переводе Феодосия Дерезюка`,
-        desc: `Проверить картотеку потерь на портале «Памяти героев Великой войны 1914–1918» на имя «Дерезюк Феодосий Селиверстович» (возможны более разборчивые записи диагноза и дальнейшая судьба после госпиталя № 5).`,
-        status: `pending`
-      },
-      {
-        id: `boldyrev-address`,
-        title: `Уточнить адрес госпиталя № 5 в доме Болдырева в Москве`,
-        desc: `Сверить по справочникам «Список госпиталей, зарегистрированных в Городской управе» (ГПИБ / Президентская библиотека), относится ли запись к доходному дому Болдыревых на Яузском бульваре, д. 13 или другому зданию.`,
-        status: `pending`
-      },
-      {
-        id: `volhynia-roots`,
-        title: `Уточнить современное село в Тернавской волости и судьбу после 1917 г.`,
-        desc: `Сопоставить дореволюционную Тернавскую волость Изяславского уезда Волынской губернии с современной картой Хмельницкой области и записать устные семейные воспоминания о возвращении предка с войны.`,
-        status: `pending`
-      }
-    ];
-
     const appState = {
-      checklist: DEFAULT_CHECKLIST.map(function (item) { return Object.assign({}, item); }),
-      familyNotes: [],
       selectedFieldId: `unit`,
       activeFilter: `all`
     };
@@ -1895,223 +1831,7 @@
       }
     }
 
-    /* ── SECTION V: PERSISTENT DESCENDANT CHECKLIST & NOTES ──────────────── */
-    function renderChecklist() {
-      const container = document.getElementById(`research-checklist`);
-      if (!container) return;
 
-      let html = ``;
-      appState.checklist.forEach(function (item) {
-        html += `<div class="checklist-item">`;
-        html += `<div>`;
-        html += `<div class="item-title">` + item.title + `</div>`;
-        html += `<p class="item-desc">` + item.desc + `</p>`;
-        html += `</div>`;
-        html += `<div class="status-controls">`;
-        html += `<label class="field-label" for="status-` + item.id + `">Статус поиска</label>`;
-        html += `<select id="status-` + item.id + `" onchange="updateChecklistStatus('` + item.id + `', this.value)">`;
-        html += `<option value="pending"` + (item.status === `pending` ? ` selected` : ``) + `>Не начато</option>`;
-        html += `<option value="in_progress"` + (item.status === `in_progress` ? ` selected` : ``) + `>В работе</option>`;
-        html += `<option value="done"` + (item.status === `done` ? ` selected` : ``) + `>Проверено</option>`;
-        html += `</select>`;
-        html += `</div>`;
-        html += `</div>`;
-      });
-      container.innerHTML = html;
-    }
-
-    function renderFamilyNotes() {
-      const feed = document.getElementById(`family-notes-feed`);
-      if (!feed) return;
-
-      if (appState.familyNotes.length === 0) {
-        feed.innerHTML = `<p class="item-desc">Пока нет добавленных семейных заметок. Выше можно записать воспоминание родных, новый архивный шифр или ссылку на документ (в виде текстового описания) — все сохранится для последующих посещений.</p>`;
-        return;
-      }
-
-      let html = ``;
-      appState.familyNotes.forEach(function (note) {
-        html += `<article class="note-entry">`;
-        html += `<div class="note-head">`;
-        html += `<span class="note-author">` + escapeHtml(note.author) + ` · ` + escapeHtml(note.topic) + `</span>`;
-        html += `<span class="note-date">` + escapeHtml(note.date) + `</span>`;
-        html += `</div>`;
-        html += `<p>` + escapeHtml(note.text) + `</p>`;
-        html += `<div><button type="button" class="note-remove" onclick="deleteFamilyNote('` + note.id + `')">Удалить запись</button></div>`;
-        html += `</article>`;
-      });
-      feed.innerHTML = html;
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, `&amp;`)
-        .replace(/</g, `&lt;`)
-        .replace(/>/g, `&gt;`)
-        .replace(/"/g, `&quot;`);
-    }
-
-    async function persistState() {
-      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
-      try {
-        await window.notebookAppApi.setAppState({
-          checklist: appState.checklist.map(function (c) { return { id: c.id, status: c.status }; }),
-          familyNotes: appState.familyNotes
-        });
-      } catch (err) {
-        /* Safe fallback if storage unavailable */
-      }
-    }
-
-    async function loadSavedState() {
-      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== `function`) return;
-      try {
-        const saved = await window.notebookAppApi.getAppState();
-        if (!saved || typeof saved !== `object`) return;
-
-        if (Array.isArray(saved.checklist)) {
-          saved.checklist.forEach(function (savedItem) {
-            const target = appState.checklist.find(function (c) { return c.id === savedItem.id; });
-            if (target && (savedItem.status === `pending` || savedItem.status === `in_progress` || savedItem.status === `done`)) {
-              target.status = savedItem.status;
-            }
-          });
-        }
-        if (Array.isArray(saved.familyNotes)) {
-          appState.familyNotes = saved.familyNotes.filter(function (n) {
-            return n && typeof n.id === `string` && typeof n.text === `string`;
-          });
-        }
-      } catch (err) {
-        /* Safe fallback */
-      }
-    }
-
-    async function updateChecklistStatus(itemId, newStatus) {
-      const target = appState.checklist.find(function (c) { return c.id === itemId; });
-      if (!target) return;
-      target.status = newStatus;
-      await persistState();
-
-      const fb = document.getElementById(`checklist-feedback`);
-      if (fb) {
-        fb.className = `form-feedback is-success`;
-        fb.textContent = `Статус архивной задачи сохранен.`;
-      }
-    }
-
-    async function handleAddFamilyNote(evt) {
-      if (evt) evt.preventDefault();
-      const authorEl = document.getElementById(`note-author-input`);
-      const topicEl = document.getElementById(`note-topic-select`);
-      const textEl = document.getElementById(`note-text-input`);
-      const fb = document.getElementById(`note-form-feedback`);
-
-      if (!textEl || !fb) return;
-      const author = authorEl && authorEl.value.trim() ? authorEl.value.trim() : `Потомок семьи Дерезюков`;
-      const topic = topicEl ? topicEl.value : `Воспоминания семьи`;
-      const text = textEl.value.trim();
-
-      if (text.length < 5) {
-        fb.className = `form-feedback is-error`;
-        fb.textContent = `Не удалось сохранить: введите текст заметки длиной не менее 5 символов.`;
-        return;
-      }
-
-      const now = new Date();
-      const dateStr = now.toLocaleDateString(`ru-RU`);
-      appState.familyNotes.unshift({
-        id: `note-` + Date.now(),
-        author: author,
-        topic: topic,
-        text: text,
-        date: dateStr
-      });
-
-      textEl.value = ``;
-      renderFamilyNotes();
-      await persistState();
-
-      fb.className = `form-feedback is-success`;
-      fb.textContent = `Запись добавлена в семейную тетрадь.`;
-    }
-
-    async function deleteFamilyNote(noteId) {
-      appState.familyNotes = appState.familyNotes.filter(function (n) { return n.id !== noteId; });
-      renderFamilyNotes();
-      await persistState();
-    }
-
-    async function resetResearchLog(btn) {
-      if (!btn) return;
-      if (btn.dataset.armed !== `true`) {
-        btn.dataset.armed = `true`;
-        btn.textContent = `Нажмите еще раз для сброса`;
-        return;
-      }
-      btn.dataset.armed = `false`;
-      btn.textContent = `Сбросить отметки`;
-      appState.checklist = DEFAULT_CHECKLIST.map(function (item) { return Object.assign({}, item); });
-      appState.familyNotes = [];
-      renderChecklist();
-      renderFamilyNotes();
-      await persistState();
-
-      const fb = document.getElementById(`checklist-feedback`);
-      if (fb) {
-        fb.className = `form-feedback is-success`;
-        fb.textContent = `Отметки и семейные заметки очищены.`;
-      }
-    }
-
-    function exportResearchLog() {
-      const statusNames = {
-        pending: `Не начато`,
-        in_progress: `В работе`,
-        done: `Проверено`
-      };
-      const lines = [
-        `АРХИВНАЯ ПАМЯТКА ДЛЯ ПОТОМКОВ: ДЕРЕЗЮК ФЕОДОСИЙ СЕЛИВЕРСТОВИЧ`,
-        `================================================================`,
-        `Установленные сведения: рядовой 32-го пехотного Кременчугского полка (2 рота / возможно 10 рота),`,
-        `крестьянин Волынской губ., Изяславского у., Тернавской вол., 21 год, женат.`,
-        `Поступил 15 августа 1917 г. из Анненгофской рощи в московский госпиталь № 5 (д. Болдырева), ист. бол. № 9653.`,
-        ``,
-        `ПЛАН ДАЛЬНЕЙШЕГО ПОИСКА:`,
-        ``
-      ];
-      appState.checklist.forEach(function (c, i) {
-        lines.push((i + 1) + `. [` + (statusNames[c.status] || c.status) + `] ` + c.title);
-        lines.push(`   ` + c.desc);
-      });
-      if (appState.familyNotes.length > 0) {
-        lines.push(``);
-        lines.push(`СЕМЕЙНЫЕ ЗАМЕТКИ:`);
-        appState.familyNotes.forEach(function (n) {
-          lines.push(`- ` + n.date + ` | ` + n.author + ` (` + n.topic + `): ` + n.text);
-        });
-      }
-      const content = lines.join(`\n`);
-
-      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
-        window.notebookAppApi.triggerFileDownload({
-          content: content,
-          contentType: `text/plain`,
-          encoding: `UTF-8`,
-          filename: `derezuk-1917-pamyatka.txt`
-        });
-      } else {
-        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement(`a`);
-        a.href = url;
-        a.download = `derezuk-1917-pamyatka.txt`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      }
-    }
 
     /* ── LIGHTBOX (IMAGES) & FULLSCREEN DEFAULT MEDIA PLAYER ─────────────── */
     let activeMediaEl = null;
@@ -2387,10 +2107,6 @@
       initDetailsCollapseButtons();
       initBackToTop();
       markExternalLinks();
-
-      await loadSavedState();
-      renderChecklist();
-      renderFamilyNotes();
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
         window.notebookAppApi.notifyAppReady();
