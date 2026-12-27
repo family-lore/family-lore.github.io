@@ -1424,3 +1424,17 @@
     padding: var(--space-md);
   }
 }
+
+  /* Скрывает окно «Оцените качество перевода» и исходный текст при наведении */
+  #goog-gt-tt,
+  .goog-te-balloon-frame,
+  div#goog-gt- {
+    display: none !important;
+  }
+
+  /* Убирает синюю/желтую подсветку и тень у переведенного текста при наведении */
+  .goog-text-highlight {
+    background-color: transparent !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
