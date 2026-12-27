@@ -1590,3 +1590,101 @@ body {
   background: none !important;
   box-shadow: none !important;
 }
+
+/* Conditional "Collapse list" link inside tall <details> (> 1.5x viewport height) */
+.collapse-btn[hidden] {
+  display: none !important;
+}
+
+.collapse-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: none;
+  border: none;
+  border-top: var(--rule-column);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tertiary);
+  cursor: pointer;
+  transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+
+.collapse-btn:hover,
+.collapse-btn:focus-visible {
+  color: var(--primary);
+  background: var(--surface-container-low);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Semi-transparent floating "Back to top" button */
+.back-to-top {
+  position: fixed;
+  right: var(--space-lg);
+  bottom: var(--space-lg);
+  z-index: 900;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: rgba(247, 243, 235, 0.72);
+  color: var(--on-surface);
+  border: 1px solid rgba(51, 48, 46, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition:
+    opacity var(--dur-short) var(--ease-out),
+    transform var(--dur-short) var(--ease-out),
+    background-color var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out);
+}
+
+.back-to-top.is-visible {
+  opacity: 0.68;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top.is-visible:hover,
+.back-to-top.is-visible:focus-visible {
+  opacity: 1;
+  background: var(--background);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.back-to-top svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .back-to-top {
+    right: var(--space-md);
+    bottom: var(--space-md);
+  }
+}
+
+@media print {
+  .back-to-top,
+  .collapse-btn {
+    display: none !important;
+  }
+}
+

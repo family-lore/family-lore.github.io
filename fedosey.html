@@ -145,6 +145,7 @@
                 </tbody>
               </table>
             </div>
+            <button type="button" class="collapse-btn" hidden onclick="collapseDetails(this)">▲ Свернуть и вернуться наверх</button>
           </details>
 
           <!-- 2. АУДИООБЗОРЫ -->
@@ -237,6 +238,7 @@
                 </tbody>
               </table>
             </div>
+            <button type="button" class="collapse-btn" hidden onclick="collapseDetails(this)">▲ Свернуть и вернуться наверх</button>
           </details>
 
           <!-- 3. ДОКУМЕНТЫ -->
@@ -329,6 +331,7 @@
                 </tbody>
               </table>
             </div>
+            <button type="button" class="collapse-btn" hidden onclick="collapseDetails(this)">▲ Свернуть и вернуться наверх</button>
           </details>
 
           <!-- 4. ФОТО -->
@@ -421,6 +424,7 @@
                 </tbody>
               </table>
             </div>
+            <button type="button" class="collapse-btn" hidden onclick="collapseDetails(this)">▲ Свернуть и вернуться наверх</button>
           </details>
 
           <!-- 5. КАРТЫ -->
@@ -513,6 +517,7 @@
                 </tbody>
               </table>
             </div>
+            <button type="button" class="collapse-btn" hidden onclick="collapseDetails(this)">▲ Свернуть и вернуться наверх</button>
           </details>
 
           <!-- 6. ПРЕДОК В НАШЕМ ДЕРЕВЕ -->
@@ -653,6 +658,7 @@
                 </tbody>
               </table>
             </div>
+            <button type="button" class="collapse-btn" hidden onclick="collapseDetails(this)">▲ Свернуть и вернуться наверх</button>
           </details>
 
           <!-- 7. RELATED -->
@@ -745,6 +751,7 @@
                 </tbody>
               </table>
             </div>
+            <button type="button" class="collapse-btn" hidden onclick="collapseDetails(this)">▲ Свернуть и вернуться наверх</button>
           </details>
 
           <!-- 8. ПЕСНИ -->
@@ -813,6 +820,7 @@
                 </tbody>
               </table>
             </div>
+            <button type="button" class="collapse-btn" hidden onclick="collapseDetails(this)">▲ Свернуть и вернуться наверх</button>
           </details>
         </div>
       </nav>
@@ -1176,6 +1184,12 @@
       <p class="media-lightbox-caption" id="media-lightbox-caption"></p>
     </div>
   </div>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Вернуться наверх страницы" title="Вернуться наверх" onclick="window.scrollTo({ top: 0, behavior: 'smooth' });">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"/>
+    </svg>
+  </button>
 
   <api-shim></api-shim>
 
@@ -2263,6 +2277,72 @@
       });
     }
 
+    /* ── DETAILS COLLAPSE BUTTON (> 1.5x viewport height) & BACK TO TOP ──── */
+    function collapseDetails(btn) {
+      const d = btn ? btn.closest(`details`) : null;
+      if (!d) return;
+      const summary = d.querySelector(`summary`);
+      d.open = false;
+      d.scrollIntoView({ behavior: `smooth`, block: `start` });
+      if (summary && typeof summary.focus === `function`) {
+        try { summary.focus({ preventScroll: true }); } catch (e) {}
+      }
+    }
+
+    function updateDetailsCollapseBtn(details) {
+      const btn = details.querySelector(`.collapse-btn`);
+      if (!btn) return;
+      if (!details.open) {
+        btn.hidden = true;
+        return;
+      }
+      btn.hidden = true;
+      const isTall = details.offsetHeight > window.innerHeight * 1.5;
+      btn.hidden = !isTall;
+    }
+
+    function initDetailsCollapseButtons() {
+      const allDetails = document.querySelectorAll(`details`);
+      allDetails.forEach(function (details) {
+        details.addEventListener(`toggle`, function () {
+          requestAnimationFrame(function () {
+            updateDetailsCollapseBtn(details);
+          });
+        });
+        if (details.open) {
+          updateDetailsCollapseBtn(details);
+        }
+      });
+
+      let resizeRaf = 0;
+      window.addEventListener(`resize`, function () {
+        if (resizeRaf) cancelAnimationFrame(resizeRaf);
+        resizeRaf = requestAnimationFrame(function () {
+          allDetails.forEach(function (details) {
+            if (details.open) updateDetailsCollapseBtn(details);
+          });
+        });
+      });
+    }
+
+    function initBackToTop() {
+      const btn = document.getElementById(`back-to-top`);
+      if (!btn) return;
+      let scrollRaf = 0;
+      function syncVisibility() {
+        const shouldShow = window.scrollY > 280;
+        btn.classList.toggle(`is-visible`, shouldShow);
+      }
+      window.addEventListener(`scroll`, function () {
+        if (scrollRaf) return;
+        scrollRaf = requestAnimationFrame(function () {
+          scrollRaf = 0;
+          syncVisibility();
+        });
+      }, { passive: true });
+      syncVisibility();
+    }
+
     /* ── BOOTSTRAP ───────────────────────────────────────────────────────── */
     async function bootstrap() {
       initLeafletMap();
@@ -2272,6 +2352,8 @@
       selectDiaryDay(0);
       selectEvacScenario(`fast`);
       initTruncatedDescriptions();
+      initDetailsCollapseButtons();
+      initBackToTop();
       markExternalLinks();
 
       await loadSavedState();
