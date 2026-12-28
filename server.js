@@ -87,8 +87,25 @@ app.use('/:person/media', (req, res, next) => {
   express.static(mediaDir, { dotfiles: 'ignore' })(req, res, next);
 });
 
-app.get('/favicon.ico', (_req, res) => {
-  res.status(204).end();
+const ROOT_ICON_FILES = {
+  '/favicon.ico': 'image/x-icon',
+  '/favicon.svg': 'image/svg+xml',
+  '/favicon-16x16.png': 'image/png',
+  '/favicon-32x32.png': 'image/png',
+  '/apple-touch-icon.png': 'image/png',
+  '/android-chrome-192x192.png': 'image/png',
+  '/android-chrome-512x512.png': 'image/png',
+  '/site.webmanifest': 'application/manifest+json; charset=utf-8'
+};
+
+Object.entries(ROOT_ICON_FILES).forEach(([route, mimeType]) => {
+  app.get(route, (_req, res) => {
+    const filePath = resolveInside(__dirname, route.slice(1));
+    if (!filePath || !fs.existsSync(filePath)) {
+      return res.status(404).end();
+    }
+    res.type(mimeType).sendFile(filePath);
+  });
 });
 
 app.use((_req, res) => {
