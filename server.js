@@ -1,4 +1,5 @@
 import express from 'express';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -9,12 +10,25 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
+function isSafeSegment(seg) {
+  return typeof seg === 'string' && /^[a-zA-Z0-9_-]+$/.test(seg);
+}
+
+function resolveInside(baseDir, ...parts) {
+  const resolvedBase = path.resolve(baseDir);
+  const resolvedTarget = path.resolve(resolvedBase, ...parts);
+  if (!resolvedTarget.startsWith(resolvedBase + path.sep)) {
+    return null;
+  }
+  return resolvedTarget;
+}
+
 app.get('/', (_req, res) => {
-  res.sendFile(path.join(__dirname, 'fedosey.html'));
+  res.redirect(302, '/fedosey/');
 });
 
 app.get('/fedosey.html', (_req, res) => {
-  res.sendFile(path.join(__dirname, 'fedosey.html'));
+  res.redirect(302, '/fedosey/');
 });
 
 app.get('/styles.css', (_req, res) => {
@@ -25,32 +39,63 @@ app.get('/app.js', (_req, res) => {
   res.type('application/javascript').sendFile(path.join(__dirname, 'app.js'));
 });
 
-app.get('/:name.json', (req, res, next) => {
-  const safeName = req.params.name;
-  if (!/^[a-zA-Z0-9_-]+$/.test(safeName)) return next();
-  res.type('application/json').sendFile(path.join(__dirname, `${safeName}.json`), (err) => {
-    if (err) next();
-  });
+app.use('/public', express.static(path.join(__dirname, 'public'), {
+  dotfiles: 'ignore',
+  setHeaders(res, filePath) {
+    if (filePath.toLowerCase().endsWith('.md')) {
+      res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+    }
+  }
+}));
+
+app.use('/media', express.static(path.join(__dirname, 'media'), {
+  dotfiles: 'ignore'
+}));
+
+app.get('/:person', (req, res, next) => {
+  const person = req.params.person;
+  if (!isSafeSegment(person)) return next();
+  const indexPath = resolveInside(__dirname, person, 'index.html');
+  if (!indexPath || !fs.existsSync(indexPath)) return next();
+  if (!req.path.endsWith('/')) {
+    return res.redirect(302, `/${person}/`);
+  }
+  return res.sendFile(indexPath);
 });
 
-app.get('/:name.html', (req, res, next) => {
-  const safeName = req.params.name;
-  if (!/^[a-zA-Z0-9_-]+$/.test(safeName)) return next();
-  res.sendFile(path.join(__dirname, `${safeName}.html`), (err) => {
-    if (err) next();
-  });
+app.get('/:person/index.html', (req, res, next) => {
+  const person = req.params.person;
+  if (!isSafeSegment(person)) return next();
+  const indexPath = resolveInside(__dirname, person, 'index.html');
+  if (!indexPath || !fs.existsSync(indexPath)) return next();
+  res.sendFile(indexPath);
 });
 
-app.use('/media', express.static(path.join(__dirname, 'media')));
+app.get('/:person/:name.json', (req, res, next) => {
+  const { person, name } = req.params;
+  if (!isSafeSegment(person) || !isSafeSegment(name)) return next();
+  const jsonPath = resolveInside(__dirname, person, `${name}.json`);
+  if (!jsonPath || !fs.existsSync(jsonPath)) return next();
+  res.type('application/json').sendFile(jsonPath);
+});
+
+app.use('/:person/media', (req, res, next) => {
+  const person = req.params.person;
+  if (!isSafeSegment(person)) return next();
+  const mediaDir = resolveInside(__dirname, person, 'media');
+  if (!mediaDir) return next();
+  express.static(mediaDir, { dotfiles: 'ignore' })(req, res, next);
+});
 
 app.get('/favicon.ico', (_req, res) => {
   res.status(204).end();
 });
 
 app.use((_req, res) => {
-  res.status(404).sendFile(path.join(__dirname, 'fedosey.html'));
+  res.status(404).type('text/plain; charset=utf-8').send('Not Found');
 });
 
 app.listen(PORT, HOST, () => {
   console.log(`Server running at http://${HOST}:${PORT}`);
 });
+

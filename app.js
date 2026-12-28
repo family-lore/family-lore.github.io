@@ -22,12 +22,19 @@
 
   function resolveDataUrl() {
     const bodyAttr = document.body ? document.body.getAttribute(`data-person-json`) : ``;
-    const pathname = window.location.pathname || ``;
-    const match = pathname.match(/([^/]+)\.html?$/i);
-    if (match && match[1]) {
-      return `./` + match[1] + `.json`;
+    if (bodyAttr) {
+      return bodyAttr;
     }
-    return bodyAttr || `./fedosey.json`;
+    const pathname = window.location.pathname || ``;
+    const htmlMatch = pathname.match(/([^/]+)\.html?$/i);
+    if (htmlMatch && htmlMatch[1] && htmlMatch[1].toLowerCase() !== `index`) {
+      return `./` + htmlMatch[1] + `.json`;
+    }
+    const dirMatch = pathname.match(/\/([^/]+)\/(?:index\.html?)?$/i);
+    if (dirMatch && dirMatch[1]) {
+      return `./` + dirMatch[1] + `.json`;
+    }
+    return `./fedosey.json`;
   }
 
   async function loadPersonData() {
@@ -497,10 +504,249 @@
 
     content.appendChild(heading);
     content.appendChild(body);
+    frame.scrollTop = 0;
     overlay.hidden = false;
   }
 
+  /* ── MARKDOWN DOCUMENT LIGHTBOX ─────────────────────────────────────── */
+  function isSafeHref(raw) {
+    if (!raw || typeof raw !== `string`) return false;
+    const trimmed = raw.trim();
+    if (!trimmed) return false;
+    if (/^(javascript|vbscript|data):/i.test(trimmed)) return false;
+    if (trimmed.startsWith(`#`) || trimmed.startsWith(`/`) || trimmed.startsWith(`./`) || trimmed.startsWith(`../`)) {
+      return true;
+    }
+    try {
+      const parsed = new URL(trimmed, window.location.href);
+      return parsed.protocol === `http:` || parsed.protocol === `https:`;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function isExternalHttpHref(raw) {
+    if (!raw || typeof raw !== `string`) return false;
+    if (!/^(https?:)?\/\//i.test(raw.trim())) return false;
+    try {
+      const parsed = new URL(raw, window.location.href);
+      return parsed.protocol === `http:` || parsed.protocol === `https:`;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function splitYamlFrontmatter(text) {
+    const normalized = String(text || ``).replace(/\r\n/g, `\n`);
+    const match = normalized.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+    if (!match) {
+      return { meta: {}, body: normalized };
+    }
+    const meta = {};
+    match[1].split(`\n`).forEach(function (line) {
+      const colonIdx = line.indexOf(`:`);
+      if (colonIdx <= 0) return;
+      const key = line.slice(0, colonIdx).trim().toLowerCase();
+      let val = line.slice(colonIdx + 1).trim();
+      if ((val.startsWith(`"`) && val.endsWith(`"`)) || (val.startsWith(`'`) && val.endsWith(`'`))) {
+        val = val.slice(1, -1);
+      }
+      if (key && val) {
+        meta[key] = val;
+      }
+    });
+    return { meta: meta, body: match[2] };
+  }
+
+  function buildFrontmatterCard(meta) {
+    const labels = {
+      author: `Автор`,
+      created: `Дата`,
+      source: `Источник`,
+      tags: `Теги`
+    };
+    const keys = [`author`, `created`, `source`, `tags`].filter(function (k) {
+      return Boolean(meta[k]);
+    });
+    if (keys.length === 0) return null;
+
+    const dl = document.createElement(`dl`);
+    dl.className = `md-frontmatter`;
+
+    keys.forEach(function (k) {
+      const row = document.createElement(`div`);
+      row.className = `md-frontmatter-row`;
+
+      const dt = document.createElement(`dt`);
+      dt.textContent = labels[k] || k;
+
+      const dd = document.createElement(`dd`);
+      const val = meta[k];
+      if (k === `source` && isExternalHttpHref(val)) {
+        const link = document.createElement(`a`);
+        link.href = val;
+        link.target = `_blank`;
+        link.rel = `noopener noreferrer`;
+        link.textContent = val;
+        dd.appendChild(link);
+      } else if (k === `tags` && val.startsWith(`[`) && val.endsWith(`]`)) {
+        dd.textContent = val.slice(1, -1).split(`,`).map(function (t) { return t.trim(); }).filter(Boolean).join(` · `);
+      } else {
+        dd.textContent = val;
+      }
+
+      row.appendChild(dt);
+      row.appendChild(dd);
+      dl.appendChild(row);
+    });
+
+    return dl;
+  }
+
+  let activeMdRequestId = 0;
+
+  async function openMarkdownLightbox(evt, src, title) {
+    if (evt) evt.preventDefault();
+    const overlay = document.getElementById(`media-lightbox`);
+    const frame = document.getElementById(`media-lightbox-frame`);
+    const content = document.getElementById(`media-lightbox-content`);
+    const caption = document.getElementById(`media-lightbox-caption`);
+    if (!overlay || !frame || !content || !caption) return;
+
+    if (!isSafeHref(src)) return;
+
+    closeMediaLightbox();
+    const reqId = ++activeMdRequestId;
+
+    frame.className = `media-lightbox-frame is-markdown`;
+    frame.scrollTop = 0;
+    caption.textContent = ``;
+
+    const header = document.createElement(`div`);
+    header.className = `md-header`;
+
+    const heading = document.createElement(`h3`);
+    heading.className = `media-lightbox-text-title md-doc-title`;
+    heading.textContent = title || `Документ Markdown`;
+
+    const toolbar = document.createElement(`div`);
+    toolbar.className = `md-toolbar`;
+
+    const badge = document.createElement(`span`);
+    badge.className = `media-format-badge md`;
+    badge.textContent = `Markdown`;
+
+    const rawLink = document.createElement(`a`);
+    rawLink.className = `md-raw-link no-ext-icon`;
+    rawLink.href = src;
+    rawLink.target = `_blank`;
+    rawLink.rel = `noopener noreferrer`;
+    rawLink.textContent = `Открыть оригинал (.md)`;
+
+    toolbar.appendChild(badge);
+    toolbar.appendChild(rawLink);
+    header.appendChild(heading);
+    header.appendChild(toolbar);
+
+    const status = document.createElement(`p`);
+    status.className = `md-loading`;
+    status.textContent = `Загрузка документа…`;
+
+    content.appendChild(header);
+    content.appendChild(status);
+    overlay.hidden = false;
+
+    try {
+      const resp = await fetch(src, { cache: `no-cache` });
+      if (reqId !== activeMdRequestId) return;
+      if (!resp.ok) {
+        throw new Error(`HTTP ` + resp.status);
+      }
+      const rawText = await resp.text();
+      if (reqId !== activeMdRequestId) return;
+
+      status.remove();
+
+      const parsedDoc = splitYamlFrontmatter(rawText);
+      const fmCard = buildFrontmatterCard(parsedDoc.meta);
+      if (fmCard) {
+        content.appendChild(fmCard);
+      }
+
+      if (window.marked && typeof window.marked.parse === `function` && window.DOMPurify && typeof window.DOMPurify.sanitize === `function`) {
+        const rendered = window.marked.parse(parsedDoc.body, {
+          gfm: true,
+          breaks: false
+        });
+        const cleanHtml = window.DOMPurify.sanitize(rendered, {
+          USE_PROFILES: { html: true },
+          FORBID_TAGS: [`script`, `style`, `iframe`, `object`, `embed`, `form`],
+          FORBID_ATTR: [`onerror`, `onload`, `onclick`, `onmouseover`, `style`]
+        });
+
+        const bodyEl = document.createElement(`article`);
+        bodyEl.className = `md-body`;
+        bodyEl.innerHTML = cleanHtml;
+
+        bodyEl.querySelectorAll(`a[href]`).forEach(function (a) {
+          const href = a.getAttribute(`href`) || ``;
+          if (!isSafeHref(href)) {
+            a.removeAttribute(`href`);
+            return;
+          }
+          if (isExternalHttpHref(href)) {
+            a.target = `_blank`;
+            a.rel = `noopener noreferrer`;
+          }
+          const hasImg = Boolean(a.querySelector(`img`));
+          const textOnly = (a.textContent || ``).trim();
+          if (hasImg && !textOnly) {
+            a.classList.add(`no-ext-icon`, `md-img-link`);
+          }
+        });
+
+        bodyEl.querySelectorAll(`img`).forEach(function (img) {
+          const imgSrc = img.getAttribute(`src`) || ``;
+          if (!isSafeHref(imgSrc)) {
+            img.remove();
+            return;
+          }
+          img.loading = `lazy`;
+          img.decoding = `async`;
+          img.setAttribute(`referrerpolicy`, `no-referrer`);
+          img.addEventListener(`error`, function () {
+            if (img.dataset.fallbackApplied === `1`) return;
+            img.dataset.fallbackApplied = `1`;
+            img.classList.add(`is-broken`);
+            const note = document.createElement(`span`);
+            note.className = `md-img-fallback`;
+            note.textContent = img.alt ? `Изображение недоступно: ` + img.alt : `Изображение недоступно`;
+            img.insertAdjacentElement(`afterend`, note);
+          });
+        });
+
+        content.appendChild(bodyEl);
+        markExternalLinks(bodyEl);
+      } else {
+        const pre = document.createElement(`pre`);
+        pre.className = `md-plain-fallback`;
+        pre.textContent = parsedDoc.body;
+        content.appendChild(pre);
+      }
+
+      frame.scrollTop = 0;
+    } catch (err) {
+      if (reqId !== activeMdRequestId) return;
+      status.remove();
+      const msg = document.createElement(`p`);
+      msg.className = `media-lightbox-error`;
+      msg.textContent = `Не удалось загрузить документ: ` + src;
+      content.appendChild(msg);
+    }
+  }
+
   function closeMediaLightbox() {
+    activeMdRequestId++;
     const overlay = document.getElementById(`media-lightbox`);
     const content = document.getElementById(`media-lightbox-content`);
     const caption = document.getElementById(`media-lightbox-caption`);
@@ -555,8 +801,12 @@
   }
 
   /* ── EXTERNAL LINK ICON MARKER (EXCLUDING drive.google.com) ─────────── */
-  function markExternalLinks() {
-    document.querySelectorAll(`a[href]`).forEach(function (a) {
+  function markExternalLinks(root) {
+    const scope = root && typeof root.querySelectorAll === `function` ? root : document;
+    scope.querySelectorAll(`a[href]`).forEach(function (a) {
+      if (a.classList.contains(`md-img-link`)) {
+        return;
+      }
       if (a.closest(`#google_translate_element`) || a.closest(`.leaflet-container`)) {
         a.classList.add(`no-ext-icon`);
         return;
@@ -665,6 +915,7 @@
   window.selectEvacScenario = selectEvacScenario;
   window.openFullscreenMedia = openFullscreenMedia;
   window.openImageLightbox = openImageLightbox;
+  window.openMarkdownLightbox = openMarkdownLightbox;
   window.openTextModal = openTextModal;
   window.closeMediaLightbox = closeMediaLightbox;
   window.collapseDetails = collapseDetails;
