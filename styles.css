@@ -2195,11 +2195,39 @@ body {
   white-space: nowrap;
 }
 
+.landing-masthead-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+}
+
 .landing-nav {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-md);
+}
+
+.landing-translate {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+#google_translate_element.landing-translate select.goog-te-combo {
+  min-height: 28px !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  color: var(--on-surface) !important;
+  padding: 2px 22px 2px 8px !important;
+  border-color: var(--outline-variant) !important;
+  cursor: pointer;
+}
+
+#google_translate_element.landing-translate select.goog-te-combo:hover,
+#google_translate_element.landing-translate select.goog-te-combo:focus-visible {
+  border-color: var(--primary) !important;
 }
 
 .landing-nav a {

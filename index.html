@@ -39,14 +39,17 @@
     <!-- MASTHEAD -->
     <header class="landing-masthead" id="top">
       <div class="landing-masthead-line">
-        <span class="landing-masthead-brand">family-lore · family history archive</span>
+        <span class="landing-masthead-brand" translate="no">family-lore · family history archive</span>
         <span class="landing-masthead-credit">Design is AI-assisted</span>
-        <nav class="landing-nav" aria-label="Page sections">
-          <a href="#disclaimer">Disclaimer</a>
-          <a href="#essay">Manifesto</a>
-          <a href="#stories">Stories</a>
-          <a href="#privacy">Privacy</a>
-        </nav>
+        <div class="landing-masthead-tools">
+          <nav class="landing-nav" aria-label="Page sections">
+            <a href="#disclaimer">Disclaimer</a>
+            <a href="#essay">Manifesto</a>
+            <a href="#stories">Stories</a>
+            <a href="#privacy">Privacy</a>
+          </nav>
+          <span id="google_translate_element" class="landing-translate"></span>
+        </div>
       </div>
       <div class="landing-masthead-head">
         <p class="landing-kicker">Private Edition · Unlisted Family Chronicle</p>
@@ -64,7 +67,7 @@
         </div>
         <div class="disclaimer-copy">
           <p class="disclaimer-lead">This site is intended only for family members.</p>
-          <p>The site was coded by our best vibe coder, who currently has no idea how to password-protect it. The only security measure taken was tagging all pages with "noindex, nofollow" meta tags. If you are not a descendant of the people listed here (though any ascendants are welcome), yet you somehow found this site on the internet, then you have reached the end of the internet for today and MUST immediately leave this site, clear your browser history, uninstall your browser, format C: (on Windows PC, or run <code>rm -rf /</code> if you're on Linux — or delegate this task to an AI agent of your choice if you dunno how, or contact our vibe coder for instructions at <a href="mailto:noreply@vibe.coder">noreply@vibe.coder</a>), dispose of your device in an environmentally friendly way, and wash your hands thoroughly.</p>
+          <p>The site was coded by our best vibe coder, who currently has no idea how to password-protect it. The only security measure taken was tagging all pages with "noindex, nofollow" meta tags. If you are not a descendant of the people listed here (though any ascendants are welcome), yet you somehow found this site on the internet, then you have reached the end of the internet for today and MUST immediately leave this site, clear your browser history, uninstall your browser, format C: (on Windows PC, or run <code translate="no">rm -rf /</code> if you're on Linux — or delegate this task to an AI agent of your choice if you dunno how, or contact our vibe coder for instructions at <a href="mailto:noreply@vibe.coder" translate="no">noreply@vibe.coder</a>), dispose of your device in an environmentally friendly way, and wash your hands thoroughly.</p>
           <p>Thank you for understanding and cooperating.</p>
           <p class="disclaimer-ps"><strong>P.S.</strong> Should you ignore the instructions above, you will become a part of our family lore by being added to the <a href="#clueless-visitors">list of clueless and uncooperative visitors</a>.</p>
         </div>
@@ -236,6 +239,33 @@
         });
       }
     })();
+
+    function googleTranslateElementInit() {
+      if (!window.google || !window.google.translate) return;
+      new window.google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,ru,de,fr,uk'
+      }, 'google_translate_element');
+    }
+
+    document.addEventListener('change', function (evt) {
+      var target = evt.target;
+      if (!target || target.tagName !== 'SELECT' || !target.classList.contains('goog-te-combo')) return;
+      if (target.value !== 'en') return;
+      var iframes = document.querySelectorAll('iframe.goog-te-banner-frame, iframe.VIpgJd-ZVi9od-ORHb-OEVmcd, iframe.skiptranslate');
+      for (var i = 0; i < iframes.length; i++) {
+        try {
+          var doc = iframes[i].contentDocument || (iframes[i].contentWindow && iframes[i].contentWindow.document);
+          if (!doc) continue;
+          var restoreBtn = doc.querySelector('button[id$=".restore"], a[id$=".restore"]');
+          if (restoreBtn) {
+            restoreBtn.click();
+            return;
+          }
+        } catch (_e) {}
+      }
+    }, true);
   </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
