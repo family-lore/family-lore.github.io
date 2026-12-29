@@ -31,18 +31,37 @@
     <header class="landing-masthead" id="top">
       <div class="landing-masthead-line">
         <div class="landing-masthead-left">
+          <div class="masthead-quick-nav">
+            <a href="../../" class="masthead-icon-btn" aria-label="Home" title="Home">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <path d="M3 10.5L12 3l9 7.5" />
+                <path d="M5.5 9.5V20h13V9.5" />
+                <path d="M9.5 20v-6h5v6" />
+              </svg>
+              <span class="masthead-btn-label">Home</span>
+            </a>
+            <a href="../" class="masthead-icon-btn" data-nav-back="../" aria-label="Back" title="Back">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <path d="M9 14L4 9l5-5" />
+                <path d="M4 9h10a6 6 0 0 1 0 12h-2" />
+              </svg>
+              <span class="masthead-btn-label">Back</span>
+            </a>
+          </div>
           <span class="landing-masthead-brand" translate="no">family-lore · family history archive</span>
-          <span id="google_translate_element" class="landing-translate"></span>
         </div>
+        <span id="google_translate_element" class="landing-translate"></span>
+      </div>
+      <div class="landing-nav-bar">
+        <nav class="landing-nav" aria-label="Site navigation">
+          <a href="../../#disclaimer">Disclaimer</a>
+          <a href="../../#essay">Manifesto</a>
+          <a href="../../#stories">Stories</a>
+          <a href="../" aria-current="page">Blog</a>
+          <a href="../../#privacy">Privacy</a>
+        </nav>
         <span class="landing-masthead-credit">Design is AI-assisted</span>
       </div>
-      <nav class="landing-nav" aria-label="Site navigation">
-        <a href="../../#disclaimer">Disclaimer</a>
-        <a href="../../#essay">Manifesto</a>
-        <a href="../../#stories">Stories</a>
-        <a href="../" aria-current="page">Blog</a>
-        <a href="../../#privacy">Privacy</a>
-      </nav>
     </header>
 
     <main class="blog-main">
@@ -207,6 +226,19 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       }
+
+      document.querySelectorAll('[data-nav-back]').forEach(function (btn) {
+        btn.addEventListener('click', function (evt) {
+          var sameOrigin = false;
+          try {
+            sameOrigin = !!document.referrer && new URL(document.referrer).origin === window.location.origin;
+          } catch (_e) {}
+          if (sameOrigin && window.history.length > 1) {
+            evt.preventDefault();
+            window.history.back();
+          }
+        });
+      });
     })();
 
     function googleTranslateElementInit() {

@@ -1118,6 +1118,19 @@
     initTranslateLangTracker();
     markExternalLinks();
 
+    document.querySelectorAll(`[data-nav-back]`).forEach(function (btn) {
+      btn.addEventListener(`click`, function (evt) {
+        let sameOrigin = false;
+        try {
+          sameOrigin = !!document.referrer && new URL(document.referrer).origin === window.location.origin;
+        } catch (_e) {}
+        if (sameOrigin && window.history.length > 1) {
+          evt.preventDefault();
+          window.history.back();
+        }
+      });
+    });
+
     try {
       await loadPersonData();
       initLeafletMap();
