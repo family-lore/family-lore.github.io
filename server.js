@@ -75,6 +75,25 @@ app.get('/:person/index.html', (req, res, next) => {
   res.sendFile(indexPath);
 });
 
+app.get('/:section/:slug', (req, res, next) => {
+  const { section, slug } = req.params;
+  if (!isSafeSegment(section) || !isSafeSegment(slug)) return next();
+  const indexPath = resolveInside(__dirname, section, slug, 'index.html');
+  if (!indexPath || !fs.existsSync(indexPath)) return next();
+  if (!req.path.endsWith('/')) {
+    return res.redirect(302, `/${section}/${slug}/`);
+  }
+  return res.sendFile(indexPath);
+});
+
+app.get('/:section/:slug/index.html', (req, res, next) => {
+  const { section, slug } = req.params;
+  if (!isSafeSegment(section) || !isSafeSegment(slug)) return next();
+  const indexPath = resolveInside(__dirname, section, slug, 'index.html');
+  if (!indexPath || !fs.existsSync(indexPath)) return next();
+  return res.sendFile(indexPath);
+});
+
 app.get('/:person/:name.json', (req, res, next) => {
   const { person, name } = req.params;
   if (!isSafeSegment(person) || !isSafeSegment(name)) return next();

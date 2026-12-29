@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Blog · Family Lore</title>
+  <meta name="description" content="Field notes, methodology, and essays on researching family history with primary records and AI.">
+  <meta name="theme-color" content="#990f3d">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+  <link rel="shortcut icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="landing-body">
+  <div class="page-grid landing-grid">
+
+    <!-- MASTHEAD -->
+    <header class="landing-masthead" id="top">
+      <div class="landing-masthead-line">
+        <div class="landing-masthead-left">
+          <span class="landing-masthead-brand" translate="no">family-lore · family history archive</span>
+          <span id="google_translate_element" class="landing-translate"></span>
+        </div>
+        <span class="landing-masthead-credit">Design is AI-assisted</span>
+      </div>
+      <nav class="landing-nav" aria-label="Site navigation">
+        <a href="../#disclaimer">Disclaimer</a>
+        <a href="../#essay">Manifesto</a>
+        <a href="../#stories">Stories</a>
+        <a href="./" aria-current="page">Blog</a>
+        <a href="../#privacy">Privacy</a>
+      </nav>
+      <div class="landing-masthead-head">
+        <p class="landing-kicker">Notes &amp; Methodology</p>
+        <h1 class="landing-title">Blog</h1>
+        <p class="landing-standfirst">Field notes on archival proof, skeptical genealogists, AI workflows, and keeping family lore honest.</p>
+      </div>
+    </header>
+
+    <main class="blog-main">
+      <ol class="blog-index-list">
+        <li class="blog-entry-row">
+          <span class="blog-entry-num">01.</span>
+          <div class="blog-entry-body">
+            <div class="blog-entry-meta">Methodology · AI &amp; Genealogy · December 2026</div>
+            <a class="blog-entry-link" href="./ai-genealogy-are-you-skeptical/">
+              <h2 class="blog-entry-title">AI Genealogy: Are You Skeptical?</h2>
+              <p class="blog-entry-excerpt">Why you should listen to skeptical genealogists, how AI hallucinations collide with wiki-tree “inbreeding,” the four-rule proof protocol, and practical workflow tips for building a tree that actually holds up.</p>
+              <span class="blog-entry-action">Read post →</span>
+            </a>
+          </div>
+        </li>
+      </ol>
+    </main>
+
+    <footer class="gdpr-footer">
+      <div class="gdpr-inner">
+        <p class="gdpr-copy"><strong><span translate="no">GDPR</span>/Privacy:</strong> Still no cookies of our own—and still waiting to be vibe-coded. <a href="../">← Back to home</a></p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function googleTranslateElementInit() {
+      if (!window.google || !window.google.translate) return;
+      new window.google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,ru,de,fr,uk'
+      }, 'google_translate_element');
+    }
+
+    document.addEventListener('change', function (evt) {
+      var target = evt.target;
+      if (!target || target.tagName !== 'SELECT' || !target.classList.contains('goog-te-combo')) return;
+      if (target.value !== 'en') return;
+      var iframes = document.querySelectorAll('iframe.goog-te-banner-frame, iframe.VIpgJd-ZVi9od-ORHb-OEVmcd, iframe.skiptranslate');
+      for (var i = 0; i < iframes.length; i++) {
+        try {
+          var doc = iframes[i].contentDocument || (iframes[i].contentWindow && iframes[i].contentWindow.document);
+          if (!doc) continue;
+          var restoreBtn = doc.querySelector('button[id$=".restore"], a[id$=".restore"]');
+          if (restoreBtn) {
+            restoreBtn.click();
+            return;
+          }
+        } catch (_e) {}
+      }
+    }, true);
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
