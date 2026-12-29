@@ -39,18 +39,18 @@
     <!-- MASTHEAD -->
     <header class="landing-masthead" id="top">
       <div class="landing-masthead-line">
-        <span class="landing-masthead-brand" translate="no">family-lore · family history archive</span>
-        <span class="landing-masthead-credit">Design is AI-assisted</span>
-        <div class="landing-masthead-tools">
-          <nav class="landing-nav" aria-label="Page sections">
-            <a href="#disclaimer">Disclaimer</a>
-            <a href="#essay">Manifesto</a>
-            <a href="#stories">Stories</a>
-            <a href="#privacy">Privacy</a>
-          </nav>
+        <div class="landing-masthead-left">
+          <span class="landing-masthead-brand" translate="no">family-lore · family history archive</span>
           <span id="google_translate_element" class="landing-translate"></span>
         </div>
+        <span class="landing-masthead-credit">Design is AI-assisted</span>
       </div>
+      <nav class="landing-nav" aria-label="Page sections">
+        <a href="#disclaimer">Disclaimer</a>
+        <a href="#essay">Manifesto</a>
+        <a href="#stories">Stories</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
       <div class="landing-masthead-head">
         <p class="landing-kicker">Private Edition · Unlisted Family Chronicle</p>
         <h1 class="landing-title">Family Lore</h1>
@@ -67,7 +67,7 @@
         </div>
         <div class="disclaimer-copy">
           <p class="disclaimer-lead">This site is intended only for family members.</p>
-          <p>The site was coded by our best vibe coder, who currently has no idea how to password-protect it. The only security measure taken was tagging all pages with "noindex, nofollow" meta tags. If you are not a descendant of the people listed here (though any ascendants are welcome), yet you somehow found this site on the internet, then you have reached the end of the internet for today and MUST immediately leave this site, clear your browser history, uninstall your browser, format C: (on Windows PC, or run <code translate="no">rm -rf /</code> if you're on Linux — or delegate this task to an AI agent of your choice if you dunno how, or contact our vibe coder for instructions at <a href="mailto:noreply@vibe.coder" translate="no">noreply@vibe.coder</a>), dispose of your device in an environmentally friendly way, and wash your hands thoroughly.</p>
+          <p>The site was coded by our best vibe coder, who currently has no idea how to password-protect it. The only security measure taken was tagging all pages with "noindex, nofollow" meta tags. If you are not a descendant of the people listed here (though any ascendants are welcome), yet you somehow found this site on the internet, then you have reached the end of the internet for today and MUST immediately leave this site, clear your browser history, uninstall your browser, "format C:" (on Windows PC, or run "<code>rm -rf /</code>" if you're on Linux — or delegate this task to an AI agent of your choice if you dunno how, or contact our vibe coder for instructions at <a href="mailto:noreply@vibe.coder">noreply@vibe.coder</a>), dispose of your device in an environmentally friendly way, and wash your hands thoroughly.</p>
           <p>Thank you for understanding and cooperating.</p>
           <p class="disclaimer-ps"><strong>P.S.</strong> Should you ignore the instructions above, you will become a part of our family lore by being added to the <a href="#clueless-visitors">list of clueless and uncooperative visitors</a>.</p>
         </div>
@@ -76,7 +76,16 @@
       <!-- THREE.JS HERO SECTION -->
       <section class="hero-tree-section" aria-label="Interactive 3D family tree">
         <div class="hero-tree-stage" id="hero-tree-stage">
-          <div class="hero-tree-mount" id="hero-tree-mount"></div>
+          <div class="hero-canvas-wrap">
+            <div class="hero-tree-mount" id="hero-tree-mount"></div>
+            <button
+              type="button"
+              class="hero-touch-toggle"
+              id="hero-touch-toggle"
+              aria-pressed="false"
+              hidden
+            >Explore 3D</button>
+          </div>
 
           <aside class="hero-node-readout" aria-live="polite">
             <span class="hero-node-kicker">Lineage Specimen</span>
@@ -103,7 +112,7 @@
             </div>
           </div>
         </div>
-        <p class="hero-tree-caption">Drag to orbit · Scroll to zoom · Select a wax seal medallion to inspect an archival branch (press <kbd>H</kbd> to toggle controls).</p>
+        <p class="hero-tree-caption">Drag to orbit · Scroll to zoom · Select a wax seal medallion to inspect an archival branch. Press <kbd>H</kbd> to toggle controls.</p>
       </section>
 
       <!-- EDITORIAL ESSAY / MANIFESTO -->
@@ -192,7 +201,7 @@
     <!-- GDPR / PRIVACY FOOTER -->
     <footer class="gdpr-footer" id="privacy">
       <div class="gdpr-inner">
-        <p class="gdpr-copy"><strong>GDPR/Privacy:</strong> This site doesn't use cookies. Because we dunno how. Or why. You can confirm this by clicking a button. On some other site. On this site, it hasn't been vibe-coded yet.</p>
+        <p class="gdpr-copy"><strong><span translate="no">GDPR</span>/Privacy:</strong> This site doesn't use cookies. Because we dunno how. Or why. You can confirm this by clicking a button. On some other site. On this site, it hasn't been vibe-coded yet.</p>
         <div class="gdpr-actions">
           <button type="button" class="gdpr-check-btn" id="gdpr-check-btn">Confirm no cookies</button>
           <span class="gdpr-feedback" id="gdpr-feedback" role="status" aria-live="polite"></span>

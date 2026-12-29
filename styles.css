@@ -2173,12 +2173,19 @@ body {
   justify-content: space-between;
   gap: var(--space-sm) var(--space-lg);
   padding-bottom: var(--space-sm);
-  border-bottom: var(--rule-ink);
+  border-bottom: var(--rule-column);
   font-family: var(--font-label);
   font-size: var(--label-size);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--on-surface-variant);
+}
+
+.landing-masthead-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
 }
 
 .landing-masthead-brand {
@@ -2195,18 +2202,17 @@ body {
   white-space: nowrap;
 }
 
-.landing-masthead-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-sm) var(--space-md);
-}
-
 .landing-nav {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space-sm) var(--space-lg);
+  padding: var(--space-sm) 0;
+  border-bottom: var(--rule-ink);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .landing-translate {
@@ -2358,6 +2364,12 @@ body {
   overflow: hidden;
 }
 
+.hero-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
 .hero-tree-mount {
   width: 100%;
   height: 100%;
@@ -2371,8 +2383,43 @@ body {
   touch-action: none;
 }
 
+.hero-tree-canvas.is-scroll-safe {
+  touch-action: pan-y !important;
+  cursor: default;
+}
+
 .hero-tree-canvas:active {
   cursor: grabbing;
+}
+
+.hero-tree-canvas.is-scroll-safe:active {
+  cursor: default;
+}
+
+.hero-touch-toggle {
+  position: absolute;
+  right: var(--space-sm);
+  bottom: var(--space-sm);
+  z-index: 5;
+  appearance: none;
+  background: rgba(247, 243, 235, 0.96);
+  color: var(--on-surface);
+  border: 1px solid var(--outline);
+  padding: 8px 13px;
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.hero-touch-toggle.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
 }
 
 /* Solid/semi-opaque archival readout (no backdrop-filter over WebGL canvas) */
@@ -2850,6 +2897,7 @@ body {
     flex-direction: column;
   }
 
+  .hero-canvas-wrap,
   .hero-tree-mount {
     height: 360px;
   }
@@ -2886,7 +2934,7 @@ body {
   }
 
   .landing-nav {
-    gap: var(--space-sm);
+    gap: var(--space-xs) var(--space-md);
   }
 }
 
@@ -2897,6 +2945,7 @@ body {
   .landing-nav a,
   .hero-dock-btn,
   .hero-dock-toggle,
+  .hero-touch-toggle,
   .gdpr-check-btn,
   .story-row {
     transition: none;

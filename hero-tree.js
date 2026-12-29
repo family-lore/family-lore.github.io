@@ -496,6 +496,10 @@ function initHeroTree() {
   };
   camera.position.copy(CAMERA_PRESETS.overview.pos);
 
+  const isTouchPrimary = !!(window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
+  let touchInteractive = !isTouchPrimary;
+  let manualAutoRotate = !isSoftwareGl && !reducedMotion;
+
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.copy(CAMERA_PRESETS.overview.look);
   controls.enableDamping = !isSoftwareGl;
@@ -505,9 +509,18 @@ function initHeroTree() {
   controls.maxDistance = 19.0;
   controls.minPolarAngle = 0.18;
   controls.maxPolarAngle = Math.PI * 0.49;
-  controls.autoRotate = !isSoftwareGl && !reducedMotion;
+  controls.autoRotate = manualAutoRotate;
   controls.autoRotateSpeed = 0.42;
+  controls.enabled = touchInteractive;
   controls.update();
+
+  function applyTouchMode() {
+    const safe = !touchInteractive;
+    controls.enabled = touchInteractive;
+    renderer.domElement.classList.toggle('is-scroll-safe', safe);
+    renderer.domElement.style.touchAction = safe ? 'pan-y' : 'none';
+  }
+  applyTouchMode();
 
   /* Warm / cool three-point studio rig */
   const hemi = new THREE.HemisphereLight(0xdce6f0, 0xc7b497, 1.05);
@@ -867,16 +880,39 @@ function initHeroTree() {
   const rotateBtn = document.getElementById('hero-toggle-rotate');
   function syncRotateBtn() {
     if (!rotateBtn) return;
-    rotateBtn.classList.toggle('is-active', controls.autoRotate);
-    rotateBtn.setAttribute('aria-pressed', String(controls.autoRotate));
-    rotateBtn.textContent = controls.autoRotate ? 'Pause rotation' : 'Auto-rotate';
+    rotateBtn.classList.toggle('is-active', manualAutoRotate);
+    rotateBtn.setAttribute('aria-pressed', String(manualAutoRotate));
+    rotateBtn.textContent = manualAutoRotate ? 'Pause rotation' : 'Auto-rotate';
   }
   if (rotateBtn) {
     rotateBtn.addEventListener('click', () => {
-      controls.autoRotate = !controls.autoRotate;
+      manualAutoRotate = !manualAutoRotate;
+      controls.autoRotate = manualAutoRotate;
       syncRotateBtn();
     });
     syncRotateBtn();
+  }
+
+  const touchToggleBtn = document.getElementById('hero-touch-toggle');
+  if (touchToggleBtn && isTouchPrimary) {
+    touchToggleBtn.hidden = false;
+    const syncTouchBtn = () => {
+      touchToggleBtn.classList.toggle('is-active', touchInteractive);
+      touchToggleBtn.setAttribute('aria-pressed', String(touchInteractive));
+      touchToggleBtn.textContent = touchInteractive ? 'Done · Scroll page' : 'Explore 3D';
+    };
+    syncTouchBtn();
+    touchToggleBtn.addEventListener('click', () => {
+      touchInteractive = !touchInteractive;
+      applyTouchMode();
+      syncTouchBtn();
+      if (touchInteractive) {
+        const rect = stage.getBoundingClientRect();
+        if (rect.top > 16 && rect.top < window.innerHeight * 0.75) {
+          stage.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+        }
+      }
+    });
   }
 
   const dock = document.getElementById('hero-tree-dock');
@@ -1002,7 +1038,18 @@ function initHeroTree() {
       dustMesh.instanceMatrix.needsUpdate = true;
     }
 
-    controls.update();
+    if (!touchInteractive && manualAutoRotate && !reducedMotion && !camTransition) {
+      _vec3.subVectors(camera.position, controls.target);
+      _vec3.applyAxisAngle(THREE.Object3D.DEFAULT_UP, dt * 0.14);
+      camera.position.copy(controls.target).add(_vec3);
+      camera.lookAt(controls.target);
+    }
+
+    if (controls.enabled) {
+      controls.update();
+    } else if (camTransition) {
+      camera.lookAt(controls.target);
+    }
     renderer.render(scene, camera);
 
     if (isSoftwareGl) {
