@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Family Lore · Private Family History Archive</title>
+  <meta name="description" content="Private Broadsheet family history archive turning primary records, censuses, and verified genealogies into readable stories.">
+  <meta property="og:title" content="Family Lore · Private Family History Archive">
+  <meta property="og:description" content="Private family history archive — verified records, remarkable personalities, and stories worth reading.">
+  <meta name="theme-color" content="#990f3d">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+  <link rel="shortcut icon" href="./favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="landing-body">
+  <div class="page-grid landing-grid">
+
+    <!-- MASTHEAD -->
+    <header class="landing-masthead" id="top">
+      <div class="landing-masthead-line">
+        <span class="landing-masthead-brand">family-lore · family history archive</span>
+        <span class="landing-masthead-credit">Design is AI-assisted</span>
+        <nav class="landing-nav" aria-label="Page sections">
+          <a href="#disclaimer">Disclaimer</a>
+          <a href="#essay">Manifesto</a>
+          <a href="#stories">Stories</a>
+          <a href="#privacy">Privacy</a>
+        </nav>
+      </div>
+      <div class="landing-masthead-head">
+        <p class="landing-kicker">Private Edition · Unlisted Family Chronicle</p>
+        <h1 class="landing-title">Family Lore</h1>
+        <p class="landing-standfirst">Primary records, quiet peasants, wartime diaries, and the verified stories behind the names on our tree.</p>
+      </div>
+    </header>
+
+    <main class="landing-main">
+
+      <!-- DISCLAIMER -->
+      <section class="disclaimer-notice" id="disclaimer" aria-labelledby="disclaimer-heading">
+        <div class="disclaimer-header">
+          <h2 class="disclaimer-heading" id="disclaimer-heading">Disclaimer:</h2>
+        </div>
+        <div class="disclaimer-copy">
+          <p class="disclaimer-lead">This site is intended only for family members.</p>
+          <p>The site was coded by our best vibe coder, who currently has no idea how to password-protect it. The only security measure taken was tagging all pages with "noindex, nofollow" meta tags. If you are not a descendant of the people listed here (though any ascendants are welcome), yet you somehow found this site on the internet, then you have reached the end of the internet for today and MUST immediately leave this site, clear your browser history, uninstall your browser, format C: (on Windows PC, or run <code>rm -rf /</code> if you're on Linux — or delegate this task to an AI agent of your choice if you dunno how, or contact our vibe coder for instructions at <a href="mailto:noreply@vibe.coder">noreply@vibe.coder</a>), dispose of your device in an environmentally friendly way, and wash your hands thoroughly.</p>
+          <p>Thank you for understanding and cooperating.</p>
+          <p class="disclaimer-ps"><strong>P.S.</strong> Should you ignore the instructions above, you will become a part of our family lore by being added to the <a href="#clueless-visitors">list of clueless and uncooperative visitors</a>.</p>
+        </div>
+      </section>
+
+      <!-- THREE.JS HERO SECTION -->
+      <section class="hero-tree-section" aria-label="Interactive 3D family tree">
+        <div class="hero-tree-stage" id="hero-tree-stage">
+          <div class="hero-tree-mount" id="hero-tree-mount"></div>
+
+          <aside class="hero-node-readout" aria-live="polite">
+            <span class="hero-node-kicker">Lineage Specimen</span>
+            <h2 class="hero-node-title" id="hero-node-title">Дерезюк Федосей Сельвесторович</h2>
+            <p class="hero-node-meta" id="hero-node-meta">32-й Кременчугский полк · 1917 г.</p>
+            <p class="hero-node-desc" id="hero-node-desc">Story published — click to open the archive chronicle.</p>
+            <a class="hero-node-link" id="hero-node-link" href="./fedosey/">Read chronicle →</a>
+          </aside>
+
+          <div class="hero-dock-wrap">
+            <button
+              type="button"
+              class="hero-dock-toggle"
+              id="hero-dock-toggle"
+              aria-expanded="true"
+              aria-controls="hero-tree-dock"
+            >▾ Hide controls</button>
+            <div class="hero-tree-dock" id="hero-tree-dock" role="toolbar" aria-label="3D tree camera controls">
+              <button type="button" class="hero-dock-btn is-active" data-tree-view="overview">Full tree</button>
+              <button type="button" class="hero-dock-btn" data-tree-view="crown">Crown</button>
+              <button type="button" class="hero-dock-btn" data-tree-view="base">Compass base</button>
+              <span class="hero-dock-sep" aria-hidden="true"></span>
+              <button type="button" class="hero-dock-btn is-active" id="hero-toggle-rotate" aria-pressed="true">Pause rotation</button>
+            </div>
+          </div>
+        </div>
+        <p class="hero-tree-caption">Drag to orbit · Scroll to zoom · Select a wax seal medallion to inspect an archival branch (press <kbd>H</kbd> to toggle controls).</p>
+      </section>
+
+      <!-- EDITORIAL ESSAY / MANIFESTO -->
+      <article class="editorial-essay" id="essay" aria-label="Why this archive exists">
+        <blockquote class="editorial-quote">
+          <p>"People using Claude to hallucinate a family tree going back centuries is honestly one of the more endearing consumer use cases of AI we’ve seen so far. The frontier AI models are psychopathically opposed to inventing genealogies. Ok, if you have a somewhat hard lineage to track, they will give up unless forced to continue. But also, people are naively thinking they're related to royals, which is how you get those people 'going back' 20+ generations when they're not of a noble family to begin with. They're going back 20 generations through the most convoluted, unrelated paths. Everyone is suddenly a 14th-century duke (white people privilege). You're still struggling with hallucinations with AI? If you’re not, it's because the hallucinations have become yours. Accuracies aren’t important in these contexts. Let people think their GGGG was someone famous: I was able to get mine back to Adam &amp; Eve. You?"</p>
+        </blockquote>
+
+        <p class="essay-drop">Sounds like a guy with no royalty in his bloodline bitching—and spoken like a true Luddite, doesn't it?</p>
+        <p>Yeah, it is curious to see people saying stuff like this. It feels like just an emotional response to seeing AI do better than them at their hobby. Very reminiscent of the early AI coding days, when programmers were generally in complete denial.</p>
+        <p>But they do have ancestors. And some of us are actually interested in ours.</p>
+
+        <blockquote class="editorial-quote">
+          <p>"Making up family lore about being descended from Charles Martel or dragons or whatever is totally fine. We should just be honest about what we are doing when we get past the 19th century."</p>
+        </blockquote>
+
+        <p>Making up fairytales? Not at all, when everything is backed by proof! Sometimes AI actually corrects family lore hallucinations, and sometimes it hallucinates itself. It holds every piece of evidence to very high standards and manages to find the proof anyway if you give it access to the right tools and data sources. So instead of AI hallucinating genealogies, it is retrieving the actual, real genealogies through the dense fog of human hallucinations. Genealogy is 90% based on birth records, marriage records, censuses, and death records. These things aren't hallucinated. It's you who are just too lazy to read cursive birth certificates from the 1830s yourself.</p>
+        <p>What all of these genealogy investigations are missing is that they get the data, but it's not digestible. A massive tree looks cool, but it's not how humans process information. Family stories were meant to be shared in a story format—which is what this site does. And nowadays (for millennials and younger), these stories must be accompanied by videos and audio reviews/podcasts if you want any of the <strong>descendants</strong> to actually engage with them.</p>
+        <p>We aren't Mormon, yet we're genealogy-obsessed. Our family were largely peasants with few records, yet the most remarkable personalities are all right there.</p>
+        <p class="essay-leadout">Below are the top five coolest stories from each side of our family. So, meet the people we come from:</p>
+      </article>
+
+      <!-- STORIES CATALOG -->
+      <section class="stories-catalog" id="stories" aria-labelledby="stories-heading">
+        <div class="stories-header">
+          <p class="landing-kicker">Archival Index</p>
+          <h2 class="stories-heading" id="stories-heading">Meet the People We Come From</h2>
+        </div>
+
+        <ol class="stories-list">
+          <li class="story-row story-row--published">
+            <span class="story-num">1.</span>
+            <div class="story-content">
+              <a class="story-link" href="./fedosey/">
+                <span class="story-name">Дерезюк Федосей (Тодоский, Феодосий) Сельвесторович</span>
+                <span class="story-action">Open story →</span>
+              </a>
+              <span class="story-meta">Published chronicle · 32nd Kremenchug Infantry Regiment · August 1917</span>
+            </div>
+          </li>
+
+          <li class="story-row story-row--upcoming" id="story-veniamin">
+            <span class="story-num">2.</span>
+            <div class="story-content">
+              <div class="story-static">
+                <span class="story-name">Ферберг Вениамин Соломонович</span>
+                <span class="story-status">In preparation</span>
+              </div>
+              <span class="story-meta">Primary records and narrative chronicle currently being assembled</span>
+            </div>
+          </li>
+
+          <li class="story-row story-row--placeholder">
+            <span class="story-num">3.</span>
+            <div class="story-content">
+              <span class="story-placeholder-text">...to be continued</span>
+            </div>
+          </li>
+
+          <li class="story-row story-row--ellipsis" aria-hidden="true">
+            <span class="story-num">&nbsp;</span>
+            <div class="story-content">
+              <span class="story-placeholder-text">...</span>
+            </div>
+          </li>
+
+          <li class="story-row story-row--clueless" id="clueless-visitors">
+            <span class="story-num">99.</span>
+            <div class="story-content">
+              <details class="clueless-details">
+                <summary class="clueless-summary">
+                  <span class="story-name">List of clueless and uncooperative visitors</span>
+                  <span class="story-status">Inspect ledger</span>
+                </summary>
+                <div class="clueless-ledger">
+                  <p>No names have been inscribed in ink yet — though if you reached this line without being a descendant or ascendant, you already know what to do with your browser history and your hands.</p>
+                </div>
+              </details>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+    </main>
+
+    <!-- GDPR / PRIVACY FOOTER -->
+    <footer class="gdpr-footer" id="privacy">
+      <div class="gdpr-inner">
+        <p class="gdpr-copy"><strong>GDPR/Privacy:</strong> This site doesn't use cookies. Because we dunno how. Or why. You can confirm this by clicking a button. On some other site. On this site, it hasn't been vibe-coded yet.</p>
+        <div class="gdpr-actions">
+          <button type="button" class="gdpr-check-btn" id="gdpr-check-btn">Confirm no cookies</button>
+          <span class="gdpr-feedback" id="gdpr-feedback" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- FLOATING BACK TO TOP -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script type="module" src="./hero-tree.js"></script>
+  <script>
+    (function () {
+      var checkBtn = document.getElementById('gdpr-check-btn');
+      var feedback = document.getElementById('gdpr-feedback');
+      if (checkBtn && feedback) {
+        checkBtn.addEventListener('click', function () {
+          var raw = (document.cookie || '').trim();
+          if (!raw) {
+            feedback.textContent = 'Checked: 0 cookies found. Still haven’t learned how to set one.';
+          } else {
+            var count = raw.split(';').filter(Boolean).length;
+            feedback.textContent = 'Wait—found ' + count + ' cookie(s) from somewhere else on this origin. Wasn’t us.';
+          }
+        });
+      }
+
+      var topBtn = document.getElementById('back-to-top');
+      if (topBtn) {
+        var onScroll = function () {
+          topBtn.classList.toggle('is-visible', window.scrollY > 420);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        topBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

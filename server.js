@@ -23,8 +23,8 @@ function resolveInside(baseDir, ...parts) {
   return resolvedTarget;
 }
 
-app.get('/', (_req, res) => {
-  res.redirect(302, '/fedosey/');
+app.get(['/', '/index.html'], (_req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 app.get('/fedosey.html', (_req, res) => {
@@ -37,6 +37,10 @@ app.get('/styles.css', (_req, res) => {
 
 app.get('/app.js', (_req, res) => {
   res.type('application/javascript').sendFile(path.join(__dirname, 'app.js'));
+});
+
+app.get('/hero-tree.js', (_req, res) => {
+  res.type('application/javascript').sendFile(path.join(__dirname, 'hero-tree.js'));
 });
 
 app.use('/public', express.static(path.join(__dirname, 'public'), {
